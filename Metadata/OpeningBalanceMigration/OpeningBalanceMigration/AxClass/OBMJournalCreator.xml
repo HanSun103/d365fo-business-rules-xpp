@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMJournalCreator</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Creates the ledger, customer and vendor journals of a batch that passed validation.
+/// </summary>
+/// <remarks>
+/// The journals are left unposted on purpose: a finance user reviews and posts them, so the
+/// person who loads the data is not the person who approves it. The caller owns the transaction
+/// and holds the lock on the batch.
+/// </remarks>
+public final class OBMJournalCreator
+{
+    private OBMBatch                batch;
+    private CurrencyCode            accountingCurrency;
+    private OBMAccountMapping       accountMapping;
+    private OBMCutoverRates         cutoverRates;
+    private OBMDimensionBuilder     dimensionBuilder;
+    private LedgerDimensionAccount  clearingLedgerDimension;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>construct</Name>
+				<Source><![CDATA[
+    public static OBMJournalCreator construct(OBMBatch _batch, CurrencyCode _accountingCurrency)
+    {
+        OBMJournalCreator creator = new OBMJournalCreator();
+
+        creator.init(_batch, _accountingCurrency);
+
+        return creator;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>init</Name>
+				<Source><![CDATA[
+    private void init(OBMBatch _batch, CurrencyCode _accountingCurrency)
+    {
+        batch              = _batch;
+        accountingCurrency = _accountingCurrency;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>run</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Creates the journals and stores their numbers on the batch.
+    /// </summary>
+    public void run()
+    {
+        this.checkJournalName();
+
+        accountMapping          = OBMAccountMapping::newFromBatch(batch.BatchId);
+        cutoverRates            = OBMCutoverRates::newFromBatch(batch.BatchId, accountingCurrency);
+        dimensionBuilder        = OBMDimensionBuilder::construct(batch.DepartmentDimension);
+        clearingLedgerDimension = dimensionBuilder.ledgerAccount(batch.ClearingMainAccount);
+
+        batch.LedgerJournalNum = this.createLedgerJournal();
+        batch.CustJournalNum   = this.createPartyJournal(OBMPartyType::Customer);
+        batch.VendJournalNum   = this.createPartyJournal(OBMPartyType::Vendor);
+
+        // A batch can pass with nothing but zero rows. Marking it as journalized would leave it
+        // in a state that can neither be reconciled nor corrected.
+        if (!batch.hasJournals())
+        {
+            throw error(strFmt("@OBM:NothingToJournalize", batch.BatchId));
+        }
+
+        batch.Status = OBMBatchStatus::JournalsCreated;
+        batch.update();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>checkJournalName</Name>
+				<Source><![CDATA[
+    private void checkJournalName()
+    {
+        LedgerJournalName   journalName = LedgerJournalName::find(batch.JournalName);
+        NumberSequenceTable numberSequenceTable;
+
+        // Checked again here because rows and settings can also be written by code, without validateWrite.
+        if (!OBMBatch::isDailyJournalName(batch.JournalName))
+        {
+            throw error(strFmt("@OBM:JournalNameNotDaily", batch.JournalName));
+        }
+
+        // Every open item takes a voucher. A continuous sequence would stay locked for the whole
+        // transaction and stop everyone else who uses it.
+        select firstonly Continuous from numberSequenceTable
+            where numberSequenceTable.RecId == journalName.NumberSequenceTable;
+
+        if (numberSequenceTable.Continuous == NoYes::Yes)
+        {
+            throw error(strFmt("@OBM:VoucherSequenceContinuous", batch.JournalName));
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>createLedgerJournal</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Creates the ledger journal: one line per main account and department, all on one voucher.
+    /// </summary>
+    /// <returns>The journal number, or blank when there is no line to write.</returns>
+    /// <remarks>
+    /// The lines have no offset account. The voucher balances because the batch passed the
+    /// debit equals credit gate and every balance, control accounts included, has a line.
+    /// </remarks>
+    private LedgerJournalId createLedgerJournal()
+    {
+        List                lines      = OBMLedgerLineBuilder::newFromBatch(batch, accountMapping).lines();
+        ListEnumerator      enumerator = lines.getEnumerator();
+        LedgerJournalTable  journalTable;
+        LedgerJournalTrans  journalTrans;
+        Voucher             voucher;
+        MainAccountNum      mainAccount;
+        DimensionValue      department;
+        AmountMST           debit;
+        AmountMST           credit;
+        int                 lineCount;
+
+        if (lines.empty())
+        {
+            return '';
+        }
+
+        journalTable = this.createHeader(strFmt("@OBM:LedgerJournalText", batch.BatchId));
+        voucher      = this.newVoucher(journalTable);
+
+        while (enumerator.moveNext())
+        {
+            container line = enumerator.current();
+
+            [mainAccount, department, debit, credit] = line;
+            lineCount++;
+
+            journalTrans = this.initLine(journalTable, voucher, lineCount);
+            journalTrans.AccountType     = LedgerJournalACType::Ledger;
+            journalTrans.LedgerDimension = dimensionBuilder.ledgerAccount(mainAccount, department);
+            journalTrans.CurrencyCode    = accountingCurrency;
+            journalTrans.ExchRate        = OBMAmount::toStandardExchRate(cutoverRates.rate(accountingCurrency));
+            journalTrans.AmountCurDebit  = debit;
+            journalTrans.AmountCurCredit = credit;
+
+            this.insertLine(journalTrans);
+        }
+
+        this.setLineCount(journalTable.JournalNum, lineCount);
+
+        return journalTable.JournalNum;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>createPartyJournal</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Creates the customer or vendor journal: one line and one voucher per valid open item.
+    /// </summary>
+    /// <param name = "_partyType">Customer or vendor.</param>
+    /// <returns>The journal number, or blank when there is no line to write.</returns>
+    private LedgerJournalId createPartyJournal(OBMPartyType _partyType)
+    {
+        OBMOpenItem         openItem;
+        LedgerJournalTable  journalTable;
+        int                 lineCount;
+
+        while select openItem
+            order by openItem.LineNum
+            where openItem.BatchId   == batch.BatchId
+               && openItem.PartyType == _partyType
+               && openItem.RowStatus == OBMRowStatus::Valid
+        {
+            // The header is created with the first line, so a journal with no lines never exists.
+            if (!journalTable.RecId)
+            {
+                this.checkPostingProfile(_partyType);
+                journalTable = this.createHeader(this.partyJournalText(_partyType));
+            }
+
+            lineCount++;
+            this.insertLine(this.partyLine(journalTable, openItem, lineCount));
+        }
+
+        if (!journalTable.RecId)
+        {
+            return '';
+        }
+
+        this.setLineCount(journalTable.JournalNum, lineCount);
+
+        return journalTable.JournalNum;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>partyLine</Name>
+				<Source><![CDATA[
+    private LedgerJournalTrans partyLine(LedgerJournalTable _journalTable, OBMOpenItem _openItem, int _lineNum)
+    {
+        LedgerJournalTrans  journalTrans = this.initLine(_journalTable, this.newVoucher(_journalTable), _lineNum);
+        boolean             isCustomer   = _openItem.PartyType == OBMPartyType::Customer;
+        AmountCur           debitAmount  = _openItem.AmountCur;
+
+        // A positive open item increases what is owed: a debit for a customer, a credit for a vendor.
+        if (!isCustomer)
+        {
+            debitAmount = -debitAmount;
+        }
+
+        journalTrans.AccountType           = OBMDimensionBuilder::accountType(_openItem.PartyType);
+        journalTrans.LedgerDimension       = dimensionBuilder.partyAccount(_openItem.PartyType, _openItem.PartyAccount);
+        journalTrans.PostingProfile        = this.postingProfile(_openItem.PartyType);
+        journalTrans.OffsetAccountType     = LedgerJournalACType::Ledger;
+        journalTrans.OffsetCompany         = curExt();
+        journalTrans.OffsetLedgerDimension = clearingLedgerDimension;
+
+        // The currency and rate come before the amounts, as the journal form would set them.
+        journalTrans.CurrencyCode    = _openItem.CurrencyCode;
+        journalTrans.ExchRate        = OBMAmount::toStandardExchRate(cutoverRates.rate(_openItem.CurrencyCode));
+        journalTrans.AmountCurDebit  = OBMAmount::debitPart(debitAmount);
+        journalTrans.AmountCurCredit = OBMAmount::creditPart(debitAmount);
+
+        journalTrans.Invoice      = _openItem.InvoiceId;
+        journalTrans.DocumentDate = _openItem.InvoiceDate;
+        journalTrans.Due          = _openItem.DueDate;
+
+        // A vendor transaction that is not approved is left out of payment proposals.
+        if (!isCustomer)
+        {
+            journalTrans.Approved = NoYes::Yes;
+            journalTrans.Approver = HcmWorker::userId2Worker(curUserId());
+        }
+
+        return journalTrans;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>createHeader</Name>
+				<Source><![CDATA[
+    private LedgerJournalTable createHeader(Name _text)
+    {
+        LedgerJournalTable journalTable;
+
+        journalTable.initValue();
+        journalTable.JournalName = batch.JournalName;
+        journalTable.initFromLedgerJournalName();
+        journalTable.JournalNum  = JournalTableData::newTable(journalTable).nextJournalId();
+        journalTable.Name        = _text;
+        journalTable.insert();
+
+        return journalTable;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>initLine</Name>
+				<Source><![CDATA[
+    private LedgerJournalTrans initLine(LedgerJournalTable _journalTable, Voucher _voucher, int _lineNum)
+    {
+        LedgerJournalTrans journalTrans;
+
+        journalTrans.initValue();
+        journalTrans.JournalNum = _journalTable.JournalNum;
+        journalTrans.Company    = curExt();
+        journalTrans.LineNum    = _lineNum;
+        journalTrans.Voucher    = _voucher;
+        journalTrans.TransDate  = batch.CutoverDate;
+        journalTrans.Txt        = strFmt("@OBM:JournalLineText", batch.BatchId);
+
+        return journalTrans;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>insertLine</Name>
+				<Source><![CDATA[
+    private void insertLine(LedgerJournalTrans _journalTrans)
+    {
+        if (!_journalTrans.validateWrite())
+        {
+            throw error(strFmt("@OBM:JournalLineRejected", _journalTrans.JournalNum, _journalTrans.LineNum));
+        }
+
+        _journalTrans.insert();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>setLineCount</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Writes the number of lines on the journal header, which the journal list shows.
+    /// </summary>
+    /// <remarks>
+    /// The header is read again first, in case inserting the lines changed it.
+    /// </remarks>
+    private void setLineCount(LedgerJournalId _journalNum, int _lineCount)
+    {
+        LedgerJournalTable journalTable = LedgerJournalTable::find(_journalNum, true);
+
+        journalTable.NumOfLines = _lineCount;
+        journalTable.update();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>newVoucher</Name>
+				<Source><![CDATA[
+    private Voucher newVoucher(LedgerJournalTable _journalTable)
+    {
+        return NumberSeq::newGetVoucherFromId(_journalTable.NumberSequenceTable, false).voucher();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>postingProfile</Name>
+				<Source><![CDATA[
+    private PostingProfile postingProfile(OBMPartyType _partyType)
+    {
+        if (_partyType == OBMPartyType::Customer)
+        {
+            return batch.CustPostingProfile;
+        }
+
+        return batch.VendPostingProfile;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>checkPostingProfile</Name>
+				<Source><![CDATA[
+    private void checkPostingProfile(OBMPartyType _partyType)
+    {
+        if (!this.postingProfile(_partyType))
+        {
+            throw error(strFmt("@OBM:PostingProfileMissing", batch.BatchId, _partyType));
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>partyJournalText</Name>
+				<Source><![CDATA[
+    private Name partyJournalText(OBMPartyType _partyType)
+    {
+        if (_partyType == OBMPartyType::Customer)
+        {
+            return strFmt("@OBM:CustJournalText", batch.BatchId);
+        }
+
+        return strFmt("@OBM:VendJournalText", batch.BatchId);
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

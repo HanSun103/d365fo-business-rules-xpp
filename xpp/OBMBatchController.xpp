@@ -1,0 +1,30 @@
+/// <summary>
+/// Base controller of the migration operations. Each operation runs now or in batch.
+/// </summary>
+public abstract class OBMBatchController extends SysOperationServiceController
+{
+
+    protected void new(IdentifierName _className, IdentifierName _methodName)
+    {
+        super(_className, _methodName, SysOperationExecutionMode::Synchronous);
+    }
+
+    /// <summary>
+    /// Starts the operation. When the caller is a batch record, the dialog opens on that batch.
+    /// </summary>
+    /// <param name = "_args">The arguments of the menu item.</param>
+    public void runFromArgs(Args _args)
+    {
+        this.parmArgs(_args);
+
+        if (_args && _args.dataset() == tableNum(OBMBatch))
+        {
+            OBMBatch            callerBatch = _args.record();
+            OBMBatchContract    contract    = this.getDataContractObject();
+
+            contract.parmBatchId(callerBatch.BatchId);
+        }
+
+        this.startOperation();
+    }
+}

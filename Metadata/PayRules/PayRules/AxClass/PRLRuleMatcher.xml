@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLRuleMatcher</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Finds the pay rules that fit a role, level and department on a date.
+/// </summary>
+/// <remarks>
+/// The class works on rules it was given and never reads the database, so a run costs one
+/// select for all its rules and not one per employee. It also never picks between rules:
+/// it returns every best rule, and the caller sees none, one or a tie.
+/// </remarks>
+public final class PRLRuleMatcher
+{
+    // Normalized role -> List of PRLPayRule records.
+    private Map rulesByRole;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>new</Name>
+				<Source><![CDATA[
+    protected void new()
+    {
+        rulesByRole = new Map(Types::String, Types::Class);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>construct</Name>
+				<Source><![CDATA[
+    public static PRLRuleMatcher construct()
+    {
+        return new PRLRuleMatcher();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>newForPeriod</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Loads every rule that is valid on at least one day of a period.
+    /// </summary>
+    /// <param name = "_periodStart">The first day of the period.</param>
+    /// <param name = "_periodEnd">The last day of the period.</param>
+    /// <returns>A matcher that can answer for any date in the period.</returns>
+    public static PRLRuleMatcher newForPeriod(TransDate _periodStart, TransDate _periodEnd)
+    {
+        PRLRuleMatcher  matcher = PRLRuleMatcher::construct();
+        PRLPayRule      payRule;
+
+        // The table is date effective. Without validTimeState the select would return only the
+        // rules valid today, whatever the period of the run.
+        while select validTimeState(_periodStart, _periodEnd) payRule
+        {
+            matcher.add(payRule);
+        }
+
+        return matcher;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>add</Name>
+				<Source><![CDATA[
+    public void add(PRLPayRule _rule)
+    {
+        str     roleKey = OBMKey::normalize(_rule.Role);
+        List    rules;
+
+        if (rulesByRole.exists(roleKey))
+        {
+            rules = rulesByRole.lookup(roleKey);
+        }
+        else
+        {
+            rules = new List(Types::Record);
+            rulesByRole.insert(roleKey, rules);
+        }
+
+        rules.addEnd(_rule);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>bestRules</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Finds the best rules for a role, level and department on a date.
+    /// </summary>
+    /// <param name = "_role">The standard role.</param>
+    /// <param name = "_level">The level of the employee, or blank.</param>
+    /// <param name = "_department">The department of the employee, or blank.</param>
+    /// <param name = "_date">The date the rule must be valid on.</param>
+    /// <returns>
+    /// A list of <c>PRLPayRule</c> records: the fitting rules that fill the most of level and
+    /// department. Empty when no rule fits. More than one element is a tie.
+    /// </returns>
+    public List bestRules(PRLRole _role, PRLLevel _level, DimensionValue _department, TransDate _date)
+    {
+        List            best       = new List(Types::Record);
+        str             roleKey    = OBMKey::normalize(_role);
+        int             bestFilled = -1;
+        int             filled;
+        List            candidates;
+        ListEnumerator  enumerator;
+        PRLPayRule      rule;
+
+        if (!rulesByRole.exists(roleKey))
+        {
+            return best;
+        }
+
+        candidates = rulesByRole.lookup(roleKey);
+        enumerator = candidates.getEnumerator();
+
+        while (enumerator.moveNext())
+        {
+            rule = enumerator.current();
+
+            if (PRLRuleMatcher::fits(rule, _level, _department, _date))
+            {
+                filled = PRLRuleMatcher::filledFields(rule);
+
+                // A more specific rule replaces everything found so far. An equally specific one joins it.
+                if (filled > bestFilled)
+                {
+                    best       = new List(Types::Record);
+                    bestFilled = filled;
+                }
+
+                if (filled == bestFilled)
+                {
+                    best.addEnd(rule);
+                }
+            }
+        }
+
+        return best;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>onlyRule</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Gets the rule of a result that holds exactly one.
+    /// </summary>
+    /// <param name = "_bestRules">A result of <c>bestRules</c>.</param>
+    /// <returns>The rule, or an empty record when there is no rule or a tie.</returns>
+    public static PRLPayRule onlyRule(List _bestRules)
+    {
+        PRLPayRule      rule;
+        ListEnumerator  enumerator = _bestRules.getEnumerator();
+
+        if (_bestRules.elements() == 1 && enumerator.moveNext())
+        {
+            rule = enumerator.current();
+        }
+
+        return rule;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>isValidOn</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Tells whether a rule is valid on a date.
+    /// </summary>
+    /// <param name = "_rule">The rule.</param>
+    /// <param name = "_date">The date.</param>
+    /// <returns>true if the date is in the period of the rule. Valid to is inclusive, and a blank valid to has no end.</returns>
+    public static boolean isValidOn(PRLPayRule _rule, TransDate _date)
+    {
+        return _rule.ValidFrom <= _date
+            && (_rule.ValidTo == dateNull() || _rule.ValidTo >= _date);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>fits</Name>
+				<Source><![CDATA[
+    private static boolean fits(PRLPayRule _rule, PRLLevel _level, DimensionValue _department, TransDate _date)
+    {
+        return PRLRuleMatcher::isValidOn(_rule, _date)
+            && PRLRuleMatcher::isBlankOrEqual(_rule.Level, _level)
+            && PRLRuleMatcher::isBlankOrEqual(_rule.Department, _department);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>isBlankOrEqual</Name>
+				<Source><![CDATA[
+    private static boolean isBlankOrEqual(str _ruleValue, str _lineValue)
+    {
+        // Blank on a rule means any. Blank on a line is a value: it fits only a rule that says any.
+        return _ruleValue == ''
+            || OBMKey::normalize(_ruleValue) == OBMKey::normalize(_lineValue);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>filledFields</Name>
+				<Source><![CDATA[
+    private static int filledFields(PRLPayRule _rule)
+    {
+        int filled;
+
+        if (_rule.Level != '')
+        {
+            filled++;
+        }
+
+        if (_rule.Department != '')
+        {
+            filled++;
+        }
+
+        return filled;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

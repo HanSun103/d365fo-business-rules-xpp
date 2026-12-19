@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxTable xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMReconLine</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// One compared balance of the last reconciliation of a batch.
+/// </summary>
+/// <remarks>
+/// Amounts are in accounting currency with a debit positive. The lines are replaced on every run.
+/// </remarks>
+public class OBMReconLine extends common
+{
+}
+]]></Declaration>
+		<Methods />
+	</SourceCode>
+	<DeveloperDocumentation>@OBM:TableReconLineDoc</DeveloperDocumentation>
+	<Label>@OBM:TableReconLine</Label>
+	<TableGroup>WorksheetLine</TableGroup>
+	<TitleField1>ReconCheck</TitleField1>
+	<TitleField2>ReconKey</TitleField2>
+	<ClusteredIndex>BatchCheckKeyIdx</ClusteredIndex>
+	<PrimaryIndex>BatchCheckKeyIdx</PrimaryIndex>
+	<ReplacementKey>BatchCheckKeyIdx</ReplacementKey>
+	<DeleteActions />
+	<FieldGroups>
+		<AxTableFieldGroup>
+			<Name>AutoReport</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoLookup</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoIdentification</Name>
+			<AutoPopulate>Yes</AutoPopulate>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoSummary</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoBrowse</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>Comparison</Name>
+			<Label>@OBM:GroupComparison</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>ReconCheck</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>ReconKey</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Department</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>ExpectedAmount</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>ActualAmount</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>DifferenceAmount</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+	</FieldGroups>
+	<Fields>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>BatchId</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>OBMBatchId</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldEnum">
+			<Name>ReconCheck</Name>
+			<AllowEdit>No</AllowEdit>
+			<EnumType>OBMReconCheck</EnumType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>ReconKey</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>OBMReconKey</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>Department</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>DimensionValue</ExtendedDataType>
+			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
+			<Label>@OBM:Department</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>ExpectedAmount</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>AmountMST</ExtendedDataType>
+			<Label>@OBM:ExpectedAmount</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>ActualAmount</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>AmountMST</ExtendedDataType>
+			<Label>@OBM:ActualAmount</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>DifferenceAmount</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>AmountMST</ExtendedDataType>
+			<Label>@OBM:DifferenceAmount</Label>
+		</AxTableField>
+	</Fields>
+	<FullTextIndexes />
+	<Indexes>
+		<AxTableIndex>
+			<Name>BatchCheckKeyIdx</Name>
+			<AlternateKey>Yes</AlternateKey>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>BatchId</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>ReconCheck</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>ReconKey</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>Department</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+	</Indexes>
+	<Mappings />
+	<Relations>
+		<AxTableRelation>
+			<Name>OBMBatch</Name>
+			<Cardinality>ZeroMore</Cardinality>
+			<OnDelete>Cascade</OnDelete>
+			<RelatedTable>OBMBatch</RelatedTable>
+			<RelatedTableCardinality>ExactlyOne</RelatedTableCardinality>
+			<RelationshipType>Composition</RelationshipType>
+			<Constraints>
+				<AxTableRelationConstraint xmlns=""
+					i:type="AxTableRelationConstraintField">
+					<Name>BatchId</Name>
+					<Field>BatchId</Field>
+					<RelatedField>BatchId</RelatedField>
+				</AxTableRelationConstraint>
+			</Constraints>
+		</AxTableRelation>
+	</Relations>
+	<StateMachines />
+</AxTable>

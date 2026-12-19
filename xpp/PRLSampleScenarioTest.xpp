@@ -1,0 +1,128 @@
+/// <summary>
+/// Runs the sample scenarios end to end, from loaded rows to the lines of the pay journal,
+/// and compares every result with the reference check.
+/// </summary>
+/// <remarks>
+/// The expected values in <c>PRLSampleData</c> come from a second implementation of the rules
+/// that was written without sight of this code. The test stops before the journal itself,
+/// which needs a company with a chart of accounts, a journal name and number sequences.
+/// </remarks>
+public final class PRLSampleScenarioTest extends SysTestCase
+{
+    private const str CleanScenario      = 'clean';
+    private const str ExceptionsScenario = 'exceptions';
+    private const str ExpenseAccount     = '610000';
+    private const str AccrualAccount     = '215000';
+
+    [SysTestMethod]
+    public void testCleanScenario()
+    {
+        PRLRun payRun = this.runScenario(CleanScenario);
+
+        // Nothing is journalized while a line is open, so there are lines to compare only for this scenario.
+        this.assertJournalLines(payRun, PRLSampleData::expectedJournalLines(CleanScenario));
+    }
+
+    [SysTestMethod]
+    public void testExceptionsScenario()
+    {
+        this.runScenario(ExceptionsScenario);
+    }
+
+    private PRLRun runScenario(str _scenario)
+    {
+        PRLRun payRun = this.createRun(_scenario);
+
+        PRLSampleData::insertRunData(payRun.RunId, _scenario);
+        PRLRunCalculator::construct(payRun).run();
+
+        this.assertLines(payRun.RunId, PRLSampleData::expectedLines(_scenario));
+
+        return payRun;
+    }
+
+    private PRLRun createRun(str _scenario)
+    {
+        PRLRun payRun;
+
+        payRun.initValue();
+        payRun.RunId              = _scenario;
+        payRun.PeriodStart        = mkDate(1, 1, 2027);
+        payRun.PeriodEnd          = mkDate(15, 1, 2027);
+        payRun.ExpenseMainAccount = ExpenseAccount;
+        payRun.AccrualMainAccount = AccrualAccount;
+        payRun.insert();
+
+        return payRun;
+    }
+
+    private void assertLines(PRLRunId _runId, container _expected)
+    {
+        PRLPayLine      payLine;
+        OBMLineNumber   lineNum;
+        PRLEmployeeId   employeeId;
+        str             statusName;
+        str             codes;
+        PRLRuleId       ruleId;
+        AmountMST       calculatedAmount;
+        AmountMST       approvedAmount;
+        int             i;
+
+        select count(RecId) from payLine
+            where payLine.RunId == _runId;
+
+        this.assertEquals(conLen(_expected), int642int(payLine.RecId), 'Number of pay lines.');
+
+        for (i = 1; i <= conLen(_expected); i++)
+        {
+            container expectedLine = conPeek(_expected, i);
+
+            [lineNum, employeeId, statusName, codes, ruleId, calculatedAmount, approvedAmount] = expectedLine;
+            payLine = PRLPayLine::find(_runId, lineNum, employeeId);
+
+            this.assertTrue(payLine.RecId != 0, strFmt('Line %1 of employee %2 exists.', lineNum, employeeId));
+            this.assertEquals(statusName, this.symbolOf(payLine.Status), strFmt('Status of line %1, employee %2.', lineNum, employeeId));
+            this.assertEquals(codes, payLine.RuleCodes, strFmt('Codes of line %1, employee %2.', lineNum, employeeId));
+            this.assertEquals(ruleId, payLine.RuleId, strFmt('Rule of line %1, employee %2.', lineNum, employeeId));
+            this.assertEquals(calculatedAmount, payLine.CalculatedAmount, strFmt('Calculated pay of line %1, employee %2.', lineNum, employeeId));
+            this.assertEquals(approvedAmount, payLine.ApprovedAmount, strFmt('Approved pay of line %1, employee %2.', lineNum, employeeId));
+        }
+    }
+
+    private void assertJournalLines(PRLRun _payRun, container _expected)
+    {
+        List            lines      = PRLJournalLineBuilder::newFromRun(_payRun).lines();
+        ListEnumerator  enumerator = lines.getEnumerator();
+        MainAccountNum  mainAccount;
+        MainAccountNum  expectedMainAccount;
+        DimensionValue  department;
+        DimensionValue  expectedDepartment;
+        AmountMST       debit;
+        AmountMST       expectedDebit;
+        AmountMST       credit;
+        AmountMST       expectedCredit;
+        int             i;
+
+        this.assertEquals(conLen(_expected), lines.elements(), 'Number of journal lines.');
+
+        while (enumerator.moveNext() && i < conLen(_expected))
+        {
+            container line         = enumerator.current();
+            container expectedLine = conPeek(_expected, i + 1);
+
+            i++;
+            [mainAccount, department, debit, credit] = line;
+            [expectedMainAccount, expectedDepartment, expectedDebit, expectedCredit] = expectedLine;
+
+            this.assertEquals(expectedMainAccount, mainAccount, strFmt('Main account of journal line %1.', i));
+            this.assertEquals(expectedDepartment, department, strFmt('Department of journal line %1.', i));
+            this.assertEquals(expectedDebit, debit, strFmt('Debit of journal line %1.', i));
+            this.assertEquals(expectedCredit, credit, strFmt('Credit of journal line %1.', i));
+        }
+    }
+
+    private str symbolOf(PRLLineStatus _status)
+    {
+        return enum2Symbol(enumNum(PRLLineStatus), enum2int(_status));
+    }
+}

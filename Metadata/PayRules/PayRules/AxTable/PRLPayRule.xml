@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxTable xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLPayRule</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// The hourly rate of a role, optionally for one level or one department, for a period of time.
+/// </summary>
+/// <remarks>
+/// The table is date effective (valid time state). Two consequences matter in code:
+/// a select without the <c>validTimeState</c> keyword returns only the rules valid today, so
+/// every select here names its dates; and the alternate key on role, level, department and the
+/// dates makes the database itself refuse two overlapping rules.
+/// A rule is identified by its number. A new rate from a later date is a new rule with a new
+/// number, which is what lets a line say which rule paid it.
+/// </remarks>
+public class PRLPayRule extends common
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>insert</Name>
+				<Source><![CDATA[
+    public void insert()
+    {
+        this.checkCanSave();
+
+        super();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>update</Name>
+				<Source><![CDATA[
+    public void update()
+    {
+        this.checkCanSave();
+
+        // A rule is corrected in place. Without this mode the kernel would either refuse the
+        // update or split the rule into two periods with the same rule number.
+        this.validTimeStateUpdateMode(ValidTimeStateUpdate::Correction);
+
+        super();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>checkCanSave</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Refuses a rule the calculation could not rely on. Runs for forms, imports and code alike.
+    /// </summary>
+    /// <remarks>
+    /// The overlap is checked here, before the kernel sees the record, so that the refusal does
+    /// not depend on how the kernel treats overlapping periods of a valid time state key. A rule
+    /// must never change, or be accepted, because another one was loaded over it.
+    /// </remarks>
+    private void checkCanSave()
+    {
+        if (this.ValidFrom == dateNull())
+        {
+            throw error(strFmt("@PRL:RuleValidFromRequired", this.RuleId));
+        }
+
+        // A blank valid to means the rule has no end.
+        if (this.ValidTo == dateNull())
+        {
+            this.ValidTo = dateMax();
+        }
+
+        if (this.ValidFrom > this.ValidTo)
+        {
+            throw error(strFmt("@PRL:RulePeriodInvalid", this.RuleId));
+        }
+
+        if (this.HourlyRate < 0)
+        {
+            throw error(strFmt("@PRL:RuleRateNegative", this.RuleId));
+        }
+
+        if (this.overlapsExisting())
+        {
+            throw error(strFmt("@PRL:RuleOverlaps", this.RuleId, this.Role, this.Level, this.Department));
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>overlapsExisting</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Tells whether another rule for the same role, level and department is valid on any day of this rule.
+    /// </summary>
+    /// <returns>true if this rule overlaps a stored rule.</returns>
+    public boolean overlapsExisting()
+    {
+        PRLPayRule  other;
+        date        fromDate = this.ValidFrom;
+        date        toDate   = this.ValidTo;
+
+        if (toDate == dateNull())
+        {
+            toDate = dateMax();
+        }
+
+        // Valid to is inclusive: a rule that ends on the day this one starts overlaps it.
+        select firstonly validTimeState(fromDate, toDate) RecId from other
+            where other.Role       == this.Role
+               && other.Level      == this.Level
+               && other.Department == this.Department
+               && other.RecId      != this.RecId;
+
+        return other.RecId != 0;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+	<DeveloperDocumentation>@PRL:TablePayRuleDoc</DeveloperDocumentation>
+	<Label>@PRL:TablePayRule</Label>
+	<TableGroup>Group</TableGroup>
+	<TitleField1>RuleId</TitleField1>
+	<TitleField2>Role</TitleField2>
+	<ValidTimeStateFieldType>Date</ValidTimeStateFieldType>
+	<DeleteActions />
+	<FieldGroups>
+		<AxTableFieldGroup>
+			<Name>AutoReport</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoLookup</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoIdentification</Name>
+			<AutoPopulate>Yes</AutoPopulate>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoSummary</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoBrowse</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>Rule</Name>
+			<Label>@PRL:GroupRule</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>RuleId</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Role</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Level</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Department</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>HourlyRate</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>ValidTimeState</Name>
+			<Label>@PRL:GroupValidity</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>ValidFrom</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>ValidTo</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+	</FieldGroups>
+	<Fields>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>RuleId</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>PRLRuleId</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>Role</Name>
+			<ExtendedDataType>PRLRole</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>Level</Name>
+			<ExtendedDataType>PRLLevel</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>Department</Name>
+			<ExtendedDataType>DimensionValue</ExtendedDataType>
+			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
+			<Label>@PRL:Department</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>HourlyRate</Name>
+			<ExtendedDataType>PRLHourlyRate</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldDate">
+			<Name>ValidFrom</Name>
+			<ExtendedDataType>ValidFromDate</ExtendedDataType>
+			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldDate">
+			<Name>ValidTo</Name>
+			<ExtendedDataType>ValidToDate</ExtendedDataType>
+			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
+		</AxTableField>
+	</Fields>
+	<FullTextIndexes />
+	<Indexes>
+		<AxTableIndex>
+			<Name>RoleLevelDepartmentIdx</Name>
+			<AlternateKey>Yes</AlternateKey>
+			<ValidTimeStateKey>Yes</ValidTimeStateKey>
+			<ValidTimeStateMode>Gap</ValidTimeStateMode>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>Role</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>Level</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>Department</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>ValidFrom</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>ValidTo</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+		<AxTableIndex>
+			<Name>RuleIdx</Name>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>RuleId</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+	</Indexes>
+	<Mappings />
+	<Relations />
+	<StateMachines />
+</AxTable>

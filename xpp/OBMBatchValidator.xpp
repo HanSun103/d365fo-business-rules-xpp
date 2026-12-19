@@ -1,0 +1,178 @@
+/// <summary>
+/// Applies the batch gates. Nothing is journalized unless no gate fires.
+/// </summary>
+/// <remarks>
+/// The totals use every row as loaded, whatever its status: a rejected row is still part of
+/// what the legacy system says, so leaving it out would hide an imbalance.
+/// </remarks>
+public final class OBMBatchValidator
+{
+    private const int MaxControlAccountsPerTreatment = 1;
+
+    private OBMAccountMapping   accountMapping;
+    private OBMTargetLookup     targetLookup;
+    private MainAccountNum      clearingAccount;
+    private PostingProfile      custPostingProfile;
+    private PostingProfile      vendPostingProfile;
+
+    private int                 trialBalanceRows;
+    private int                 rejectedRows;
+    private int                 customerItemRows;
+    private int                 vendorItemRows;
+    private AmountMST           totalDebit;
+    private AmountMST           totalCredit;
+    private AmountMST           customerControlBalance;
+    private AmountMST           vendorControlBalance;
+    private AmountMST           customerOpenItems;
+    private AmountMST           vendorOpenItems;
+
+    public static OBMBatchValidator construct(
+        OBMAccountMapping   _accountMapping,
+        OBMTargetLookup     _targetLookup,
+        MainAccountNum      _clearingAccount,
+        PostingProfile      _custPostingProfile,
+        PostingProfile      _vendPostingProfile)
+    {
+        OBMBatchValidator validator = new OBMBatchValidator();
+
+        validator.init(_accountMapping, _targetLookup, _clearingAccount);
+        validator.initPostingProfiles(_custPostingProfile, _vendPostingProfile);
+
+        return validator;
+    }
+
+    private void init(OBMAccountMapping _accountMapping, OBMTargetLookup _targetLookup, MainAccountNum _clearingAccount)
+    {
+        accountMapping  = _accountMapping;
+        targetLookup    = _targetLookup;
+        clearingAccount = _clearingAccount;
+    }
+
+    private void initPostingProfiles(PostingProfile _custPostingProfile, PostingProfile _vendPostingProfile)
+    {
+        custPostingProfile = _custPostingProfile;
+        vendPostingProfile = _vendPostingProfile;
+    }
+
+    /// <summary>
+    /// Adds a trial balance row to the batch totals.
+    /// </summary>
+    /// <param name = "_row">The row as loaded.</param>
+    /// <param name = "_status">The status row validation just gave it.</param>
+    public void addTrialBalanceRow(OBMTrialBalance _row, OBMRowStatus _status)
+    {
+        trialBalanceRows++;
+        this.countRejected(_status);
+
+        totalDebit  += _row.DebitAmount;
+        totalCredit += _row.CreditAmount;
+
+        if (!accountMapping.isMapped(_row.LegacyAccount))
+        {
+            return;
+        }
+
+        switch (accountMapping.treatment(_row.LegacyAccount))
+        {
+            case OBMTreatment::CustomerControl:
+                customerControlBalance += _row.DebitAmount - _row.CreditAmount;
+                break;
+
+            case OBMTreatment::VendorControl:
+                vendorControlBalance += _row.CreditAmount - _row.DebitAmount;
+                break;
+        }
+    }
+
+    /// <summary>
+    /// Adds an open item row to the batch totals.
+    /// </summary>
+    /// <param name = "_row">The row as loaded.</param>
+    /// <param name = "_status">The status row validation just gave it.</param>
+    public void addOpenItemRow(OBMOpenItem _row, OBMRowStatus _status)
+    {
+        this.countRejected(_status);
+
+        if (_row.PartyType == OBMPartyType::Customer)
+        {
+            customerItemRows++;
+            customerOpenItems += _row.AmountMST;
+        }
+        else
+        {
+            vendorItemRows++;
+            vendorOpenItems += _row.AmountMST;
+        }
+    }
+
+    /// <summary>
+    /// Finds every gate that fires for the rows added so far.
+    /// </summary>
+    /// <returns>The gate codes in code order, joined with a semicolon, or blank when the batch passes.</returns>
+    public OBMRuleCodes gates()
+    {
+        OBMCodeList codes = new OBMCodeList();
+
+        codes.addIf(rejectedRows > 0, 'B01');
+        codes.addIf(!OBMAmount::isEqual(totalDebit, totalCredit), 'B02');
+        codes.addIf(!OBMAmount::isEqual(customerOpenItems, customerControlBalance), 'B03');
+        codes.addIf(!OBMAmount::isEqual(vendorOpenItems, vendorControlBalance), 'B04');
+        codes.addIf(trialBalanceRows == 0, 'B05');
+        codes.addIf(!targetLookup.mainAccountExists(clearingAccount), 'B06');
+        codes.addIf(this.hasAmbiguousControlAccount(), 'B07');
+        codes.addIf(
+            (customerItemRows > 0 && this.postsOutsideControl(OBMPartyType::Customer, custPostingProfile))
+                || (vendorItemRows > 0 && this.postsOutsideControl(OBMPartyType::Vendor, vendPostingProfile)),
+            'B08');
+
+        return codes.joined();
+    }
+
+    /// <summary>
+    /// Tells whether the map names more than one main account for a control treatment.
+    /// </summary>
+    /// <remarks>
+    /// An open item does not say which control account it belongs to. With two possible
+    /// accounts, reconciliation could not tell what to expect in each.
+    /// </remarks>
+    private boolean hasAmbiguousControlAccount()
+    {
+        return accountMapping.controlAccountCount(OBMTreatment::CustomerControl) > MaxControlAccountsPerTreatment
+            || accountMapping.controlAccountCount(OBMTreatment::VendorControl) > MaxControlAccountsPerTreatment;
+    }
+
+    /// <summary>
+    /// Tells whether a posting profile is missing or posts to an account that is not a mapped control account.
+    /// </summary>
+    /// <remarks>
+    /// Reconciliation would show this too, but only after posting. The fix would then be to
+    /// reverse every customer or vendor voucher.
+    /// </remarks>
+    private boolean postsOutsideControl(OBMPartyType _partyType, PostingProfile _postingProfile)
+    {
+        container       accounts  = targetLookup.summaryAccounts(_partyType, _postingProfile);
+        OBMTreatment    treatment = _partyType == OBMPartyType::Customer ? OBMTreatment::CustomerControl : OBMTreatment::VendorControl;
+        MainAccountNum  account;
+        int             i;
+
+        for (i = 1; i <= conLen(accounts); i++)
+        {
+            account = conPeek(accounts, i);
+
+            if (!accountMapping.isControlAccountOf(treatment, account))
+            {
+                return true;
+            }
+        }
+
+        return conLen(accounts) == 0;
+    }
+
+    private void countRejected(OBMRowStatus _status)
+    {
+        if (_status == OBMRowStatus::Rejected)
+        {
+            rejectedRows++;
+        }
+    }
+}

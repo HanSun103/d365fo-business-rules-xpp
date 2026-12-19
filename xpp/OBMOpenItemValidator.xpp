@@ -1,0 +1,138 @@
+/// <summary>
+/// Applies the open item row rules of a batch.
+/// </summary>
+/// <remarks>
+/// Usage has two passes, because a duplicate can only be seen in the whole set: call
+/// <c>register</c> for every row of the batch, then <c>validate</c> for each row.
+/// The class works on row buffers only and never reads the database.
+/// </remarks>
+public final class OBMOpenItemValidator
+{
+    private OBMCutoverRates cutoverRates;
+    private OBMTargetLookup targetLookup;
+    private TransDate       cutoverDate;
+
+    // Key of party type, party and invoice -> number of rows with that key.
+    private Map             occurrences;
+
+    protected void new()
+    {
+        occurrences = new Map(Types::String, Types::Integer);
+    }
+
+    public static OBMOpenItemValidator construct(
+        OBMCutoverRates _cutoverRates,
+        OBMTargetLookup _targetLookup,
+        TransDate       _cutoverDate)
+    {
+        OBMOpenItemValidator validator = new OBMOpenItemValidator();
+
+        validator.init(_cutoverRates, _targetLookup, _cutoverDate);
+
+        return validator;
+    }
+
+    private void init(OBMCutoverRates _cutoverRates, OBMTargetLookup _targetLookup, TransDate _cutoverDate)
+    {
+        cutoverRates = _cutoverRates;
+        targetLookup = _targetLookup;
+        cutoverDate  = _cutoverDate;
+    }
+
+    /// <summary>
+    /// Counts a row of the batch. Every row must be registered before any row is validated.
+    /// </summary>
+    /// <param name = "_row">An open item row.</param>
+    public void register(OBMOpenItem _row)
+    {
+        str key   = this.keyOf(_row);
+        int occurrenceCount = 1;
+
+        // Blank invoice numbers are not compared: they are rejected on their own, not as duplicates.
+        if (!_row.InvoiceId)
+        {
+            return;
+        }
+
+        if (occurrences.exists(key))
+        {
+            int counted = occurrences.lookup(key);
+
+            occurrenceCount += counted;
+        }
+
+        occurrences.insert(key, occurrenceCount);
+    }
+
+    /// <summary>
+    /// Finds every rule a row breaks.
+    /// </summary>
+    /// <param name = "_row">A registered open item row.</param>
+    /// <returns>The rule codes in code order, joined with a semicolon, or blank.</returns>
+    public OBMRuleCodes validate(OBMOpenItem _row)
+    {
+        OBMCodeList codes   = new OBMCodeList();
+        boolean     hasRate = cutoverRates.hasRate(_row.CurrencyCode);
+
+        codes.addIf(!this.partyExists(_row), 'I01');
+        codes.addIf(this.isDuplicate(_row), 'I02');
+        codes.addIf(_row.InvoiceDate > cutoverDate, 'I03');
+        codes.addIf(!hasRate, 'I04');
+        codes.addIf(hasRate && this.isConvertedWrong(_row), 'I05');
+        codes.addIf(_row.InvoiceId == '' || _row.AmountCur == 0, 'I06');
+        codes.addIf(_row.DueDate < _row.InvoiceDate, 'I07');
+
+        return codes.joined();
+    }
+
+    public static OBMRowStatus statusOf(OBMRuleCodes _codes)
+    {
+        if (_codes)
+        {
+            return OBMRowStatus::Rejected;
+        }
+
+        return OBMRowStatus::Valid;
+    }
+
+    private boolean partyExists(OBMOpenItem _row)
+    {
+        if (_row.PartyType == OBMPartyType::Customer)
+        {
+            return targetLookup.customerExists(_row.PartyAccount);
+        }
+
+        return targetLookup.vendorExists(_row.PartyAccount);
+    }
+
+    private boolean isDuplicate(OBMOpenItem _row)
+    {
+        str key = this.keyOf(_row);
+        int occurrenceCount;
+
+        if (_row.InvoiceId != '' && occurrences.exists(key))
+        {
+            occurrenceCount = occurrences.lookup(key);
+        }
+
+        return occurrenceCount > 1;
+    }
+
+    /// <summary>
+    /// Tells whether the loaded accounting currency amount differs from the amount at the cutover rate.
+    /// </summary>
+    /// <remarks>
+    /// The journal line carries the currency amount and the rate, and D365 works out the accounting
+    /// currency amount from them. If the legacy figure differed, the customer and vendor journals
+    /// would not clear what the ledger journal put on the clearing account.
+    /// </remarks>
+    private boolean isConvertedWrong(OBMOpenItem _row)
+    {
+        return OBMAmount::toAccounting(_row.AmountCur, cutoverRates.rate(_row.CurrencyCode)) != _row.AmountMST;
+    }
+
+    private str keyOf(OBMOpenItem _row)
+    {
+        return OBMKey::compose(int2Str(enum2int(_row.PartyType)), _row.PartyAccount, _row.InvoiceId);
+    }
+}

@@ -1,0 +1,94 @@
+/// <summary>
+/// Tests what accepting and rejecting a title suggestion writes, and that only a person can decide.
+/// </summary>
+[SysTestTarget(classStr(PRLDecisionService), UtilElementType::Class)]
+public final class PRLSuggestionTest extends SysTestCase
+{
+    private const str TestSuggestionId = 'S-001';
+    private const str TestRawTitle     = 'Sr. Whse Lead';
+
+    [SysTestMethod]
+    public void testSuggestionAloneChangesNothing()
+    {
+        this.insertSuggestion();
+
+        this.assertFalse(PRLTitleMap::existForTitle(TestRawTitle), 'A suggestion does not map its title.');
+        this.assertEquals('', PRLTitleRoles::newFromTitleMap().role(TestRawTitle), 'The calculation does not see it.');
+    }
+
+    [SysTestMethod]
+    public void testInsertCannotDecide()
+    {
+        PRLTitleSuggestion suggestion;
+
+        suggestion.SuggestionId  = TestSuggestionId;
+        suggestion.RawTitle      = TestRawTitle;
+        suggestion.SuggestedRole = 'LEAD';
+        suggestion.Status        = PRLSuggestionStatus::Accepted;
+        suggestion.DecidedBy     = 'import';
+        suggestion.insert();
+
+        suggestion = PRLTitleSuggestion::find(TestSuggestionId);
+        this.assertEquals(PRLSuggestionStatus::Pending, suggestion.Status, 'Whatever the caller fills in, a new suggestion is pending.');
+        this.assertEquals('', suggestion.DecidedBy, 'Nobody has decided on it.');
+        this.assertFalse(PRLTitleMap::existForTitle(TestRawTitle), 'Its title is not mapped.');
+    }
+
+    [SysTestMethod]
+    public void testAcceptAddsTheTitleToTheMap()
+    {
+        PRLTitleSuggestion  suggestion;
+        PRLTitleMap         titleMap;
+        PRLRawTitle         titleKey = PRLTitleKey::normalize(TestRawTitle);
+
+        this.insertSuggestion();
+        new PRLDecisionService().acceptSuggestion(this.newContract());
+
+        suggestion = PRLTitleSuggestion::find(TestSuggestionId);
+        this.assertEquals(PRLSuggestionStatus::Accepted, suggestion.Status, 'The suggestion is accepted.');
+        this.assertEquals(curUserId(), suggestion.DecidedBy, 'The user is stored.');
+        this.assertTrue(suggestion.DecidedDateTime > DateTimeUtil::minValue(), 'The time is stored.');
+
+        select firstonly titleMap
+            where titleMap.TitleKey == titleKey;
+
+        this.assertEquals('LEAD', titleMap.Role, 'The title is in the map with the suggested role.');
+        this.assertEquals(curUserId(), titleMap.ApprovedBy, 'The person who accepted is the approver of the entry.');
+        this.assertEquals('LEAD', PRLTitleRoles::newFromTitleMap().role(' sr.  whse LEAD '), 'From then on it is an ordinary map entry.');
+    }
+
+    [SysTestMethod]
+    public void testRejectLeavesTheTitleUnknown()
+    {
+        PRLTitleSuggestion suggestion;
+
+        this.insertSuggestion();
+        new PRLDecisionService().rejectSuggestion(this.newContract());
+
+        suggestion = PRLTitleSuggestion::find(TestSuggestionId);
+        this.assertEquals(PRLSuggestionStatus::Rejected, suggestion.Status, 'The suggestion is rejected.');
+        this.assertEquals(curUserId(), suggestion.DecidedBy, 'The user is stored.');
+        this.assertFalse(PRLTitleMap::existForTitle(TestRawTitle), 'The title is still not in the map.');
+    }
+
+    private void insertSuggestion()
+    {
+        PRLTitleSuggestion suggestion;
+
+        suggestion.SuggestionId  = TestSuggestionId;
+        suggestion.RawTitle      = TestRawTitle;
+        suggestion.SuggestedRole = 'LEAD';
+        suggestion.Reason        = 'Sr. is senior, Whse is warehouse.';
+        suggestion.Source        = 'test';
+        suggestion.insert();
+    }
+
+    private PRLSuggestionContract newContract()
+    {
+        PRLSuggestionContract suggestionContract = new PRLSuggestionContract();
+
+        suggestionContract.parmSuggestionId(TestSuggestionId);
+
+        return suggestionContract;
+    }
+}

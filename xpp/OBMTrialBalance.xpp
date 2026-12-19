@@ -1,0 +1,85 @@
+/// <summary>
+/// The legacy trial balance on the cutover date, one row per legacy account and department.
+/// </summary>
+public class OBMTrialBalance extends common
+{
+
+    public void insert()
+    {
+        ttsbegin;
+        OBMBatch::checkRowsCanChange(this.BatchId);
+        this.checkSource();
+        this.clearValidation();
+        super();
+        ttscommit;
+    }
+
+    public void update()
+    {
+        ttsbegin;
+        // The row may be moving between batches, so both must still be open.
+        OBMBatch::checkRowsCanChange(this.orig().BatchId);
+        OBMBatch::checkRowsCanChange(this.BatchId);
+
+        if (this.sourceFieldsChanged())
+        {
+            this.checkSource();
+            this.clearValidation();
+        }
+
+        super();
+        ttscommit;
+    }
+
+    public void delete()
+    {
+        ttsbegin;
+        OBMBatch::checkRowsCanChange(this.BatchId);
+        super();
+        ttscommit;
+    }
+
+    /// <summary>
+    /// Refuses a row that no rule could judge: an amount with more than two decimals.
+    /// </summary>
+    private void checkSource()
+    {
+        if (OBMAmount::roundAmount(this.DebitAmount) != this.DebitAmount || OBMAmount::roundAmount(this.CreditAmount) != this.CreditAmount)
+        {
+            throw error(strFmt("@OBM:AmountDecimals", this.BatchId, this.LineNum));
+        }
+    }
+
+    /// <summary>
+    /// Drops the validation result, so a new or changed row never shows a status it did not earn.
+    /// </summary>
+    private void clearValidation()
+    {
+        this.RowStatus = OBMRowStatus::NotValidated;
+        this.RuleCodes = '';
+    }
+
+    private boolean sourceFieldsChanged()
+    {
+        OBMTrialBalance original = this.orig();
+
+        return this.BatchId       != original.BatchId
+            || this.LegacyAccount != original.LegacyAccount
+            || this.Department    != original.Department
+            || this.DebitAmount   != original.DebitAmount
+            || this.CreditAmount  != original.CreditAmount;
+    }
+
+    public static OBMTrialBalance find(OBMBatchId _batchId, OBMLineNumber _lineNum, boolean _forUpdate = false)
+    {
+        OBMTrialBalance trialBalance;
+
+        trialBalance.selectForUpdate(_forUpdate);
+
+        select firstonly trialBalance
+            where trialBalance.BatchId == _batchId
+               && trialBalance.LineNum == _lineNum;
+
+        return trialBalance;
+    }
+}

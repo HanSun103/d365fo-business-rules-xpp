@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMTargetLookup</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Answers whether the targets named by the legacy data exist in this company.
+/// </summary>
+/// <remarks>
+/// This is the only rule class that reads standard master data. Tests replace it with a stub,
+/// so the rules can be tested in a company that has no customers, vendors or chart of accounts.
+/// Answers are remembered, because thousands of open items share a few hundred parties.
+/// </remarks>
+public class OBMTargetLookup
+{
+    private const str CustomerKind    = 'C';
+    private const str VendorKind      = 'V';
+    private const str MainAccountKind = 'M';
+    private const str DepartmentKind  = 'D';
+
+    private DimensionAttribute  departmentAttribute;
+    private TransDate           cutoverDate;
+    private Set                 found;
+    private Set                 missing;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>new</Name>
+				<Source><![CDATA[
+    protected void new()
+    {
+        found   = new Set(Types::String);
+        missing = new Set(Types::String);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>newFromBatch</Name>
+				<Source><![CDATA[
+    public static OBMTargetLookup newFromBatch(OBMBatch _batch)
+    {
+        OBMTargetLookup targetLookup = new OBMTargetLookup();
+
+        targetLookup.initFromBatch(_batch);
+
+        return targetLookup;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>initFromBatch</Name>
+				<Source><![CDATA[
+    private void initFromBatch(OBMBatch _batch)
+    {
+        departmentAttribute = DimensionAttribute::findByName(_batch.DepartmentDimension);
+        cutoverDate         = _batch.CutoverDate;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>customerExists</Name>
+				<Source><![CDATA[
+    public boolean customerExists(CustVendAC _account)
+    {
+        str key = OBMKey::compose(CustomerKind, _account);
+
+        if (!this.isKnown(key))
+        {
+            this.remember(key, CustTable::exist(_account));
+        }
+
+        return found.in(key);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>vendorExists</Name>
+				<Source><![CDATA[
+    public boolean vendorExists(CustVendAC _account)
+    {
+        str key = OBMKey::compose(VendorKind, _account);
+
+        if (!this.isKnown(key))
+        {
+            this.remember(key, VendTable::exist(_account));
+        }
+
+        return found.in(key);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>mainAccountExists</Name>
+				<Source><![CDATA[
+    public boolean mainAccountExists(MainAccountNum _mainAccount)
+    {
+        str key = OBMKey::compose(MainAccountKind, _mainAccount);
+
+        if (!this.isKnown(key))
+        {
+            this.remember(key, MainAccount::findByMainAccountIdAndCOA(_mainAccount, LedgerChartOfAccounts::current()).RecId != 0);
+        }
+
+        return found.in(key);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>summaryAccounts</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Lists the control accounts a posting profile posts to, over all its customer or vendor setups.
+    /// </summary>
+    /// <param name = "_partyType">Customer or vendor.</param>
+    /// <param name = "_postingProfile">The posting profile.</param>
+    /// <returns>A container of main accounts, empty when the profile does not exist or has no setup.</returns>
+    public container summaryAccounts(OBMPartyType _partyType, PostingProfile _postingProfile)
+    {
+        container           accounts;
+        CustLedgerAccounts  custLedgerAccounts;
+        VendLedgerAccounts  vendLedgerAccounts;
+
+        if (_partyType == OBMPartyType::Customer)
+        {
+            while select SummaryLedgerDimension from custLedgerAccounts
+                where custLedgerAccounts.PostingProfile == _postingProfile
+            {
+                accounts += OBMTargetLookup::mainAccountOf(custLedgerAccounts.SummaryLedgerDimension);
+            }
+        }
+        else
+        {
+            while select SummaryLedgerDimension from vendLedgerAccounts
+                where vendLedgerAccounts.PostingProfile == _postingProfile
+            {
+                accounts += OBMTargetLookup::mainAccountOf(vendLedgerAccounts.SummaryLedgerDimension);
+            }
+        }
+
+        return accounts;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>mainAccountOf</Name>
+				<Source><![CDATA[
+    private static MainAccountNum mainAccountOf(LedgerDimensionDefaultAccount _ledgerDimension)
+    {
+        return MainAccount::find(DimensionAttributeValueCombination::find(_ledgerDimension).MainAccount).MainAccountId;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>departmentIsActive</Name>
+				<Source><![CDATA[
+    public boolean departmentIsActive(DimensionValue _department)
+    {
+        str key = OBMKey::compose(DepartmentKind, _department);
+
+        if (!this.isKnown(key))
+        {
+            this.remember(key, this.findActiveDepartment(_department));
+        }
+
+        return found.in(key);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>findActiveDepartment</Name>
+				<Source><![CDATA[
+    private boolean findActiveDepartment(DimensionValue _department)
+    {
+        DimensionAttributeValue attributeValue;
+
+        if (!departmentAttribute.RecId || !_department)
+        {
+            return false;
+        }
+
+        // D365 creates the dimension attribute value the first time a value is used. Asking for it
+        // to be created keeps a department that exists, but was never posted to, from being rejected.
+        attributeValue = DimensionAttributeValue::findByDimensionAttributeAndValueNoError(departmentAttribute, _department, false, true);
+
+        return attributeValue.RecId != 0
+            && attributeValue.IsSuspended == NoYes::No
+            && attributeValue.IsDeleted == NoYes::No
+            && (!attributeValue.ActiveFrom || attributeValue.ActiveFrom <= cutoverDate)
+            && (!attributeValue.ActiveTo || attributeValue.ActiveTo >= cutoverDate);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>isKnown</Name>
+				<Source><![CDATA[
+    private boolean isKnown(str _key)
+    {
+        return found.in(_key) || missing.in(_key);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>remember</Name>
+				<Source><![CDATA[
+    private void remember(str _key, boolean _exists)
+    {
+        if (_exists)
+        {
+            found.add(_key);
+        }
+        else
+        {
+            missing.add(_key);
+        }
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

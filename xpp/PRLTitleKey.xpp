@@ -1,0 +1,26 @@
+/// <summary>
+/// Builds the key raw titles are compared by.
+/// </summary>
+/// <remarks>
+/// A raw title arrives as someone typed it in the old system. Upper and lower case and leading,
+/// trailing and repeated spaces do not make it another title. Nothing else is ignored: whether
+/// two different spellings mean the same job is for a person to say, through the title map.
+/// </remarks>
+public final class PRLTitleKey
+{
+    private const str DoubleSpace = '  ';
+
+    public static PRLRawTitle normalize(str _rawTitle)
+    {
+        str title    = strLTrim(strRTrim(_rawTitle));
+        int position = strScan(title, DoubleSpace, 1, strLen(title));
+
+        while (position > 0)
+        {
+            title    = strDel(title, position, 1);
+            position = strScan(title, DoubleSpace, 1, strLen(title));
+        }
+
+        return OBMKey::normalize(title);
+    }
+}

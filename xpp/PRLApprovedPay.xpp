@@ -1,0 +1,35 @@
+/// <summary>
+/// The pay that finance approved for one employee of a pay run.
+/// </summary>
+/// <remarks>
+/// An employee has one approved amount per run: the unique key refuses a second one at import,
+/// because nothing would say which of the two is right.
+/// </remarks>
+public class PRLApprovedPay extends common
+{
+
+    public void insert()
+    {
+        ttsbegin;
+        PRLRun::checkLinesCanChange(this.RunId);
+        super();
+        ttscommit;
+    }
+
+    public void update()
+    {
+        ttsbegin;
+        PRLRun::checkLinesCanChange(this.orig().RunId);
+        PRLRun::checkLinesCanChange(this.RunId);
+        super();
+        ttscommit;
+    }
+
+    public void delete()
+    {
+        ttsbegin;
+        PRLRun::checkLinesCanChange(this.RunId);
+        super();
+        ttscommit;
+    }
+}

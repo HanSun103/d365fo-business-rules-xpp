@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLRunStatusTest</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Tests the status of a run after a reconciliation.
+/// </summary>
+[SysTestTarget(tableStr(PRLRun), UtilElementType::Table)]
+public final class PRLRunStatusTest extends SysTestCase
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>testPostedWithoutDifferenceIsReconciled</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testPostedWithoutDifferenceIsReconciled()
+    {
+        this.assertEquals(PRLRunStatus::Reconciled, PRLRun::statusAfterReconciliation(PRLRunStatus::JournalCreated, true, false), 'A posted journal without differences reconciles the run.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testNotPostedOrDifferentIsNotReconciled</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testNotPostedOrDifferentIsNotReconciled()
+    {
+        this.assertEquals(PRLRunStatus::JournalCreated, PRLRun::statusAfterReconciliation(PRLRunStatus::JournalCreated, false, false), 'An unposted journal does not reconcile.');
+        this.assertEquals(PRLRunStatus::JournalCreated, PRLRun::statusAfterReconciliation(PRLRunStatus::JournalCreated, true, true), 'A difference does not reconcile.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testLaterDifferenceTakesReconciledBack</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testLaterDifferenceTakesReconciledBack()
+    {
+        this.assertEquals(PRLRunStatus::JournalCreated, PRLRun::statusAfterReconciliation(PRLRunStatus::Reconciled, true, true), 'A run that was reconciled and now differs goes back to journal created.');
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

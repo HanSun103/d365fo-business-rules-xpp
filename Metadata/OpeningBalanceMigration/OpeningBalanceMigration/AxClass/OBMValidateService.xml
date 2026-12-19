@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMValidateService</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Validates a migration batch: every row rule and every batch gate.
+/// </summary>
+public class OBMValidateService extends SysOperationServiceBase
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>validate</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Validates the batch and stores the result on the rows and on the batch.
+    /// </summary>
+    /// <param name = "_contract">The batch to validate.</param>
+    public void validate(OBMBatchContract _contract)
+    {
+        OBMBatch        batch;
+        OBMRuleCodes    gates;
+
+        ttsbegin;
+
+        batch = OBMBatch::findLocked(_contract.parmBatchId());
+
+        batch.releaseIfJournalsDiscarded();
+
+        // The journals were built from the rows as they were validated then. A new validation
+        // could only disagree with journals that already exist.
+        if (batch.hasJournals())
+        {
+            throw error(strFmt("@OBM:ValidationRefused", batch.BatchId));
+        }
+
+        gates = OBMValidationRunner::construct(batch, OBMTargetLookup::newFromBatch(batch), Ledger::accountingCurrency()).run();
+
+        batch.Status    = gates != '' ? OBMBatchStatus::ValidationFailed : OBMBatchStatus::Validated;
+        batch.GateCodes = gates;
+        batch.update();
+
+        ttscommit;
+
+        if (gates)
+        {
+            warning(strFmt("@OBM:BatchFailedGates", batch.BatchId, gates));
+        }
+        else
+        {
+            info(strFmt("@OBM:BatchValidated", batch.BatchId));
+        }
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

@@ -1,0 +1,582 @@
+{
+ "set": "test",
+ "run": "3",
+ "model_requested": "claude-opus-5-5",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "effort": "low",
+ "titles": 142,
+ "seconds": 113.8,
+ "list_price_usd": 0.2518,
+ "suggestions": {
+  "T001": {
+   "role": "IT-SUPPORT",
+   "reason": "Help desk analyst for systems is user support work."
+  },
+  "T002": {
+   "role": "",
+   "reason": "Correctional work; no matching company role."
+  },
+  "T003": {
+   "role": "",
+   "reason": "Checker is too general; could be several occupations."
+  },
+  "T004": {
+   "role": "SHIPPER",
+   "reason": "Receiving stock is shipper/receiver work."
+  },
+  "T005": {
+   "role": "",
+   "reason": "Leasing agent; unclear fit with wholesale sales, please check."
+  },
+  "T006": {
+   "role": "",
+   "reason": "Typist; no clearly matching role listed."
+  },
+  "T007": {
+   "role": "INVENTORY",
+   "reason": "Salvage clerk usually falls under inventory control; please verify."
+  },
+  "T008": {
+   "role": "HR-OFFICER",
+   "reason": "Staffing officer is listed under HR officers."
+  },
+  "T009": {
+   "role": "FIN-MGR",
+   "reason": "Chief of accounting and financial control is management."
+  },
+  "T010": {
+   "role": "FIN-MGR",
+   "reason": "Controller of accounting is a financial manager."
+  },
+  "T011": {
+   "role": "HR-OFFICER",
+   "reason": "Personnel selection officer is recruitment work."
+  },
+  "T012": {
+   "role": "",
+   "reason": "Typesetting machine operator; no matching company role."
+  },
+  "T013": {
+   "role": "",
+   "reason": "Could be supervisor or coordinator; too vague."
+  },
+  "T014": {
+   "role": "ADMIN-ASST",
+   "reason": "Secretary (non-legal, non-medical) is an administrative assistant."
+  },
+  "T015": {
+   "role": "SHIPPER",
+   "reason": "Freight clerk work; check it isn't a logistician role."
+  },
+  "T016": {
+   "role": "",
+   "reason": "Editor; no matching company role."
+  },
+  "T017": {
+   "role": "",
+   "reason": "Fruit packing labour; unclear fit with material handler."
+  },
+  "T018": {
+   "role": "",
+   "reason": "Linguist; no matching company role."
+  },
+  "T019": {
+   "role": "",
+   "reason": "Retail sales isn't covered; sales rep role is wholesale."
+  },
+  "T020": {
+   "role": "",
+   "reason": "Construction trade; no matching company role."
+  },
+  "T021": {
+   "role": "",
+   "reason": "Could be storekeeper or inventory clerk; ambiguous."
+  },
+  "T022": {
+   "role": "DRIVER",
+   "reason": "Truck driver."
+  },
+  "T023": {
+   "role": "ACCOUNTANT",
+   "reason": "Chief of public accountants falls in auditors/accountants."
+  },
+  "T024": {
+   "role": "BUYER",
+   "reason": "Contracts officer is listed under procurement."
+  },
+  "T025": {
+   "role": "DRIVER",
+   "reason": "Dump truck driver is a listed example."
+  },
+  "T026": {
+   "role": "",
+   "reason": "Translator; no matching company role."
+  },
+  "T027": {
+   "role": "FIN-MGR",
+   "reason": "Finance chief is a financial manager."
+  },
+  "T028": {
+   "role": "",
+   "reason": "Could be HR officer or HR manager; check duties."
+  },
+  "T029": {
+   "role": "FIN-MGR",
+   "reason": "Audit services manager is listed under financial managers."
+  },
+  "T030": {
+   "role": "",
+   "reason": "Materials coordinator could be logistics, buyer or inventory."
+  },
+  "T031": {
+   "role": "",
+   "reason": "Financial officer is a different finance occupation; not accountant or manager"
+  },
+  "T032": {
+   "role": "",
+   "reason": "Aircraft maintenance occupation not among company roles"
+  },
+  "T033": {
+   "role": "",
+   "reason": "Repair shop coordination doesn't clearly fit any listed role"
+  },
+  "T034": {
+   "role": "",
+   "reason": "Could be shipper or logistics coordinator; too ambiguous"
+  },
+  "T035": {
+   "role": "",
+   "reason": "Air transport operations supervision not among company roles"
+  },
+  "T036": {
+   "role": "",
+   "reason": "Could be urban transport planning or logistics; unclear"
+  },
+  "T037": {
+   "role": "",
+   "reason": "Too general; could be logistics, inventory or military supply"
+  },
+  "T038": {
+   "role": "INVENTORY",
+   "reason": "Food inventory controller is inventory control work"
+  },
+  "T039": {
+   "role": "",
+   "reason": "Grain inspection supervision not among company roles"
+  },
+  "T040": {
+   "role": "ADMIN-ASST",
+   "reason": "Secretary (not legal/medical) is an administrative assistant"
+  },
+  "T041": {
+   "role": "ACCT-CLERK",
+   "reason": "Invoice clerk is an example under accounting clerks"
+  },
+  "T042": {
+   "role": "SHIPPER",
+   "reason": "Receiving checker does shipping and receiving clerk work"
+  },
+  "T043": {
+   "role": "",
+   "reason": "Supervises finance clerks; no supervisor role exists for that"
+  },
+  "T044": {
+   "role": "OFFICE-CLERK",
+   "reason": "Same work as medical records clerk example"
+  },
+  "T045": {
+   "role": "",
+   "reason": "Airport operations supervision not among company roles"
+  },
+  "T046": {
+   "role": "HANDLER",
+   "reason": "Conveyor console operator is a material handler example"
+  },
+  "T047": {
+   "role": "ACCT-CLERK",
+   "reason": "Hotel control clerk checks revenue and accounts; accounting clerk"
+  },
+  "T048": {
+   "role": "",
+   "reason": "Could be financial or air traffic controller; ambiguous"
+  },
+  "T049": {
+   "role": "SALES-MGR",
+   "reason": "National sales manager is a corporate sales manager"
+  },
+  "T050": {
+   "role": "",
+   "reason": "Too general to identify an occupation"
+  },
+  "T051": {
+   "role": "IT-SUPPORT",
+   "reason": "Help desk technician is a user support example"
+  },
+  "T052": {
+   "role": "",
+   "reason": "Lumber tallying may be grading or receiving; unclear"
+  },
+  "T053": {
+   "role": "STOREKEEPER",
+   "reason": "Parts stock clerk matches parts clerk example"
+  },
+  "T054": {
+   "role": "ACCT-CLERK",
+   "reason": "Costing clerk is an accounting clerk example"
+  },
+  "T055": {
+   "role": "",
+   "reason": "HR supervisor/manager level; HR officer role doesn't fit"
+  },
+  "T056": {
+   "role": "ACCT-CLERK",
+   "reason": "Checking invoices is invoice clerk work"
+  },
+  "T057": {
+   "role": "DRIVER",
+   "reason": "Truck driver hauling dangerous goods"
+  },
+  "T058": {
+   "role": "",
+   "reason": "Bank vault clerk belongs to banking occupation, not listed"
+  },
+  "T059": {
+   "role": "ACCOUNTANT",
+   "reason": "Chief public accountant matches chief accountant example"
+  },
+  "T060": {
+   "role": "",
+   "reason": "Veterinarian occupation not among company roles"
+  },
+  "T061": {
+   "role": "DRIVER",
+   "reason": "Low-bed semi-trailer driver is a transport truck driver."
+  },
+  "T062": {
+   "role": "",
+   "reason": "Home organizing service; not an occupation listed."
+  },
+  "T063": {
+   "role": "",
+   "reason": "'Spec' too vague to identify an occupation."
+  },
+  "T064": {
+   "role": "STOREKEEPER",
+   "reason": "Matches example 'automotive partsperson - retail'."
+  },
+  "T065": {
+   "role": "",
+   "reason": "Meeting/event planner occupation not among standard roles."
+  },
+  "T066": {
+   "role": "",
+   "reason": "Marine cargo lumper is longshore work, not listed."
+  },
+  "T067": {
+   "role": "STOREKEEPER",
+   "reason": "Retail auto parts counter clerk is a partsperson."
+  },
+  "T068": {
+   "role": "SALES-MGR",
+   "reason": "Export sales manager is a corporate sales manager."
+  },
+  "T069": {
+   "role": "OFFICE-CLERK",
+   "reason": "Municipal office clerk is general office support."
+  },
+  "T070": {
+   "role": "STOREKEEPER",
+   "reason": "Ship supply clerk resembles ship storeman; please verify."
+  },
+  "T071": {
+   "role": "",
+   "reason": "'Admin' too general; could be assistant, clerk, manager."
+  },
+  "T072": {
+   "role": "OFFICE-CLERK",
+   "reason": "Hospital unit clerk equals ward clerk example."
+  },
+  "T073": {
+   "role": "IT-SUPPORT",
+   "reason": "Help desk specialist is user support technician."
+  },
+  "T074": {
+   "role": "",
+   "reason": "'Coord' too general to identify an occupation."
+  },
+  "T075": {
+   "role": "",
+   "reason": "Tax analyst could be accountant, clerk, or financial analyst."
+  },
+  "T076": {
+   "role": "",
+   "reason": "Sales planning manager may be corporate sales; check duties."
+  },
+  "T077": {
+   "role": "SALES-REP",
+   "reason": "Wholesale lumber sales representative, non-technical."
+  },
+  "T078": {
+   "role": "ADMIN-ASST",
+   "reason": "Office administrative assistant is a listed example."
+  },
+  "T079": {
+   "role": "",
+   "reason": "'Agent' too general to identify an occupation."
+  },
+  "T080": {
+   "role": "IT-SUPPORT",
+   "reason": "Systems technical support analyst is listed example."
+  },
+  "T081": {
+   "role": "",
+   "reason": "Account manager could be sales rep or manager; check."
+  },
+  "T082": {
+   "role": "",
+   "reason": "Complaints adjuster is customer service/insurance, not listed."
+  },
+  "T083": {
+   "role": "",
+   "reason": "Retail managers occupation not among standard roles."
+  },
+  "T084": {
+   "role": "SHIPPER",
+   "reason": "Receiving room clerk is a shipping and receiving clerk."
+  },
+  "T085": {
+   "role": "BOOKKEEPER",
+   "reason": "Bookkeeper; ignore conflicting level tags."
+  },
+  "T086": {
+   "role": "",
+   "reason": "Water well driller occupation not among standard roles."
+  },
+  "T087": {
+   "role": "",
+   "reason": "Supermarket jigger operator may be stock/handler; unclear."
+  },
+  "T088": {
+   "role": "",
+   "reason": "Acupuncturist is a health occupation, not listed."
+  },
+  "T089": {
+   "role": "",
+   "reason": "Rate clerk ambiguous; freight-rate would be ACCT-CLERK."
+  },
+  "T090": {
+   "role": "",
+   "reason": "Labour force consultant may be economist or HR; unclear."
+  },
+  "T091": {
+   "role": "IT-SUPPORT",
+   "reason": "IT technical support representative; level II ignored."
+  },
+  "T092": {
+   "role": "SHIPPER",
+   "reason": "Receiving clerk for returns; shipping and receiving clerk."
+  },
+  "T093": {
+   "role": "BUYER",
+   "reason": "Oil and gas land agent; confirm not a real estate agent."
+  },
+  "T094": {
+   "role": "INVENTORY",
+   "reason": "Purchasing control clerk; matches purchasing/inventory control clerk."
+  },
+  "T095": {
+   "role": "HR-OFFICER",
+   "reason": "Recruiting officer equals recruitment specialist."
+  },
+  "T096": {
+   "role": "",
+   "reason": "Too general; 'Rep' could be many occupations."
+  },
+  "T097": {
+   "role": "",
+   "reason": "Unclear: auditor (ACCOUNTANT) or audit manager (FIN-MGR)."
+  },
+  "T098": {
+   "role": "SC-SUPV",
+   "reason": "Supervises transportation route schedulers; scheduling coordination supervisor."
+  },
+  "T099": {
+   "role": "",
+   "reason": "Could be secretary (ADMIN-ASST) or office clerk."
+  },
+  "T100": {
+   "role": "ACCT-CLERK",
+   "reason": "Tariff clerk is like freight-rate clerk."
+  },
+  "T101": {
+   "role": "HANDLER",
+   "reason": "Electric truck operator moves materials, like forklift operator."
+  },
+  "T102": {
+   "role": "SHIPPER",
+   "reason": "Freight checker checks incoming/outgoing shipments; shipper-receiver work."
+  },
+  "T103": {
+   "role": "DRIVER",
+   "reason": "Line-haul driver is a long haul truck driver."
+  },
+  "T104": {
+   "role": "ACCOUNTANT",
+   "reason": "Accountant title; production or industrial accounting."
+  },
+  "T105": {
+   "role": "ACCT-CLERK",
+   "reason": "Bookkeeping clerk is a clerk, not bookkeeper technician."
+  },
+  "T106": {
+   "role": "BUYER",
+   "reason": "Purchasing contracts analyst; contracts officer/sourcing analyst work."
+  },
+  "T107": {
+   "role": "",
+   "reason": "Grain elevator worker; no matching occupation listed."
+  },
+  "T108": {
+   "role": "",
+   "reason": "Manager level unclear; head shipper would be SC-SUPV."
+  },
+  "T109": {
+   "role": "",
+   "reason": "Hand bundling is labourer work; no matching role."
+  },
+  "T110": {
+   "role": "FIN-MGR",
+   "reason": "Accounting department manager, like director of accounting."
+  },
+  "T111": {
+   "role": "LOGISTICS",
+   "reason": "Production expediter coordinates production schedules."
+  },
+  "T112": {
+   "role": "SALES-REP",
+   "reason": "Non-technical services sales rep, like security services sales."
+  },
+  "T113": {
+   "role": "",
+   "reason": "'Asst' too general to identify an occupation."
+  },
+  "T114": {
+   "role": "SALES-REP",
+   "reason": "Sells delivery services; like freight sales agent."
+  },
+  "T115": {
+   "role": "OFFICE-CLERK",
+   "reason": "Records clerk; general office support."
+  },
+  "T116": {
+   "role": "IT-SUPPORT",
+   "reason": "Technical support agent; user support technician."
+  },
+  "T117": {
+   "role": "",
+   "reason": "'Dist Ofcr' ambiguous: district or distribution officer."
+  },
+  "T118": {
+   "role": "",
+   "reason": "Screenwriter; occupation not in company roles."
+  },
+  "T119": {
+   "role": "",
+   "reason": "Construction painter; trade not in company roles."
+  },
+  "T120": {
+   "role": "STOREKEEPER",
+   "reason": "Aviation partsperson; partsperson occupation, level ignored."
+  },
+  "T121": {
+   "role": "OFFICE-CLERK",
+   "reason": "Hospital department office clerk; like ward clerk example. Verify duties."
+  },
+  "T122": {
+   "role": "",
+   "reason": "Budget officer likely financial analyst; not among roles."
+  },
+  "T123": {
+   "role": "",
+   "reason": "Government program officer occupation; company has no such role."
+  },
+  "T124": {
+   "role": "BUYER",
+   "reason": "Purchasing contracts officer matches contracts officer example."
+  },
+  "T125": {
+   "role": "",
+   "reason": "Food service or school aide; no matching role."
+  },
+  "T126": {
+   "role": "STOREKEEPER",
+   "reason": "Keeper of machine shop stores; like tool room attendant."
+  },
+  "T127": {
+   "role": "ADMIN-ASST",
+   "reason": "Secretary, non-legal non-medical, finance department."
+  },
+  "T128": {
+   "role": "",
+   "reason": "GIS technician occupation not among company roles."
+  },
+  "T129": {
+   "role": "SALES-REP",
+   "reason": "Wholesale non-technical sales coordination."
+  },
+  "T130": {
+   "role": "ACCT-CLERK",
+   "reason": "Accounts payable and receivable clerk examples."
+  },
+  "T131": {
+   "role": "",
+   "reason": "HR technician may be assistant or officer; unclear."
+  },
+  "T132": {
+   "role": "",
+   "reason": "Tax evaluator could be assessor or accountant; unclear."
+  },
+  "T133": {
+   "role": "",
+   "reason": "Analyst too general to identify one role."
+  },
+  "T134": {
+   "role": "SALES-REP",
+   "reason": "Manufacturer's representative, wholesale non-technical sales."
+  },
+  "T135": {
+   "role": "",
+   "reason": "Logistician alone ambiguous: production logistics, military, or analyst."
+  },
+  "T136": {
+   "role": "SALES-MGR",
+   "reason": "Channel sales manager is corporate sales manager."
+  },
+  "T137": {
+   "role": "BUYER",
+   "reason": "Purchaser matches purchasing agent; not purchasing clerk."
+  },
+  "T138": {
+   "role": "",
+   "reason": "Mechanic trade not among company roles."
+  },
+  "T139": {
+   "role": "DRIVER",
+   "reason": "Long haul truck driver example."
+  },
+  "T140": {
+   "role": "",
+   "reason": "Officer too general to identify one role."
+  },
+  "T141": {
+   "role": "",
+   "reason": "Sorter could be mail, recycling, or warehouse; unclear."
+  },
+  "T142": {
+   "role": "",
+   "reason": "Fishing vessel master occupation not among roles."
+  }
+ }
+}

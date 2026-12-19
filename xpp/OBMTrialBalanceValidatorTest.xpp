@@ -1,0 +1,189 @@
+/// <summary>
+/// Tests every trial balance row rule, alone and together.
+/// </summary>
+[SysTestTarget(classStr(OBMTrialBalanceValidator), UtilElementType::Class)]
+public final class OBMTrialBalanceValidatorTest extends SysTestCase
+{
+    private const str ClearingAccount = '999000';
+
+    private OBMAccountMapping   accountMapping;
+    private OBMTargetLookupStub targetLookup;
+
+    public void setUp()
+    {
+        super();
+
+        accountMapping = OBMAccountMapping::construct();
+        this.addMapping('1000', OBMTreatment::Ledger, '110100');
+        this.addMapping('1200', OBMTreatment::CustomerControl, '130100');
+        this.addMapping('2000', OBMTreatment::VendorControl, '200100');
+        this.addMapping('4000', OBMTreatment::RetainedEarnings, '330000');
+        this.addMapping('1500', OBMTreatment::Ledger, '150000');
+        this.addMapping('1998', OBMTreatment::Ledger, '130100');
+        this.addMapping('1999', OBMTreatment::Ledger, ClearingAccount);
+        this.addMapping('4999', OBMTreatment::RetainedEarnings, '200100');
+        this.addMapping('1210', OBMTreatment::CustomerControl, '139999');
+        this.addMapping('1995', OBMTreatment::Ledger, '139999');
+
+        // 150000 and 139999 are mapped but are not in the chart of accounts.
+        targetLookup = OBMTargetLookupStub::construct();
+        targetLookup.addMainAccounts(['110100', '130100', '200100', '330000', ClearingAccount]);
+        targetLookup.addDepartments(['SALES', 'OPS']);
+    }
+
+    [SysTestMethod]
+    public void testValidRowHasNoCode()
+    {
+        OBMTrialBalance validRow = this.row('1000', 'SALES', 100.0, 0.0);
+
+        this.assertEquals('', this.codesAlone(validRow), 'A correct row has no code.');
+        this.assertEquals(OBMRowStatus::Valid, OBMTrialBalanceValidator::statusOf(validRow, ''), 'A correct row is valid.');
+    }
+
+    [SysTestMethod]
+    public void testUnmappedAccountIsT01Only()
+    {
+        // T05 and T06 need a mapping, so an unmapped account gets neither.
+        this.assertEquals('T01', this.codesAlone(this.row('9999', '', 100.0, 0.0)), 'An account missing from the map is T01 alone.');
+    }
+
+    [SysTestMethod]
+    public void testWrongAmountsAreT02()
+    {
+        this.assertEquals('T02', this.codesAlone(this.row('1000', '', -0.01, 0.0)), 'A negative debit is rejected.');
+        this.assertEquals('T02', this.codesAlone(this.row('1000', '', 0.0, -0.01)), 'A negative credit is rejected.');
+        this.assertEquals('T02', this.codesAlone(this.row('1000', '', 10.0, 0.01)), 'Debit and credit together are rejected.');
+        this.assertEquals('', this.codesAlone(this.row('1000', '', 0.0, 10.0)), 'A credit alone is accepted.');
+    }
+
+    [SysTestMethod]
+    public void testDuplicateRejectsEveryCopy()
+    {
+        OBMTrialBalance             firstCopy  = this.row('1000', 'SALES', 100.0, 0.0);
+        OBMTrialBalance             secondCopy = this.row('1000', 'sales', 0.0, 40.0);
+        OBMTrialBalance             otherRow   = this.row('1000', 'OPS', 5.0, 0.0);
+        OBMTrialBalanceValidator    validator  = this.newValidator();
+
+        validator.register(firstCopy);
+        validator.register(secondCopy);
+        validator.register(otherRow);
+
+        this.assertEquals('T03', validator.validate(firstCopy), 'The first copy is rejected.');
+        this.assertEquals('T03', validator.validate(secondCopy), 'A copy that differs only in case is rejected.');
+        this.assertEquals('', validator.validate(otherRow), 'Another department is not a duplicate.');
+    }
+
+    [SysTestMethod]
+    public void testBlankDepartmentCountsAsValueInT03()
+    {
+        OBMTrialBalance             firstCopy  = this.row('4000', '', 0.0, 100.0);
+        OBMTrialBalance             secondCopy = this.row('4000', '', 0.0, 50.0);
+        OBMTrialBalance             withDept   = this.row('4000', 'OPS', 0.0, 25.0);
+        OBMTrialBalanceValidator    validator  = this.newValidator();
+
+        validator.register(firstCopy);
+        validator.register(secondCopy);
+        validator.register(withDept);
+
+        this.assertEquals('T03', validator.validate(firstCopy), 'The same account twice with no department is a duplicate.');
+        this.assertEquals('T03', validator.validate(secondCopy), 'Every copy is rejected.');
+        this.assertEquals('', validator.validate(withDept), 'A blank department and a department are different keys.');
+    }
+
+    [SysTestMethod]
+    public void testInactiveDepartmentIsT04()
+    {
+        this.assertEquals('T04', this.codesAlone(this.row('1000', 'CLOSED', 100.0, 0.0)), 'An unknown or inactive department is rejected.');
+        this.assertEquals('', this.codesAlone(this.row('1000', '', 100.0, 0.0)), 'A blank department is not checked.');
+        this.assertEquals('', this.codesAlone(this.row('1000', 'ops', 100.0, 0.0)), 'Departments are compared without regard to case.');
+    }
+
+    [SysTestMethod]
+    public void testMissingMainAccountIsT05()
+    {
+        this.assertEquals('T05', this.codesAlone(this.row('1500', '', 100.0, 0.0)), 'A mapped main account that does not exist is rejected.');
+    }
+
+    [SysTestMethod]
+    public void testT05CoversControlAccounts()
+    {
+        // The balance of a control account goes to the clearing account, but its mapped account
+        // is still used in reconciliation, so it must exist as well.
+        this.assertEquals('T05', this.codesAlone(this.row('1210', '', 100.0, 0.0)), 'A control account that does not exist is rejected.');
+        this.assertEquals('', this.codesAlone(this.row('1200', '', 100.0, 0.0)), 'A control account that exists is accepted.');
+    }
+
+    [SysTestMethod]
+    public void testReservedAccountIsT06()
+    {
+        this.assertEquals('T06', this.codesAlone(this.row('1999', '', 100.0, 0.0)), 'A ledger account mapped to the clearing account is rejected.');
+        this.assertEquals('T06', this.codesAlone(this.row('1998', '', 100.0, 0.0)), 'A ledger account mapped to a control account is rejected.');
+        this.assertEquals('T06', this.codesAlone(this.row('4999', '', 0.0, 100.0)), 'A retained earnings account mapped to a control account is rejected.');
+        this.assertEquals('', this.codesAlone(this.row('2000', '', 0.0, 100.0)), 'A control account itself is not rejected.');
+    }
+
+    [SysTestMethod]
+    public void testEveryCodeIsReportedInOrder()
+    {
+        OBMTrialBalance             unmapped  = this.row('9999', 'CLOSED', -1.0, 5.0);
+        OBMTrialBalance             unmapped2 = this.row('9999', 'closed', 1.0, 0.0);
+        OBMTrialBalance             mapped    = this.row('1995', 'CLOSED', 3.0, 4.0);
+        OBMTrialBalance             mapped2   = this.row('1995', 'CLOSED', 3.0, 0.0);
+        OBMTrialBalanceValidator    validator = this.newValidator();
+
+        validator.register(unmapped);
+        validator.register(unmapped2);
+        validator.register(mapped);
+        validator.register(mapped2);
+
+        this.assertEquals('T01;T02;T03;T04', validator.validate(unmapped), 'An unmapped row gets every code that needs no mapping.');
+        this.assertEquals('T02;T03;T04;T05;T06', validator.validate(mapped), 'A mapped row gets every other code, in code order.');
+    }
+
+    [SysTestMethod]
+    public void testStatus()
+    {
+        OBMTrialBalance zeroRow = this.row('1000', '', 0.0, 0.0);
+
+        this.assertEquals(OBMRowStatus::Skipped, OBMTrialBalanceValidator::statusOf(zeroRow, ''), 'A zero row with no code is skipped.');
+        this.assertEquals(OBMRowStatus::Rejected, OBMTrialBalanceValidator::statusOf(zeroRow, 'T01'), 'A zero row with a code is rejected, not skipped.');
+        this.assertEquals(OBMRowStatus::Rejected, OBMTrialBalanceValidator::statusOf(this.row('1000', '', 1.0, 0.0), 'T04'), 'Any code rejects the row.');
+        this.assertEquals(OBMRowStatus::Valid, OBMTrialBalanceValidator::statusOf(this.row('1000', '', 0.0, 0.01), ''), 'One cent is enough to be valid.');
+    }
+
+    private void addMapping(OBMLegacyAccount _legacyAccount, OBMTreatment _treatment, MainAccountNum _mainAccount)
+    {
+        OBMAccountMap accountMap;
+
+        accountMap.LegacyAccount = _legacyAccount;
+        accountMap.Treatment     = _treatment;
+        accountMap.MainAccountId = _mainAccount;
+        accountMapping.add(accountMap);
+    }
+
+    private OBMTrialBalance row(OBMLegacyAccount _legacyAccount, DimensionValue _department, AmountMST _debit, AmountMST _credit)
+    {
+        OBMTrialBalance trialBalance;
+
+        trialBalance.LegacyAccount = _legacyAccount;
+        trialBalance.Department    = _department;
+        trialBalance.DebitAmount   = _debit;
+        trialBalance.CreditAmount  = _credit;
+
+        return trialBalance;
+    }
+
+    private OBMTrialBalanceValidator newValidator()
+    {
+        return OBMTrialBalanceValidator::construct(accountMapping, targetLookup, ClearingAccount);
+    }
+
+    private OBMRuleCodes codesAlone(OBMTrialBalance _row)
+    {
+        OBMTrialBalanceValidator validator = this.newValidator();
+
+        validator.register(_row);
+
+        return validator.validate(_row);
+    }
+}

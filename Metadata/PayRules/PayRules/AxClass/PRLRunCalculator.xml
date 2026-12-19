@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLRunCalculator</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Calculates the lines of a pay run and writes each line's result.
+/// </summary>
+/// <remarks>
+/// Both the calculate operation and journal creation run this class, so there is one definition
+/// of a run without open lines. The caller holds the lock on the run and decides what to do
+/// with the number of open lines.
+/// </remarks>
+public final class PRLRunCalculator
+{
+    private PRLRun payRun;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>construct</Name>
+				<Source><![CDATA[
+    public static PRLRunCalculator construct(PRLRun _run)
+    {
+        PRLRunCalculator calculator = new PRLRunCalculator();
+
+        calculator.init(_run);
+
+        return calculator;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>init</Name>
+				<Source><![CDATA[
+    private void init(PRLRun _run)
+    {
+        payRun = _run;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>run</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Calculates every line of the run, and keeps or lapses the decisions made on them.
+    /// </summary>
+    /// <returns>The number of open lines after the calculation.</returns>
+    public int run()
+    {
+        PRLLineCalculator   lineCalculator;
+        int                 openLines;
+
+        if (payRun.PeriodStart > payRun.PeriodEnd)
+        {
+            throw error(strFmt("@PRL:PeriodInvalid", payRun.RunId));
+        }
+
+        // The title map, the rules of the period and the approved pay are each read once.
+        lineCalculator = PRLLineCalculator::construct(
+            PRLTitleRoles::newFromTitleMap(),
+            PRLRuleMatcher::newForPeriod(payRun.PeriodStart, payRun.PeriodEnd),
+            this.approvedPay(),
+            payRun.PeriodStart,
+            payRun.PeriodEnd);
+
+        ttsbegin;
+        this.registerLines(lineCalculator);
+        this.replaceUnmatchedLines(lineCalculator);
+        openLines = this.calculateLines(lineCalculator);
+        ttscommit;
+
+        return openLines;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>approvedPay</Name>
+				<Source><![CDATA[
+    private OBMBalanceSet approvedPay()
+    {
+        OBMBalanceSet   result = OBMBalanceSet::construct();
+        PRLApprovedPay  approvedRow;
+
+        while select EmployeeId, Amount from approvedRow
+            where approvedRow.RunId == payRun.RunId
+        {
+            result.add(approvedRow.EmployeeId, '', approvedRow.Amount);
+        }
+
+        return result;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>registerLines</Name>
+				<Source><![CDATA[
+    private void registerLines(PRLLineCalculator _lineCalculator)
+    {
+        PRLPayLine payLine;
+
+        // First pass: a duplicate is only visible once every line has been counted.
+        while select payLine
+            where payLine.RunId == payRun.RunId
+        {
+            _lineCalculator.register(payLine);
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>replaceUnmatchedLines</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Replaces the lines that stand for approved pay without an employee in the payRun.
+    /// </summary>
+    /// <remarks>
+    /// These lines are a result, not source data, and can never carry a decision, so nothing is
+    /// lost by building them again from the approved pay as it is now.
+    /// </remarks>
+    private void replaceUnmatchedLines(PRLLineCalculator _lineCalculator)
+    {
+        PRLPayLine      payLine;
+        ListEnumerator  enumerator = _lineCalculator.unmatchedEmployees().getEnumerator();
+
+        // The run is locked, so the check per line in delete() is not needed.
+        payLine.skipDataMethods(true);
+
+        delete_from payLine
+            where payLine.RunId   == payRun.RunId
+               && payLine.LineNum == 0;
+
+        payLine.skipDataMethods(false);
+
+        while (enumerator.moveNext())
+        {
+            payLine.clear();
+            payLine.RunId      = payRun.RunId;
+            payLine.EmployeeId = enumerator.current();
+            payLine.insert();
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>calculateLines</Name>
+				<Source><![CDATA[
+    private int calculateLines(PRLLineCalculator _lineCalculator)
+    {
+        Map         decisions = this.currentDecisions();
+        PRLPayLine  payLine;
+        int         openLines;
+
+        while select forupdate payLine
+            where payLine.RunId == payRun.RunId
+        {
+            _lineCalculator.calculate(payLine);
+            this.applyDecision(payLine, decisions);
+
+            if (payLine.Status == PRLLineStatus::Open)
+            {
+                openLines++;
+            }
+
+            if (payLine.resultChanged())
+            {
+                // The run is locked and only result fields changed, so the checks in update() are not needed.
+                payLine.doUpdate();
+            }
+        }
+
+        this.lapseAll(decisions);
+
+        return openLines;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>currentDecisions</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Reads the decisions of the run that have not lapsed, in one select.
+    /// </summary>
+    /// <returns>A map of line key to <c>PRLDecision</c> record.</returns>
+    private Map currentDecisions()
+    {
+        Map         decisions = new Map(Types::String, Types::Record);
+        PRLDecision decision;
+
+        while select decision
+            where decision.RunId  == payRun.RunId
+               && decision.Status == PRLDecisionStatus::Current
+        {
+            decisions.insert(PRLRunCalculator::lineKey(decision.LineNum, decision.EmployeeId), decision);
+        }
+
+        return decisions;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>applyDecision</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Approves a just calculated line again when its decision still counts.
+    /// </summary>
+    /// <remarks>
+    /// A decision that is used is taken out of the map. What is left in the map after the last
+    /// line is a decision whose case changed or whose line is gone, and lapses.
+    /// </remarks>
+    private void applyDecision(PRLPayLine _line, Map _decisions)
+    {
+        str         lineKey = PRLRunCalculator::lineKey(_line.LineNum, _line.EmployeeId);
+        PRLDecision decision;
+
+        if (!_decisions.exists(lineKey))
+        {
+            return;
+        }
+
+        decision = _decisions.lookup(lineKey);
+
+        if (PRLDecisionPolicy::stillApplies(decision, _line))
+        {
+            _line.Status    = PRLLineStatus::Approved;
+            _line.PayAmount = decision.DecidedAmount;
+            _decisions.remove(lineKey);
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>lapseAll</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Lets every decision lapse that no line confirmed in this calculation.
+    /// </summary>
+    /// <remarks>
+    /// Lapsing is final. If the old case comes back later, a person must decide on it again.
+    /// </remarks>
+    private void lapseAll(Map _decisions)
+    {
+        MapEnumerator   enumerator = _decisions.getEnumerator();
+        PRLDecision     decision;
+
+        while (enumerator.moveNext())
+        {
+            decision = enumerator.currentValue();
+            PRLDecision::lapse(decision.RecId);
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>lineKey</Name>
+				<Source><![CDATA[
+    private static str lineKey(OBMLineNumber _lineNum, PRLEmployeeId _employeeId)
+    {
+        return OBMKey::compose(int2Str(_lineNum), _employeeId);
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

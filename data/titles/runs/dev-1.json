@@ -1,0 +1,126 @@
+{
+ "set": "dev",
+ "run": "1",
+ "model_requested": "claude-opus-5-5",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "effort": "low",
+ "titles": 28,
+ "seconds": 24.1,
+ "list_price_usd": 0.0744,
+ "suggestions": {
+  "D001": {
+   "role": "",
+   "reason": "Too general; tech could be any occupation."
+  },
+  "D002": {
+   "role": "",
+   "reason": "Manager with no field given."
+  },
+  "D003": {
+   "role": "SALES-MGR",
+   "reason": "Sales director outside retail/wholesale is a corporate sales manager."
+  },
+  "D004": {
+   "role": "",
+   "reason": "Unclear whether manager, analyst or clerk level."
+  },
+  "D005": {
+   "role": "ACCT-CLERK",
+   "reason": "Account verification clerk is an accounting clerk job."
+  },
+  "D006": {
+   "role": "OFFICE-CLERK",
+   "reason": "Card filer is a filing clerk."
+  },
+  "D007": {
+   "role": "",
+   "reason": "Could be material handler or storekeeper; check duties."
+  },
+  "D008": {
+   "role": "IT-SUPPORT",
+   "reason": "IT support technician is a user support technician."
+  },
+  "D009": {
+   "role": "SALES-REP",
+   "reason": "Sells freight transportation services, like a freight sales agent."
+  },
+  "D010": {
+   "role": "ADMIN-ASST",
+   "reason": "Secretary role; check it's not a receptionist."
+  },
+  "D011": {
+   "role": "LOGISTICS",
+   "reason": "Material coordinator is like a supply control coordinator; check duties."
+  },
+  "D012": {
+   "role": "SC-SUPV",
+   "reason": "Manufacturing orders clerks supervisor is a production clerks supervisor."
+  },
+  "D013": {
+   "role": "STOREKEEPER",
+   "reason": "Parts and equipment warehouse person is a partsperson or storekeeper."
+  },
+  "D014": {
+   "role": "",
+   "reason": "Glazier trade; the company has no such role."
+  },
+  "D015": {
+   "role": "",
+   "reason": "Supervisor with no field given."
+  },
+  "D016": {
+   "role": "ACCOUNTANT",
+   "reason": "Tax adviser matches income tax expert; check it's not return preparation."
+  },
+  "D017": {
+   "role": "",
+   "reason": "Advertising media buyer is likely not procurement; check."
+  },
+  "D018": {
+   "role": "",
+   "reason": "Transport inspector; the company has no such role."
+  },
+  "D019": {
+   "role": "",
+   "reason": "Housekeeping manager; the company has no such role."
+  },
+  "D020": {
+   "role": "INVENTORY",
+   "reason": "Control clerk for food and beverage inventory."
+  },
+  "D021": {
+   "role": "",
+   "reason": "Floor covering installer; the company has no such role."
+  },
+  "D022": {
+   "role": "",
+   "reason": "HR professional or manager level, not an HR officer."
+  },
+  "D023": {
+   "role": "",
+   "reason": "Fashion consultant; the company has no such role."
+  },
+  "D024": {
+   "role": "",
+   "reason": "Dentist; the company has no such role."
+  },
+  "D025": {
+   "role": "SHIPPER",
+   "reason": "Warehouse receiver is a shipper-receiver."
+  },
+  "D026": {
+   "role": "",
+   "reason": "Investment research director; the company has no such role."
+  },
+  "D027": {
+   "role": "",
+   "reason": "Operator with no field given."
+  },
+  "D028": {
+   "role": "DRIVER",
+   "reason": "Commercial truck driver is a transport truck driver."
+  }
+ }
+}

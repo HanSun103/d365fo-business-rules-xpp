@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLLineApprovalContract</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// The parameter of a decision on a pay line: the line, the amount to pay and the reason.
+/// </summary>
+[DataContractAttribute]
+public final class PRLLineApprovalContract
+{
+    private PRLRunId        runId;
+    private OBMLineNumber   lineNum;
+    private PRLEmployeeId   employeeId;
+    private AmountMST       amount;
+    private PRLReason       reason;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>parmRunId</Name>
+				<Source><![CDATA[
+    [DataMemberAttribute('RunId')]
+    public PRLRunId parmRunId(PRLRunId _runId = runId)
+    {
+        runId = _runId;
+
+        return runId;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>parmLineNum</Name>
+				<Source><![CDATA[
+    [DataMemberAttribute('LineNum')]
+    public OBMLineNumber parmLineNum(OBMLineNumber _lineNum = lineNum)
+    {
+        lineNum = _lineNum;
+
+        return lineNum;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>parmEmployeeId</Name>
+				<Source><![CDATA[
+    [DataMemberAttribute('EmployeeId')]
+    public PRLEmployeeId parmEmployeeId(PRLEmployeeId _employeeId = employeeId)
+    {
+        employeeId = _employeeId;
+
+        return employeeId;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>parmAmount</Name>
+				<Source><![CDATA[
+    [DataMemberAttribute('Amount')]
+    public AmountMST parmAmount(AmountMST _amount = amount)
+    {
+        amount = _amount;
+
+        return amount;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>parmReason</Name>
+				<Source><![CDATA[
+    [DataMemberAttribute('Reason')]
+    public PRLReason parmReason(PRLReason _reason = reason)
+    {
+        reason = _reason;
+
+        return reason;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

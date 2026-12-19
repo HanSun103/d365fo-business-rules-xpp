@@ -1,0 +1,26 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Rule and reconciliation tests
+        run: uv run pytest
+      - name: X++ test data and the results page match the samples
+        run: |
+          uv run python tools/build_sample_class.py --check
+          uv run python tools/build_pay_sample_class.py --check
+          uv run python tools/build_page.py --check
+      - name: Static checks on the X++ model (not a compile)
+        run: uv run python tools/check_model.py
+      - name: Do the tests notice a broken rule?
+        run: uv run python tools/mutation_check.py

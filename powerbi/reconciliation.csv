@@ -1,0 +1,125 @@
+scenario,check,account_or_party,name,department,expected,posted,difference
+No mistake,Ledger accounts,110100,,,196820.55,196820.55,0.00
+No mistake,Ledger accounts,120900,,,-4200.00,-4200.00,0.00
+No mistake,Ledger accounts,130100,,OPS,451296.00,451296.00,0.00
+No mistake,Ledger accounts,130100,,SERVICE,21060.00,21060.00,0.00
+No mistake,Ledger accounts,140000,,,9800.00,9800.00,0.00
+No mistake,Ledger accounts,150000,,ADMIN,28500.00,28500.00,0.00
+No mistake,Ledger accounts,150000,,OPS,96000.00,96000.00,0.00
+No mistake,Ledger accounts,150900,,ADMIN,-11875.00,-11875.00,0.00
+No mistake,Ledger accounts,150900,,OPS,-41600.00,-41600.00,0.00
+No mistake,Ledger accounts,210000,,,-18740.25,-18740.25,0.00
+No mistake,Ledger accounts,220000,,,-14435.25,-14435.25,0.00
+No mistake,Ledger accounts,230000,,,-14326.80,-14326.80,0.00
+No mistake,Ledger accounts,250000,,,-150000.00,-150000.00,0.00
+No mistake,Ledger accounts,300000,,,-100000.00,-100000.00,0.00
+No mistake,Ledger accounts,310000,,,-571325.04,-571325.04,0.00
+No mistake,Customer and vendor totals,120000,,,232155.75,232155.75,0.00
+No mistake,Customer and vendor totals,200000,,,-109129.96,-109129.96,0.00
+No mistake,Clearing account,999000,,,0.00,0.00,0.00
+No mistake,Each customer,C-1001,Borealis Lab Supply Inc.,,24512.75,24512.75,0.00
+No mistake,Each customer,C-1002,Kestrel Process Controls Ltd.,,55584.55,55584.55,0.00
+No mistake,Each customer,C-1003,Tamarack Environmental Services Inc.,,13565.50,13565.50,0.00
+No mistake,Each customer,C-1004,Harbourview Calibration Corp.,,31542.42,31542.42,0.00
+No mistake,Each customer,C-1005,Mesa Verde Analytical LLC,,44125.90,44125.90,0.00
+No mistake,Each customer,C-1006,Rheinfeld Messtechnik GmbH,,27024.63,27024.63,0.00
+No mistake,Each customer,C-1007,Stonebridge Municipal Utilities,,35800.00,35800.00,0.00
+No mistake,Each vendor,V-2001,Algonquin Sensor Works Inc.,,-36605.60,-36605.60,0.00
+No mistake,Each vendor,V-2002,Pacific Coast Freight Lines Ltd.,,-6295.15,-6295.15,0.00
+No mistake,Each vendor,V-2003,Delmarva Precision Components LLC,,-37836.05,-37836.05,0.00
+No mistake,Each vendor,V-2004,Nordlicht Optik GmbH,,-16348.26,-16348.26,0.00
+No mistake,Each vendor,V-2005,Prairie Office Outfitters Ltd.,,-1284.33,-1284.33,0.00
+No mistake,Each vendor,V-2006,Lakehead Property Management Ltd.,,-10760.57,-10760.57,0.00
+Amount changed by 100.00,Ledger accounts,110100,,,196820.55,196820.55,0.00
+Amount changed by 100.00,Ledger accounts,120900,,,-4200.00,-4200.00,0.00
+Amount changed by 100.00,Ledger accounts,130100,,OPS,451296.00,451296.00,0.00
+Amount changed by 100.00,Ledger accounts,130100,,SERVICE,21060.00,21060.00,0.00
+Amount changed by 100.00,Ledger accounts,140000,,,9800.00,9800.00,0.00
+Amount changed by 100.00,Ledger accounts,150000,,ADMIN,28500.00,28500.00,0.00
+Amount changed by 100.00,Ledger accounts,150000,,OPS,96000.00,96000.00,0.00
+Amount changed by 100.00,Ledger accounts,150900,,ADMIN,-11875.00,-11875.00,0.00
+Amount changed by 100.00,Ledger accounts,150900,,OPS,-41600.00,-41600.00,0.00
+Amount changed by 100.00,Ledger accounts,210000,,,-18740.25,-18740.25,0.00
+Amount changed by 100.00,Ledger accounts,220000,,,-14435.25,-14435.25,0.00
+Amount changed by 100.00,Ledger accounts,230000,,,-14326.80,-14326.80,0.00
+Amount changed by 100.00,Ledger accounts,250000,,,-150000.00,-150000.00,0.00
+Amount changed by 100.00,Ledger accounts,300000,,,-100000.00,-100000.00,0.00
+Amount changed by 100.00,Ledger accounts,310000,,,-571325.04,-571325.04,0.00
+Amount changed by 100.00,Customer and vendor totals,120000,,,232155.75,232255.75,100.00
+Amount changed by 100.00,Customer and vendor totals,200000,,,-109129.96,-109129.96,0.00
+Amount changed by 100.00,Clearing account,999000,,,0.00,-100.00,-100.00
+Amount changed by 100.00,Each customer,C-1001,Borealis Lab Supply Inc.,,24512.75,24612.75,100.00
+Amount changed by 100.00,Each customer,C-1002,Kestrel Process Controls Ltd.,,55584.55,55584.55,0.00
+Amount changed by 100.00,Each customer,C-1003,Tamarack Environmental Services Inc.,,13565.50,13565.50,0.00
+Amount changed by 100.00,Each customer,C-1004,Harbourview Calibration Corp.,,31542.42,31542.42,0.00
+Amount changed by 100.00,Each customer,C-1005,Mesa Verde Analytical LLC,,44125.90,44125.90,0.00
+Amount changed by 100.00,Each customer,C-1006,Rheinfeld Messtechnik GmbH,,27024.63,27024.63,0.00
+Amount changed by 100.00,Each customer,C-1007,Stonebridge Municipal Utilities,,35800.00,35800.00,0.00
+Amount changed by 100.00,Each vendor,V-2001,Algonquin Sensor Works Inc.,,-36605.60,-36605.60,0.00
+Amount changed by 100.00,Each vendor,V-2002,Pacific Coast Freight Lines Ltd.,,-6295.15,-6295.15,0.00
+Amount changed by 100.00,Each vendor,V-2003,Delmarva Precision Components LLC,,-37836.05,-37836.05,0.00
+Amount changed by 100.00,Each vendor,V-2004,Nordlicht Optik GmbH,,-16348.26,-16348.26,0.00
+Amount changed by 100.00,Each vendor,V-2005,Prairie Office Outfitters Ltd.,,-1284.33,-1284.33,0.00
+Amount changed by 100.00,Each vendor,V-2006,Lakehead Property Management Ltd.,,-10760.57,-10760.57,0.00
+Invoice on the wrong customer,Ledger accounts,110100,,,196820.55,196820.55,0.00
+Invoice on the wrong customer,Ledger accounts,120900,,,-4200.00,-4200.00,0.00
+Invoice on the wrong customer,Ledger accounts,130100,,OPS,451296.00,451296.00,0.00
+Invoice on the wrong customer,Ledger accounts,130100,,SERVICE,21060.00,21060.00,0.00
+Invoice on the wrong customer,Ledger accounts,140000,,,9800.00,9800.00,0.00
+Invoice on the wrong customer,Ledger accounts,150000,,ADMIN,28500.00,28500.00,0.00
+Invoice on the wrong customer,Ledger accounts,150000,,OPS,96000.00,96000.00,0.00
+Invoice on the wrong customer,Ledger accounts,150900,,ADMIN,-11875.00,-11875.00,0.00
+Invoice on the wrong customer,Ledger accounts,150900,,OPS,-41600.00,-41600.00,0.00
+Invoice on the wrong customer,Ledger accounts,210000,,,-18740.25,-18740.25,0.00
+Invoice on the wrong customer,Ledger accounts,220000,,,-14435.25,-14435.25,0.00
+Invoice on the wrong customer,Ledger accounts,230000,,,-14326.80,-14326.80,0.00
+Invoice on the wrong customer,Ledger accounts,250000,,,-150000.00,-150000.00,0.00
+Invoice on the wrong customer,Ledger accounts,300000,,,-100000.00,-100000.00,0.00
+Invoice on the wrong customer,Ledger accounts,310000,,,-571325.04,-571325.04,0.00
+Invoice on the wrong customer,Customer and vendor totals,120000,,,232155.75,232155.75,0.00
+Invoice on the wrong customer,Customer and vendor totals,200000,,,-109129.96,-109129.96,0.00
+Invoice on the wrong customer,Clearing account,999000,,,0.00,0.00,0.00
+Invoice on the wrong customer,Each customer,C-1001,Borealis Lab Supply Inc.,,24512.75,6062.75,-18450.00
+Invoice on the wrong customer,Each customer,C-1002,Kestrel Process Controls Ltd.,,55584.55,74034.55,18450.00
+Invoice on the wrong customer,Each customer,C-1003,Tamarack Environmental Services Inc.,,13565.50,13565.50,0.00
+Invoice on the wrong customer,Each customer,C-1004,Harbourview Calibration Corp.,,31542.42,31542.42,0.00
+Invoice on the wrong customer,Each customer,C-1005,Mesa Verde Analytical LLC,,44125.90,44125.90,0.00
+Invoice on the wrong customer,Each customer,C-1006,Rheinfeld Messtechnik GmbH,,27024.63,27024.63,0.00
+Invoice on the wrong customer,Each customer,C-1007,Stonebridge Municipal Utilities,,35800.00,35800.00,0.00
+Invoice on the wrong customer,Each vendor,V-2001,Algonquin Sensor Works Inc.,,-36605.60,-36605.60,0.00
+Invoice on the wrong customer,Each vendor,V-2002,Pacific Coast Freight Lines Ltd.,,-6295.15,-6295.15,0.00
+Invoice on the wrong customer,Each vendor,V-2003,Delmarva Precision Components LLC,,-37836.05,-37836.05,0.00
+Invoice on the wrong customer,Each vendor,V-2004,Nordlicht Optik GmbH,,-16348.26,-16348.26,0.00
+Invoice on the wrong customer,Each vendor,V-2005,Prairie Office Outfitters Ltd.,,-1284.33,-1284.33,0.00
+Invoice on the wrong customer,Each vendor,V-2006,Lakehead Property Management Ltd.,,-10760.57,-10760.57,0.00
+Vendor journal never posted,Ledger accounts,110100,,,196820.55,196820.55,0.00
+Vendor journal never posted,Ledger accounts,120900,,,-4200.00,-4200.00,0.00
+Vendor journal never posted,Ledger accounts,130100,,OPS,451296.00,451296.00,0.00
+Vendor journal never posted,Ledger accounts,130100,,SERVICE,21060.00,21060.00,0.00
+Vendor journal never posted,Ledger accounts,140000,,,9800.00,9800.00,0.00
+Vendor journal never posted,Ledger accounts,150000,,ADMIN,28500.00,28500.00,0.00
+Vendor journal never posted,Ledger accounts,150000,,OPS,96000.00,96000.00,0.00
+Vendor journal never posted,Ledger accounts,150900,,ADMIN,-11875.00,-11875.00,0.00
+Vendor journal never posted,Ledger accounts,150900,,OPS,-41600.00,-41600.00,0.00
+Vendor journal never posted,Ledger accounts,210000,,,-18740.25,-18740.25,0.00
+Vendor journal never posted,Ledger accounts,220000,,,-14435.25,-14435.25,0.00
+Vendor journal never posted,Ledger accounts,230000,,,-14326.80,-14326.80,0.00
+Vendor journal never posted,Ledger accounts,250000,,,-150000.00,-150000.00,0.00
+Vendor journal never posted,Ledger accounts,300000,,,-100000.00,-100000.00,0.00
+Vendor journal never posted,Ledger accounts,310000,,,-571325.04,-571325.04,0.00
+Vendor journal never posted,Customer and vendor totals,120000,,,232155.75,232155.75,0.00
+Vendor journal never posted,Customer and vendor totals,200000,,,-109129.96,0.00,109129.96
+Vendor journal never posted,Clearing account,999000,,,0.00,-109129.96,-109129.96
+Vendor journal never posted,Each customer,C-1001,Borealis Lab Supply Inc.,,24512.75,24512.75,0.00
+Vendor journal never posted,Each customer,C-1002,Kestrel Process Controls Ltd.,,55584.55,55584.55,0.00
+Vendor journal never posted,Each customer,C-1003,Tamarack Environmental Services Inc.,,13565.50,13565.50,0.00
+Vendor journal never posted,Each customer,C-1004,Harbourview Calibration Corp.,,31542.42,31542.42,0.00
+Vendor journal never posted,Each customer,C-1005,Mesa Verde Analytical LLC,,44125.90,44125.90,0.00
+Vendor journal never posted,Each customer,C-1006,Rheinfeld Messtechnik GmbH,,27024.63,27024.63,0.00
+Vendor journal never posted,Each customer,C-1007,Stonebridge Municipal Utilities,,35800.00,35800.00,0.00
+Vendor journal never posted,Each vendor,V-2001,Algonquin Sensor Works Inc.,,-36605.60,0.00,36605.60
+Vendor journal never posted,Each vendor,V-2002,Pacific Coast Freight Lines Ltd.,,-6295.15,0.00,6295.15
+Vendor journal never posted,Each vendor,V-2003,Delmarva Precision Components LLC,,-37836.05,0.00,37836.05
+Vendor journal never posted,Each vendor,V-2004,Nordlicht Optik GmbH,,-16348.26,0.00,16348.26
+Vendor journal never posted,Each vendor,V-2005,Prairie Office Outfitters Ltd.,,-1284.33,0.00,1284.33
+Vendor journal never posted,Each vendor,V-2006,Lakehead Property Management Ltd.,,-10760.57,0.00,10760.57

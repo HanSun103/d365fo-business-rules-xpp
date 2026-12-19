@@ -1,0 +1,29 @@
+case,raw_title,right_role,kind,noc_title,noc_group
+D001,Sr Tech,,generic word,technician,
+D002,MANAGER I,,generic word,manager,
+D003,Sr. sls dir (except retail and wholesale),SALES-MGR,role,sales director (except retail and wholesale),60010
+D004,Finance Ofcr,BOOKKEEPER,role,finance officer,12200
+D005,ACCT VERIFICATION CLK,ACCT-CLERK,role,account verification clerk,14200
+D006,card filer (PT),OFFICE-CLERK,role,card filer,14100
+D007,Whse Keeper Helper,HANDLER,role,warehouse keeper helper,75101
+D008,Jr. INFORMATION TECHNOLOGY (IT) SUPP TECHNICIAN,IT-SUPPORT,role,information technology (IT) support technician,22221
+D009,OCEAN AND LAKE CONTAINER TRANSPORTATION SALES REP,SALES-REP,role,ocean and lake container transportation sales representative,64101
+D010,APPOINTMENT SECRETARY,ADMIN-ASST,role,appointment secretary,13110
+D011,MATERIAL COORD I,LOGISTICS,role,material coordinator,13201
+D012,mfg orders clerks supervisor,SC-SUPV,role,manufacturing orders clerks supervisor,12013
+D013,Sr. Whse Person-Parts And Equip,STOREKEEPER,role,warehouse person - parts and equipment,14401
+D014,GLASS AND METAL MECHANIC (PT),,nearby occupation,glass and metal mechanic,73111
+D015,Supv,,generic word,supervisor,
+D016,Tax Adviser,ACCOUNTANT,role,tax adviser,11100
+D017,MEDIA BUYER,BUYER,role,media buyer,12102
+D018,"DANGEROUS GOODS INSPECTOR, RAILWAY TRANS",,other occupation,dangerous goods inspector - railway transport,21120
+D019,Assistant Housekeeping Mgr (FT),,other occupation,assistant housekeeping manager,62021
+D020,Food And Beverage Control Clk/Inv (PT),INVENTORY,role,food and beverage control clerk - inventory,14403
+D021,Linoleum Floor Layer II,,nearby occupation,linoleum floor layer,73113
+D022,Pers Mgmt Adviser,HR-OFFICER,role,personnel management adviser,12101
+D023,Fashion Consultant,,nearby occupation,fashion consultant,64201
+D024,DENTAL SURGEON,,other occupation,dental surgeon,31110
+D025,WHSE RECEIVER,SHIPPER,role,warehouse receiver,14400
+D026,INVESTMENTS RESEARCH DIR,FIN-MGR,role,investments research director,10010
+D027,Oper,,generic word,operator,
+D028,Comm Trk Drvr (PT),DRIVER,role,commercial truck driver,73300

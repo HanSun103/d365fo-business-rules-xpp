@@ -1,0 +1,126 @@
+/// <summary>
+/// Turns the lines of a pay run that pay into the lines of the pay journal.
+/// </summary>
+/// <remarks>
+/// The class works on line buffers only. <c>newFromRun</c> is the one place that reads the lines
+/// of a run, so journal creation and reconciliation are certain to use the same amounts.
+/// </remarks>
+public final class PRLJournalLineBuilder
+{
+    private MainAccountNum  expenseAccount;
+    private MainAccountNum  accrualAccount;
+    // Expense account and department -> pay, debit positive.
+    private OBMBalanceSet   expenses;
+
+    protected void new()
+    {
+        expenses = OBMBalanceSet::construct();
+    }
+
+    public static PRLJournalLineBuilder construct(MainAccountNum _expenseAccount, MainAccountNum _accrualAccount)
+    {
+        PRLJournalLineBuilder builder = new PRLJournalLineBuilder();
+
+        builder.init(_expenseAccount, _accrualAccount);
+
+        return builder;
+    }
+
+    public static PRLJournalLineBuilder newFromRun(PRLRun _run)
+    {
+        PRLJournalLineBuilder   builder = PRLJournalLineBuilder::construct(_run.ExpenseMainAccount, _run.AccrualMainAccount);
+        PRLPayLine              payLine;
+
+        while select payLine
+            where payLine.RunId == _run.RunId
+               && (payLine.Status == PRLLineStatus::Calculated || payLine.Status == PRLLineStatus::Approved)
+        {
+            builder.add(payLine);
+        }
+
+        return builder;
+    }
+
+    private void init(MainAccountNum _expenseAccount, MainAccountNum _accrualAccount)
+    {
+        expenseAccount = _expenseAccount;
+        accrualAccount = _accrualAccount;
+    }
+
+    /// <summary>
+    /// Adds the pay of a line to its department. A line that is open or not calculated is ignored.
+    /// </summary>
+    /// <param name = "_line">A pay line. A calculated line pays its calculated amount, an approved line the amount approved once.</param>
+    public void add(PRLPayLine _line)
+    {
+        if (_line.Status != PRLLineStatus::Calculated && _line.Status != PRLLineStatus::Approved)
+        {
+            return;
+        }
+
+        expenses.add(expenseAccount, _line.Department, _line.PayAmount);
+    }
+
+    /// <summary>
+    /// Lists the journal lines: a debit of the expense account per department, then one credit
+    /// of the accrual account for the total, without a department.
+    /// </summary>
+    /// <returns>
+    /// A list of [main account, department, debit, credit] containers, ordered by department with
+    /// the credit last. A department that sums to zero is left out. Empty when nothing is paid.
+    /// </returns>
+    public List lines()
+    {
+        List            result     = new List(Types::Container);
+        ListEnumerator  enumerator = expenses.entries().getEnumerator();
+        MainAccountNum  mainAccount;
+        DimensionValue  department;
+        AmountMST       pay;
+        AmountMST       total;
+
+        while (enumerator.moveNext())
+        {
+            container entry = enumerator.current();
+
+            [mainAccount, department, pay] = entry;
+
+            if (pay != 0)
+            {
+                result.addEnd([mainAccount, department, OBMAmount::debitPart(pay), OBMAmount::creditPart(pay)]);
+                total += pay;
+            }
+        }
+
+        if (total != 0)
+        {
+            result.addEnd([accrualAccount, '', OBMAmount::creditPart(total), OBMAmount::debitPart(total)]);
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// The journal lines as balances per main account and department, debit positive:
+    /// what reconciliation expects to find posted.
+    /// </summary>
+    /// <returns>The expected balances.</returns>
+    public OBMBalanceSet balances()
+    {
+        OBMBalanceSet   result     = OBMBalanceSet::construct();
+        ListEnumerator  enumerator = this.lines().getEnumerator();
+        MainAccountNum  mainAccount;
+        DimensionValue  department;
+        AmountMST       debit;
+        AmountMST       credit;
+
+        while (enumerator.moveNext())
+        {
+            container line = enumerator.current();
+
+            [mainAccount, department, debit, credit] = line;
+            result.add(mainAccount, department, debit - credit);
+        }
+
+        return result;
+    }
+}

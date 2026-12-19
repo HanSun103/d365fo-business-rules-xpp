@@ -1,0 +1,54 @@
+/// <summary>
+/// Creates the three opening balance journals of a migration batch. The journals are not posted.
+/// </summary>
+public class OBMJournalService extends SysOperationServiceBase
+{
+
+    /// <summary>
+    /// Validates the batch again and creates its journals, all or nothing.
+    /// </summary>
+    /// <param name = "_contract">The batch to journalize.</param>
+    /// <remarks>
+    /// Everything runs in one transaction that starts by locking the batch. A second run waits for
+    /// the first and then finds the journals, and a row changed since the last validation is
+    /// validated again here before anything is written. Nothing is caught inside the transaction:
+    /// any error must roll back all three journals.
+    /// </remarks>
+    public void createJournals(OBMBatchContract _contract)
+    {
+        OBMBatch        batch;
+        OBMRuleCodes    gates;
+        OBMBatchId      otherBatchId;
+        CurrencyCode    accountingCurrency = Ledger::accountingCurrency();
+
+        ttsbegin;
+
+        batch = OBMBatch::findLocked(_contract.parmBatchId());
+
+        if (batch.hasJournals())
+        {
+            throw error(strFmt("@OBM:JournalsAlreadyCreated", batch.BatchId));
+        }
+
+        otherBatchId = OBMBatch::otherBatchWithJournals(batch.BatchId, batch.CutoverDate);
+
+        // A second set of opening journals for the same date would double every balance.
+        if (otherBatchId)
+        {
+            throw error(strFmt("@OBM:OtherBatchHasJournals", batch.BatchId, otherBatchId, batch.CutoverDate));
+        }
+
+        gates = OBMValidationRunner::construct(batch, OBMTargetLookup::newFromBatch(batch), accountingCurrency).run();
+
+        if (gates)
+        {
+            throw error(strFmt("@OBM:JournalsRefused", batch.BatchId, gates));
+        }
+
+        OBMJournalCreator::construct(batch, accountingCurrency).run();
+
+        ttscommit;
+
+        info(strFmt("@OBM:JournalsCreated", batch.BatchId, batch.LedgerJournalNum, batch.CustJournalNum, batch.VendJournalNum));
+    }
+}

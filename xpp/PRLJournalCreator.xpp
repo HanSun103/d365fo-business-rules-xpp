@@ -1,0 +1,152 @@
+/// <summary>
+/// Creates the pay journal of a run that has no open line.
+/// </summary>
+/// <remarks>
+/// The journal is left unposted on purpose: a finance user reviews and posts it. The caller owns
+/// the transaction and holds the lock on the payRun. Account lookups come from
+/// <c>OBMDimensionBuilder</c>; the journal header and lines are written here, in the same way as
+/// the opening balance journals.
+/// </remarks>
+public final class PRLJournalCreator
+{
+    // The journal is in accounting currency, so one unit is worth one unit.
+    private const real AccountingCurrencyRate = 1.0;
+
+    private PRLRun              payRun;
+    private CurrencyCode        accountingCurrency;
+    private OBMDimensionBuilder dimensionBuilder;
+
+    public static PRLJournalCreator construct(PRLRun _run, CurrencyCode _accountingCurrency)
+    {
+        PRLJournalCreator creator = new PRLJournalCreator();
+
+        creator.init(_run, _accountingCurrency);
+
+        return creator;
+    }
+
+    private void init(PRLRun _run, CurrencyCode _accountingCurrency)
+    {
+        payRun             = _run;
+        accountingCurrency = _accountingCurrency;
+    }
+
+    /// <summary>
+    /// Creates the journal and stores its number on the payRun.
+    /// </summary>
+    public void run()
+    {
+        List lines = PRLJournalLineBuilder::newFromRun(payRun).lines();
+
+        // A run can be free of open lines and still pay nothing. Marking it as journalized
+        // would leave it in a state that can neither be reconciled nor corrected.
+        if (lines.empty())
+        {
+            throw error(strFmt("@PRL:NothingToPay", payRun.RunId));
+        }
+
+        // Checked again here because a run can also be written by code, without validateWrite.
+        if (!OBMBatch::isDailyJournalName(payRun.JournalName))
+        {
+            throw error(strFmt("@OBM:JournalNameNotDaily", payRun.JournalName));
+        }
+
+        dimensionBuilder = OBMDimensionBuilder::construct(payRun.DepartmentDimension);
+
+        payRun.JournalNum = this.createJournal(lines);
+        payRun.Status     = PRLRunStatus::JournalCreated;
+        payRun.update();
+    }
+
+    /// <summary>
+    /// Creates the journal: the lines of the builder, dated the period end, all on one voucher.
+    /// </summary>
+    /// <param name = "_lines">The [main account, department, debit, credit] lines to write.</param>
+    /// <returns>The journal number.</returns>
+    /// <remarks>
+    /// The lines have no offset account. The voucher balances because the credit line is the
+    /// total of the debit lines.
+    /// </remarks>
+    private LedgerJournalId createJournal(List _lines)
+    {
+        LedgerJournalTable  journalTable = this.createHeader();
+        Voucher             voucher      = NumberSeq::newGetVoucherFromId(journalTable.NumberSequenceTable, false).voucher();
+        ListEnumerator      enumerator   = _lines.getEnumerator();
+        LedgerJournalTrans  journalTrans;
+        MainAccountNum      mainAccount;
+        DimensionValue      department;
+        AmountMST           debit;
+        AmountMST           credit;
+        int                 lineCount;
+
+        while (enumerator.moveNext())
+        {
+            container line = enumerator.current();
+
+            [mainAccount, department, debit, credit] = line;
+            lineCount++;
+
+            journalTrans = this.initLine(journalTable, voucher, lineCount);
+            journalTrans.AccountType     = LedgerJournalACType::Ledger;
+            journalTrans.LedgerDimension = dimensionBuilder.ledgerAccount(mainAccount, department);
+            journalTrans.CurrencyCode    = accountingCurrency;
+            journalTrans.ExchRate        = OBMAmount::toStandardExchRate(AccountingCurrencyRate);
+            journalTrans.AmountCurDebit  = debit;
+            journalTrans.AmountCurCredit = credit;
+
+            if (!journalTrans.validateWrite())
+            {
+                throw error(strFmt("@PRL:JournalLineRejected", journalTrans.JournalNum, journalTrans.LineNum));
+            }
+
+            journalTrans.insert();
+        }
+
+        this.setLineCount(journalTable.JournalNum, lineCount);
+
+        return journalTable.JournalNum;
+    }
+
+    private LedgerJournalTable createHeader()
+    {
+        LedgerJournalTable journalTable;
+
+        journalTable.initValue();
+        journalTable.JournalName = payRun.JournalName;
+        journalTable.initFromLedgerJournalName();
+        journalTable.JournalNum  = JournalTableData::newTable(journalTable).nextJournalId();
+        journalTable.Name        = strFmt("@PRL:JournalText", payRun.RunId);
+        journalTable.insert();
+
+        return journalTable;
+    }
+
+    private LedgerJournalTrans initLine(LedgerJournalTable _journalTable, Voucher _voucher, int _lineNum)
+    {
+        LedgerJournalTrans journalTrans;
+
+        journalTrans.initValue();
+        journalTrans.JournalNum = _journalTable.JournalNum;
+        journalTrans.Company    = curExt();
+        journalTrans.LineNum    = _lineNum;
+        journalTrans.Voucher    = _voucher;
+        journalTrans.TransDate  = payRun.PeriodEnd;
+        journalTrans.Txt        = strFmt("@PRL:JournalText", payRun.RunId);
+
+        return journalTrans;
+    }
+
+    /// <summary>
+    /// Writes the number of lines on the journal header, which the journal list shows.
+    /// </summary>
+    /// <remarks>
+    /// The header is read again first, in case inserting the lines changed it.
+    /// </remarks>
+    private void setLineCount(LedgerJournalId _journalNum, int _lineCount)
+    {
+        LedgerJournalTable journalTable = LedgerJournalTable::find(_journalNum, true);
+
+        journalTable.NumOfLines = _lineCount;
+        journalTable.update();
+    }
+}

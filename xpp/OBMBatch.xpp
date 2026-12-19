@@ -1,0 +1,257 @@
+/// <summary>
+/// One migration run: its settings, its status and the journals created from it.
+/// </summary>
+public class OBMBatch extends common
+{
+
+    public void initValue()
+    {
+        const str DefaultDepartmentDimension = 'Department';
+
+        super();
+
+        this.DepartmentDimension = DefaultDepartmentDimension;
+    }
+
+    /// <summary>
+    /// Checks the settings that journal creation depends on, for forms and data management alike.
+    /// </summary>
+    /// <returns>true if the batch can be saved.</returns>
+    /// <remarks>
+    /// The cutover date, the clearing account, the department dimension and the journal name are
+    /// mandatory fields, so <c>super</c> already refuses a batch that leaves one of them blank.
+    /// Whether the clearing account exists is a batch gate, not a save error: a chart of accounts
+    /// can still change before the batch is validated.
+    /// </remarks>
+    public boolean validateWrite()
+    {
+        boolean ret = super();
+
+        if (ret && this.JournalName != '' && !OBMBatch::isDailyJournalName(this.JournalName))
+        {
+            ret = checkFailed(strFmt("@OBM:JournalNameNotDaily", this.JournalName));
+        }
+
+        return ret;
+    }
+
+    /// <summary>
+    /// Tells whether a journal name exists and creates general journals.
+    /// </summary>
+    /// <param name = "_journalName">The journal name.</param>
+    /// <returns>true if the journal name can be used for the opening balance journals.</returns>
+    public static boolean isDailyJournalName(LedgerJournalNameId _journalName)
+    {
+        LedgerJournalName journalName = LedgerJournalName::find(_journalName);
+
+        // Daily is the first value of the enum, so a missing record must be ruled out first.
+        return journalName.RecId != 0 && journalName.JournalType == LedgerJournalType::Daily;
+    }
+
+    /// <summary>
+    /// Refuses a change of the settings or journal numbers once journals exist,
+    /// because the journals were built from them.
+    /// </summary>
+    public void update()
+    {
+        if (this.orig().hasJournals() && this.lockedFieldsChanged())
+        {
+            throw error(strFmt("@OBM:BatchSettingsLocked", this.BatchId));
+        }
+
+        super();
+    }
+
+    /// <summary>
+    /// Refuses to delete a batch that has journals. The batch is the only record that says
+    /// which journals came from which legacy data.
+    /// </summary>
+    public void delete()
+    {
+        if (this.hasJournals())
+        {
+            throw error(strFmt("@OBM:BatchDeleteRefused", this.BatchId));
+        }
+
+        super();
+    }
+
+    public boolean hasJournals()
+    {
+        return this.LedgerJournalNum != ''
+            || this.CustJournalNum != ''
+            || this.VendJournalNum != '';
+    }
+
+    /// <summary>
+    /// Frees a batch whose journals finance deleted without posting, so it can be corrected and run again.
+    /// </summary>
+    /// <remarks>
+    /// Call it on a locked batch. The batch stays tied to its journals while at least one of them
+    /// still exists or was ever posted.
+    /// </remarks>
+    public void releaseIfJournalsDiscarded()
+    {
+        if (!this.hasJournals()
+            || OBMBatch::isJournalInUse(this.LedgerJournalNum)
+            || OBMBatch::isJournalInUse(this.CustJournalNum)
+            || OBMBatch::isJournalInUse(this.VendJournalNum))
+        {
+            return;
+        }
+
+        this.LedgerJournalNum = '';
+        this.CustJournalNum   = '';
+        this.VendJournalNum   = '';
+        this.Status           = OBMBatchStatus::Draft;
+
+        // update() refuses any change of the journal numbers. This is the one allowed exception.
+        this.doUpdate();
+    }
+
+    /// <summary>
+    /// Tells whether a general journal still exists, or was posted at any time.
+    /// </summary>
+    /// <param name = "_journalNum">The journal number, or blank.</param>
+    /// <returns>true if the journal must still be reckoned with.</returns>
+    /// <remarks>
+    /// The journal record alone is not enough. Posted journals can be cleaned up, and taking that
+    /// for a discarded journal would let the same balances be loaded twice.
+    /// </remarks>
+    public static boolean isJournalInUse(LedgerJournalId _journalNum)
+    {
+        LedgerEntryJournal ledgerEntryJournal;
+
+        if (!_journalNum)
+        {
+            return false;
+        }
+
+        if (LedgerJournalTable::find(_journalNum).RecId)
+        {
+            return true;
+        }
+
+        select firstonly RecId from ledgerEntryJournal
+            where ledgerEntryJournal.JournalNumber                == _journalNum
+               && ledgerEntryJournal.LedgerJournalTableDataAreaId == curExt();
+
+        return ledgerEntryJournal.RecId != 0;
+    }
+
+    /// <summary>
+    /// Finds another batch that already created journals for a cutover date.
+    /// </summary>
+    /// <param name = "_batchId">The batch to leave out.</param>
+    /// <param name = "_cutoverDate">The cutover date.</param>
+    /// <returns>The other batch, or blank.</returns>
+    public static OBMBatchId otherBatchWithJournals(OBMBatchId _batchId, TransDate _cutoverDate)
+    {
+        OBMBatch batch;
+
+        select firstonly BatchId from batch
+            where batch.BatchId     != _batchId
+               && batch.CutoverDate == _cutoverDate
+               && (batch.LedgerJournalNum != ''
+                   || batch.CustJournalNum != ''
+                   || batch.VendJournalNum != '');
+
+        return batch.BatchId;
+    }
+
+    private boolean lockedFieldsChanged()
+    {
+        OBMBatch original = this.orig();
+
+        return this.CutoverDate         != original.CutoverDate
+            || this.ClearingMainAccount != original.ClearingMainAccount
+            || this.DepartmentDimension != original.DepartmentDimension
+            || this.JournalName         != original.JournalName
+            || this.CustPostingProfile  != original.CustPostingProfile
+            || this.VendPostingProfile  != original.VendPostingProfile
+            || this.LedgerJournalNum    != original.LedgerJournalNum
+            || this.CustJournalNum      != original.CustJournalNum
+            || this.VendJournalNum      != original.VendJournalNum;
+    }
+
+    public static OBMBatch find(OBMBatchId _batchId, boolean _forUpdate = false)
+    {
+        OBMBatch batch;
+
+        if (_batchId)
+        {
+            batch.selectForUpdate(_forUpdate);
+
+            select firstonly batch
+                where batch.BatchId == _batchId;
+        }
+
+        return batch;
+    }
+
+    public static boolean exist(OBMBatchId _batchId)
+    {
+        return OBMBatch::find(_batchId).RecId != 0;
+    }
+
+    /// <summary>
+    /// Reads the batch with a pessimistic lock, so every operation on one batch runs one at a time.
+    /// </summary>
+    /// <param name = "_batchId">The batch to lock.</param>
+    /// <returns>The locked batch record.</returns>
+    /// <remarks>
+    /// Must be called inside a transaction. Validation, journal creation, reconciliation and every
+    /// change of a batch row start here. That is what makes the second validation inside journal
+    /// creation final: no row can change between that validation and the journals.
+    /// </remarks>
+    public static OBMBatch findLocked(OBMBatchId _batchId)
+    {
+        OBMBatch batch;
+
+        select firstonly pessimisticlock batch
+            where batch.BatchId == _batchId;
+
+        if (!batch.RecId)
+        {
+            throw error(strFmt("@OBM:BatchNotFound", _batchId));
+        }
+
+        return batch;
+    }
+
+    /// <summary>
+    /// Throws when the rows of a batch may no longer be inserted, changed or deleted.
+    /// </summary>
+    /// <param name = "_batchId">The batch that owns the row.</param>
+    /// <remarks>Must be called inside a transaction, because it locks the batch.</remarks>
+    public static void checkRowsCanChange(OBMBatchId _batchId)
+    {
+        if (OBMBatch::findLocked(_batchId).hasJournals())
+        {
+            throw error(strFmt("@OBM:RowsLocked", _batchId));
+        }
+    }
+
+    /// <summary>
+    /// Tells whether a general journal was created by a migration batch.
+    /// </summary>
+    /// <param name = "_journalNum">The journal number.</param>
+    /// <returns>true if a batch in this company created the journal.</returns>
+    public static boolean ownsJournal(LedgerJournalId _journalNum)
+    {
+        OBMBatch batch;
+
+        if (!_journalNum)
+        {
+            return false;
+        }
+
+        // No index on the journal numbers: a company has a handful of batches.
+        select firstonly RecId from batch
+            where batch.LedgerJournalNum == _journalNum
+               || batch.CustJournalNum   == _journalNum
+               || batch.VendJournalNum   == _journalNum;
+
+        return batch.RecId != 0;
+    }
+}

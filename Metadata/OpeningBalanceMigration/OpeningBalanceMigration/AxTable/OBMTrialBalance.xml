@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxTable xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMTrialBalance</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// The legacy trial balance on the cutover date, one row per legacy account and department.
+/// </summary>
+public class OBMTrialBalance extends common
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>insert</Name>
+				<Source><![CDATA[
+    public void insert()
+    {
+        ttsbegin;
+        OBMBatch::checkRowsCanChange(this.BatchId);
+        this.checkSource();
+        this.clearValidation();
+        super();
+        ttscommit;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>update</Name>
+				<Source><![CDATA[
+    public void update()
+    {
+        ttsbegin;
+        // The row may be moving between batches, so both must still be open.
+        OBMBatch::checkRowsCanChange(this.orig().BatchId);
+        OBMBatch::checkRowsCanChange(this.BatchId);
+
+        if (this.sourceFieldsChanged())
+        {
+            this.checkSource();
+            this.clearValidation();
+        }
+
+        super();
+        ttscommit;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>delete</Name>
+				<Source><![CDATA[
+    public void delete()
+    {
+        ttsbegin;
+        OBMBatch::checkRowsCanChange(this.BatchId);
+        super();
+        ttscommit;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>checkSource</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Refuses a row that no rule could judge: an amount with more than two decimals.
+    /// </summary>
+    private void checkSource()
+    {
+        if (OBMAmount::roundAmount(this.DebitAmount) != this.DebitAmount || OBMAmount::roundAmount(this.CreditAmount) != this.CreditAmount)
+        {
+            throw error(strFmt("@OBM:AmountDecimals", this.BatchId, this.LineNum));
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>clearValidation</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Drops the validation result, so a new or changed row never shows a status it did not earn.
+    /// </summary>
+    private void clearValidation()
+    {
+        this.RowStatus = OBMRowStatus::NotValidated;
+        this.RuleCodes = '';
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>sourceFieldsChanged</Name>
+				<Source><![CDATA[
+    private boolean sourceFieldsChanged()
+    {
+        OBMTrialBalance original = this.orig();
+
+        return this.BatchId       != original.BatchId
+            || this.LegacyAccount != original.LegacyAccount
+            || this.Department    != original.Department
+            || this.DebitAmount   != original.DebitAmount
+            || this.CreditAmount  != original.CreditAmount;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>find</Name>
+				<Source><![CDATA[
+    public static OBMTrialBalance find(OBMBatchId _batchId, OBMLineNumber _lineNum, boolean _forUpdate = false)
+    {
+        OBMTrialBalance trialBalance;
+
+        trialBalance.selectForUpdate(_forUpdate);
+
+        select firstonly trialBalance
+            where trialBalance.BatchId == _batchId
+               && trialBalance.LineNum == _lineNum;
+
+        return trialBalance;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+	<DeveloperDocumentation>@OBM:TableTrialBalanceDoc</DeveloperDocumentation>
+	<Label>@OBM:TableTrialBalance</Label>
+	<TableGroup>WorksheetLine</TableGroup>
+	<TitleField1>LegacyAccount</TitleField1>
+	<TitleField2>Department</TitleField2>
+	<ClusteredIndex>BatchLineIdx</ClusteredIndex>
+	<PrimaryIndex>BatchLineIdx</PrimaryIndex>
+	<ReplacementKey>BatchLineIdx</ReplacementKey>
+	<DeleteActions />
+	<FieldGroups>
+		<AxTableFieldGroup>
+			<Name>AutoReport</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoLookup</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoIdentification</Name>
+			<AutoPopulate>Yes</AutoPopulate>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoSummary</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoBrowse</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>Source</Name>
+			<Label>@OBM:GroupLegacyData</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>LineNum</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>LegacyAccount</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Department</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>DebitAmount</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>CreditAmount</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>Validation</Name>
+			<Label>@OBM:GroupValidation</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>RowStatus</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>RuleCodes</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+	</FieldGroups>
+	<Fields>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>BatchId</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>OBMBatchId</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>LineNum</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>OBMLineNumber</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>LegacyAccount</Name>
+			<ExtendedDataType>OBMLegacyAccount</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>Department</Name>
+			<ExtendedDataType>DimensionValue</ExtendedDataType>
+			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
+			<Label>@OBM:Department</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>DebitAmount</Name>
+			<ExtendedDataType>AmountMST</ExtendedDataType>
+			<Label>@OBM:DebitAmount</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>CreditAmount</Name>
+			<ExtendedDataType>AmountMST</ExtendedDataType>
+			<Label>@OBM:CreditAmount</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldEnum">
+			<Name>RowStatus</Name>
+			<AllowEdit>No</AllowEdit>
+			<EnumType>OBMRowStatus</EnumType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>RuleCodes</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>OBMRuleCodes</ExtendedDataType>
+		</AxTableField>
+	</Fields>
+	<FullTextIndexes />
+	<Indexes>
+		<AxTableIndex>
+			<Name>BatchLineIdx</Name>
+			<AlternateKey>Yes</AlternateKey>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>BatchId</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>LineNum</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+		<AxTableIndex>
+			<Name>AccountDepartmentIdx</Name>
+			<AllowDuplicates>Yes</AllowDuplicates>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>BatchId</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>LegacyAccount</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>Department</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+	</Indexes>
+	<Mappings />
+	<Relations>
+		<AxTableRelation>
+			<Name>OBMBatch</Name>
+			<Cardinality>ZeroMore</Cardinality>
+			<OnDelete>Cascade</OnDelete>
+			<RelatedTable>OBMBatch</RelatedTable>
+			<RelatedTableCardinality>ExactlyOne</RelatedTableCardinality>
+			<RelationshipType>Composition</RelationshipType>
+			<Constraints>
+				<AxTableRelationConstraint xmlns=""
+					i:type="AxTableRelationConstraintField">
+					<Name>BatchId</Name>
+					<Field>BatchId</Field>
+					<RelatedField>BatchId</RelatedField>
+				</AxTableRelationConstraint>
+			</Constraints>
+		</AxTableRelation>
+	</Relations>
+	<StateMachines />
+</AxTable>

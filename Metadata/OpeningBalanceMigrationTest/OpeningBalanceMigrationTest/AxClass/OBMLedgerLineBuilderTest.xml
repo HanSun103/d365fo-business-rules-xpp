@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMLedgerLineBuilderTest</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Tests how valid trial balance rows become ledger journal lines.
+/// </summary>
+[SysTestTarget(classStr(OBMLedgerLineBuilder), UtilElementType::Class)]
+public final class OBMLedgerLineBuilderTest extends SysTestCase
+{
+    private const str ClearingAccount = '999000';
+
+    private OBMAccountMapping       accountMapping;
+    private OBMLedgerLineBuilder    builder;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>setUp</Name>
+				<Source><![CDATA[
+    public void setUp()
+    {
+        super();
+
+        accountMapping = OBMAccountMapping::construct();
+        this.addMapping('1000', OBMTreatment::Ledger, '110100');
+        this.addMapping('1001', OBMTreatment::Ledger, '110100');
+        this.addMapping('1200', OBMTreatment::CustomerControl, '130100');
+        this.addMapping('2000', OBMTreatment::VendorControl, '200100');
+        this.addMapping('4000', OBMTreatment::RetainedEarnings, '330000');
+        this.addMapping('5000', OBMTreatment::RetainedEarnings, '330000');
+
+        builder = OBMLedgerLineBuilder::construct(accountMapping, ClearingAccount);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testRowsOfOneTargetAreSummed</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testRowsOfOneTargetAreSummed()
+    {
+        builder.add(this.row('1000', 'SALES', 100.0, 0.0));
+        builder.add(this.row('1001', 'SALES', 0.0, 30.0));
+        builder.add(this.row('1001', 'sales', 5.5, 0.0));
+
+        this.assertLines([['110100', 'SALES', 75.5, 0.0]], 'Two legacy accounts mapped to one main account and department give one line.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testLedgerKeepsDepartment</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testLedgerKeepsDepartment()
+    {
+        builder.add(this.row('1000', 'SALES', 100.0, 0.0));
+        builder.add(this.row('1000', 'OPS', 40.0, 0.0));
+        builder.add(this.row('1000', '', 0.0, 10.0));
+
+        this.assertLines([['110100', '', 0.0, 10.0], ['110100', 'OPS', 40.0, 0.0], ['110100', 'SALES', 100.0, 0.0]],
+            'A ledger account gives one line per department, the blank department included.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testRetainedEarningsDropsDepartment</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testRetainedEarningsDropsDepartment()
+    {
+        builder.add(this.row('4000', 'SALES', 0.0, 900.0));
+        builder.add(this.row('4000', 'OPS', 0.0, 100.0));
+        builder.add(this.row('5000', 'OPS', 250.0, 0.0));
+
+        this.assertLines([['330000', '', 0.0, 750.0]], 'Revenue and expense close to retained earnings without a department.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testControlAccountsGoToClearing</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testControlAccountsGoToClearing()
+    {
+        builder.add(this.row('1200', 'SALES', 300.0, 0.0));
+        builder.add(this.row('2000', 'OPS', 0.0, 200.0));
+
+        this.assertLines([[ClearingAccount, '', 100.0, 0.0]], 'Both control balances go to the clearing account, without a department.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testZeroGroupIsLeftOut</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testZeroGroupIsLeftOut()
+    {
+        builder.add(this.row('1000', 'SALES', 100.0, 0.0));
+        builder.add(this.row('1001', 'SALES', 0.0, 100.0));
+        builder.add(this.row('4000', '', 0.0, 0.01));
+
+        this.assertLines([['330000', '', 0.0, 0.01]], 'A group that sums to zero gives no line, and one cent does.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testOnlyValidRowsAreUsed</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testOnlyValidRowsAreUsed()
+    {
+        OBMTrialBalance rejected     = this.row('1000', '', 100.0, 0.0);
+        OBMTrialBalance skipped      = this.row('1000', '', 0.0, 0.0);
+        OBMTrialBalance notValidated = this.row('1000', '', 50.0, 0.0);
+
+        rejected.RowStatus     = OBMRowStatus::Rejected;
+        skipped.RowStatus      = OBMRowStatus::Skipped;
+        notValidated.RowStatus = OBMRowStatus::NotValidated;
+
+        builder.add(rejected);
+        builder.add(skipped);
+        builder.add(notValidated);
+
+        this.assertEquals(0, builder.lines().elements(), 'Rows that are not valid give no line.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testLinesAreOrderedByMainAccountAndDepartment</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testLinesAreOrderedByMainAccountAndDepartment()
+    {
+        builder.add(this.row('4000', '', 0.0, 500.0));
+        builder.add(this.row('1200', '', 300.0, 0.0));
+        builder.add(this.row('1000', 'SALES', 150.0, 0.0));
+        builder.add(this.row('1000', 'OPS', 50.0, 0.0));
+
+        this.assertLines([['110100', 'OPS', 50.0, 0.0], ['110100', 'SALES', 150.0, 0.0], ['330000', '', 0.0, 500.0], [ClearingAccount, '', 300.0, 0.0]],
+            'Lines come ordered by main account and then department.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testTargets</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testTargets()
+    {
+        OBMTrialBalance ledgerRow   = this.row('1000', 'SALES', 1.0, 0.0);
+        OBMTrialBalance earningsRow = this.row('4000', 'SALES', 1.0, 0.0);
+        OBMTrialBalance controlRow  = this.row('2000', 'SALES', 1.0, 0.0);
+
+        this.assertEquals('110100', builder.targetMainAccount(ledgerRow), 'A ledger account goes to its mapped main account.');
+        this.assertEquals('SALES', builder.targetDepartment(ledgerRow), 'A ledger account keeps its department.');
+        this.assertEquals('330000', builder.targetMainAccount(earningsRow), 'A revenue or expense account goes to retained earnings.');
+        this.assertEquals('', builder.targetDepartment(earningsRow), 'Retained earnings drops the department.');
+        this.assertEquals(ClearingAccount, builder.targetMainAccount(controlRow), 'A control account goes to the clearing account.');
+        this.assertEquals('', builder.targetDepartment(controlRow), 'The clearing account drops the department.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>assertLines</Name>
+				<Source><![CDATA[
+    private void assertLines(container _expected, str _message)
+    {
+        ListEnumerator  enumerator = builder.lines().getEnumerator();
+        int             i;
+
+        this.assertEquals(conLen(_expected), builder.lines().elements(), _message);
+
+        while (enumerator.moveNext() && i < conLen(_expected))
+        {
+            container expectedLine = conPeek(_expected, i + 1);
+            container actualLine   = enumerator.current();
+
+            i++;
+            this.assertEquals(con2Str(expectedLine), con2Str(actualLine), strFmt('%1 Line %2.', _message, i));
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>addMapping</Name>
+				<Source><![CDATA[
+    private void addMapping(OBMLegacyAccount _legacyAccount, OBMTreatment _treatment, MainAccountNum _mainAccount)
+    {
+        OBMAccountMap accountMap;
+
+        accountMap.LegacyAccount = _legacyAccount;
+        accountMap.Treatment     = _treatment;
+        accountMap.MainAccountId = _mainAccount;
+        accountMapping.add(accountMap);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>row</Name>
+				<Source><![CDATA[
+    private OBMTrialBalance row(OBMLegacyAccount _legacyAccount, DimensionValue _department, AmountMST _debit, AmountMST _credit)
+    {
+        OBMTrialBalance trialBalance;
+
+        trialBalance.LegacyAccount = _legacyAccount;
+        trialBalance.Department    = _department;
+        trialBalance.DebitAmount   = _debit;
+        trialBalance.CreditAmount  = _credit;
+        trialBalance.RowStatus     = OBMRowStatus::Valid;
+
+        return trialBalance;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

@@ -1,0 +1,6 @@
+department,name,active
+SALES,Sales,Yes
+OPS,Warehouse and operations,Yes
+SERVICE,Field service,Yes
+ADMIN,Finance and administration,Yes
+RND,Research (closed 2025),No

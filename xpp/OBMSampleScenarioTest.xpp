@@ -1,0 +1,167 @@
+/// <summary>
+/// Runs the sample scenarios end to end, from loaded rows to the lines of the ledger journal,
+/// and compares every result with the reference check.
+/// </summary>
+/// <remarks>
+/// The expected values in <c>OBMSampleData</c> come from a second implementation of the rules
+/// that was written without sight of this code. The test stops before the journals themselves,
+/// which need a company with a chart of accounts, customers, vendors and number sequences.
+/// </remarks>
+public final class OBMSampleScenarioTest extends SysTestCase
+{
+    private const str CleanScenario      = 'clean';
+    private const str DefectsScenario    = 'defects';
+    private const str AccountingCurrency = 'CAD';
+    private const str ClearingAccount    = '999000';
+    private const str Profile            = 'GEN';
+    private const str CustomerControl    = '120000';
+    private const str VendorControl      = '200000';
+
+    [SysTestMethod]
+    public void testCleanScenario()
+    {
+        this.runScenario(CleanScenario);
+    }
+
+    [SysTestMethod]
+    public void testDefectsScenario()
+    {
+        this.runScenario(DefectsScenario);
+    }
+
+    private void runScenario(str _scenario)
+    {
+        OBMBatch        batch = this.createBatch(_scenario);
+        OBMRuleCodes    gates;
+
+        OBMSampleData::insertBatchData(batch.BatchId, _scenario);
+
+        gates = OBMValidationRunner::construct(batch, this.sampleLookup(), AccountingCurrency).run();
+
+        this.assertEquals(OBMSampleData::expectedGates(_scenario), gates, strFmt('Gates of scenario %1.', _scenario));
+        this.assertTrialBalance(batch.BatchId, OBMSampleData::expectedTrialBalance(_scenario));
+        this.assertOpenItems(batch.BatchId, OBMSampleData::expectedOpenItems(_scenario));
+
+        // Nothing is journalized unless the whole batch passes, so there are lines to compare only then.
+        if (!gates)
+        {
+            this.assertLedgerLines(batch, OBMSampleData::expectedLedgerLines(_scenario));
+        }
+    }
+
+    private OBMBatch createBatch(str _scenario)
+    {
+        OBMBatch batch;
+
+        batch.initValue();
+        batch.BatchId             = _scenario;
+        batch.CutoverDate         = mkDate(31, 12, 2026);
+        batch.ClearingMainAccount = ClearingAccount;
+        batch.CustPostingProfile  = Profile;
+        batch.VendPostingProfile  = Profile;
+        batch.insert();
+
+        return batch;
+    }
+
+    private OBMTargetLookup sampleLookup()
+    {
+        OBMTargetLookupStub targetLookup = OBMTargetLookupStub::construct();
+
+        targetLookup.addCustomers(OBMSampleData::lookupCustomers());
+        targetLookup.addVendors(OBMSampleData::lookupVendors());
+        targetLookup.addMainAccounts(OBMSampleData::lookupMainAccounts());
+        targetLookup.addDepartments(OBMSampleData::lookupDepartments());
+        targetLookup.setSummaryAccounts(OBMPartyType::Customer, Profile, [CustomerControl]);
+        targetLookup.setSummaryAccounts(OBMPartyType::Vendor, Profile, [VendorControl]);
+
+        return targetLookup;
+    }
+
+    private void assertTrialBalance(OBMBatchId _batchId, container _expected)
+    {
+        OBMTrialBalance trialBalance;
+        int             lineNum;
+        str             statusName;
+        str             codes;
+        int             i;
+
+        select count(RecId) from trialBalance
+            where trialBalance.BatchId == _batchId;
+
+        this.assertEquals(conLen(_expected), int642int(trialBalance.RecId), 'Number of trial balance rows.');
+
+        for (i = 1; i <= conLen(_expected); i++)
+        {
+            container expectedRow = conPeek(_expected, i);
+
+            [lineNum, statusName, codes] = expectedRow;
+            trialBalance = OBMTrialBalance::find(_batchId, lineNum);
+
+            this.assertEquals(statusName, this.symbolOf(trialBalance.RowStatus), strFmt('Status of trial balance line %1.', lineNum));
+            this.assertEquals(codes, trialBalance.RuleCodes, strFmt('Codes of trial balance line %1.', lineNum));
+        }
+    }
+
+    private void assertOpenItems(OBMBatchId _batchId, container _expected)
+    {
+        OBMOpenItem openItem;
+        int         lineNum;
+        str         statusName;
+        str         codes;
+        int         i;
+
+        select count(RecId) from openItem
+            where openItem.BatchId == _batchId;
+
+        this.assertEquals(conLen(_expected), int642int(openItem.RecId), 'Number of open item rows.');
+
+        for (i = 1; i <= conLen(_expected); i++)
+        {
+            container expectedRow = conPeek(_expected, i);
+
+            [lineNum, statusName, codes] = expectedRow;
+            openItem = OBMOpenItem::find(_batchId, lineNum);
+
+            this.assertEquals(statusName, this.symbolOf(openItem.RowStatus), strFmt('Status of open item line %1.', lineNum));
+            this.assertEquals(codes, openItem.RuleCodes, strFmt('Codes of open item line %1.', lineNum));
+        }
+    }
+
+    private void assertLedgerLines(OBMBatch _batch, container _expected)
+    {
+        List            lines      = OBMLedgerLineBuilder::newFromBatch(_batch, OBMAccountMapping::newFromBatch(_batch.BatchId)).lines();
+        ListEnumerator  enumerator = lines.getEnumerator();
+        MainAccountNum  mainAccount;
+        MainAccountNum  expectedMainAccount;
+        DimensionValue  department;
+        DimensionValue  expectedDepartment;
+        AmountMST       debit;
+        AmountMST       expectedDebit;
+        AmountMST       credit;
+        AmountMST       expectedCredit;
+        int             i;
+
+        this.assertEquals(conLen(_expected), lines.elements(), 'Number of ledger journal lines.');
+
+        while (enumerator.moveNext() && i < conLen(_expected))
+        {
+            container line         = enumerator.current();
+            container expectedLine = conPeek(_expected, i + 1);
+
+            i++;
+            [mainAccount, department, debit, credit] = line;
+            [expectedMainAccount, expectedDepartment, expectedDebit, expectedCredit] = expectedLine;
+
+            this.assertEquals(expectedMainAccount, mainAccount, strFmt('Main account of ledger line %1.', i));
+            this.assertEquals(expectedDepartment, department, strFmt('Department of ledger line %1.', i));
+            this.assertEquals(expectedDebit, debit, strFmt('Debit of ledger line %1.', i));
+            this.assertEquals(expectedCredit, credit, strFmt('Credit of ledger line %1.', i));
+        }
+    }
+
+    private str symbolOf(OBMRowStatus _status)
+    {
+        return enum2Symbol(enumNum(OBMRowStatus), enum2int(_status));
+    }
+}

@@ -1,0 +1,98 @@
+/// <summary>
+/// The open customer and vendor invoices and credit notes on the cutover date.
+/// </summary>
+/// <remarks>
+/// A positive amount increases what is owed, for both party types: the customer owes us,
+/// or we owe the vendor. A credit note is negative.
+/// </remarks>
+public class OBMOpenItem extends common
+{
+
+    public void insert()
+    {
+        ttsbegin;
+        OBMBatch::checkRowsCanChange(this.BatchId);
+        this.checkSource();
+        this.clearValidation();
+        super();
+        ttscommit;
+    }
+
+    public void update()
+    {
+        ttsbegin;
+        // The row may be moving between batches, so both must still be open.
+        OBMBatch::checkRowsCanChange(this.orig().BatchId);
+        OBMBatch::checkRowsCanChange(this.BatchId);
+
+        if (this.sourceFieldsChanged())
+        {
+            this.checkSource();
+            this.clearValidation();
+        }
+
+        super();
+        ttscommit;
+    }
+
+    public void delete()
+    {
+        ttsbegin;
+        OBMBatch::checkRowsCanChange(this.BatchId);
+        super();
+        ttscommit;
+    }
+
+    /// <summary>
+    /// Refuses a row that no rule could judge: a missing date, or an amount with more than two decimals.
+    /// </summary>
+    private void checkSource()
+    {
+        if (this.InvoiceDate == dateNull() || this.DueDate == dateNull())
+        {
+            throw error(strFmt("@OBM:OpenItemDatesRequired", this.BatchId, this.LineNum));
+        }
+
+        if (OBMAmount::roundAmount(this.AmountCur) != this.AmountCur || OBMAmount::roundAmount(this.AmountMST) != this.AmountMST)
+        {
+            throw error(strFmt("@OBM:AmountDecimals", this.BatchId, this.LineNum));
+        }
+    }
+
+    /// <summary>
+    /// Drops the validation result, so a new or changed row never shows a status it did not earn.
+    /// </summary>
+    private void clearValidation()
+    {
+        this.RowStatus = OBMRowStatus::NotValidated;
+        this.RuleCodes = '';
+    }
+
+    private boolean sourceFieldsChanged()
+    {
+        OBMOpenItem original = this.orig();
+
+        return this.BatchId      != original.BatchId
+            || this.PartyType    != original.PartyType
+            || this.PartyAccount != original.PartyAccount
+            || this.InvoiceId    != original.InvoiceId
+            || this.InvoiceDate  != original.InvoiceDate
+            || this.DueDate      != original.DueDate
+            || this.CurrencyCode != original.CurrencyCode
+            || this.AmountCur    != original.AmountCur
+            || this.AmountMST    != original.AmountMST;
+    }
+
+    public static OBMOpenItem find(OBMBatchId _batchId, OBMLineNumber _lineNum, boolean _forUpdate = false)
+    {
+        OBMOpenItem openItem;
+
+        openItem.selectForUpdate(_forUpdate);
+
+        select firstonly openItem
+            where openItem.BatchId == _batchId
+               && openItem.LineNum == _lineNum;
+
+        return openItem;
+    }
+}

@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxTable xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLDecision</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// An amount that a person approved once for a pay line, with the case that person saw.
+/// </summary>
+/// <remarks>
+/// The source data and the result of the line are copied when the decision is made. The
+/// decision counts for exactly that case. When a later calculation gives the line another case,
+/// or the line is gone, the decision lapses for good and stays here as history. Only
+/// <c>PRLDecisionService</c> and the calculation write this table: there is no data entity.
+/// </remarks>
+public class PRLDecision extends common
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>initFromLine</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Fills a new decision with the case the person sees on a line, and with what was decided.
+    /// </summary>
+    /// <param name = "_line">The line as last calculated.</param>
+    /// <param name = "_amount">The amount to pay.</param>
+    /// <param name = "_reason">The reason given.</param>
+    /// <param name = "_decidedBy">The user who decides.</param>
+    public void initFromLine(PRLPayLine _line, AmountMST _amount, PRLReason _reason, UserId _decidedBy)
+    {
+        this.RunId            = _line.RunId;
+        this.LineNum          = _line.LineNum;
+        this.EmployeeId       = _line.EmployeeId;
+        this.RawTitle         = _line.RawTitle;
+        this.Level            = _line.Level;
+        this.Department       = _line.Department;
+        this.Hours            = _line.Hours;
+        this.RuleCodes        = _line.RuleCodes;
+        this.CalculatedAmount = _line.CalculatedAmount;
+        this.ApprovedAmount   = _line.ApprovedAmount;
+        this.DecidedAmount    = _amount;
+        this.Reason           = _reason;
+        this.DecidedBy        = _decidedBy;
+        this.DecidedDateTime  = DateTimeUtil::utcNow();
+        this.Status           = PRLDecisionStatus::Current;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>lapse</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Marks a decision as lapsed. The record is kept.
+    /// </summary>
+    /// <param name = "_recId">The decision.</param>
+    public static void lapse(RefRecId _recId)
+    {
+        PRLDecision decision;
+
+        ttsbegin;
+
+        select firstonly forupdate decision
+            where decision.RecId == _recId;
+
+        if (decision.RecId)
+        {
+            decision.Status = PRLDecisionStatus::Lapsed;
+            decision.update();
+        }
+
+        ttscommit;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+	<DeveloperDocumentation>@PRL:TableDecisionDoc</DeveloperDocumentation>
+	<Label>@PRL:TableDecision</Label>
+	<TableGroup>Transaction</TableGroup>
+	<TitleField1>EmployeeId</TitleField1>
+	<TitleField2>Status</TitleField2>
+	<DeleteActions />
+	<FieldGroups>
+		<AxTableFieldGroup>
+			<Name>AutoReport</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoLookup</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoIdentification</Name>
+			<AutoPopulate>Yes</AutoPopulate>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoSummary</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoBrowse</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>CaseSeen</Name>
+			<Label>@PRL:GroupCaseSeen</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>LineNum</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>EmployeeId</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>RawTitle</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Level</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Department</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Hours</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>RuleCodes</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>CalculatedAmount</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>ApprovedAmount</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>Decision</Name>
+			<Label>@PRL:GroupDecision</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>DecidedAmount</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Reason</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>DecidedBy</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>DecidedDateTime</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Status</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+	</FieldGroups>
+	<Fields>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>RunId</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>PRLRunId</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>LineNum</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>OBMLineNumber</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>EmployeeId</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>PRLEmployeeId</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>RawTitle</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>PRLRawTitle</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>Level</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>PRLLevel</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>Department</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>DimensionValue</ExtendedDataType>
+			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
+			<Label>@PRL:Department</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>Hours</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>PRLHours</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>RuleCodes</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>OBMRuleCodes</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>CalculatedAmount</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>AmountMST</ExtendedDataType>
+			<Label>@PRL:CalculatedAmount</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>ApprovedAmount</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>AmountMST</ExtendedDataType>
+			<Label>@PRL:ApprovedAmount</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>DecidedAmount</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>AmountMST</ExtendedDataType>
+			<Label>@PRL:DecidedAmount</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>Reason</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>PRLReason</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>DecidedBy</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>UserId</ExtendedDataType>
+			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
+			<Label>@PRL:DecidedBy</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldUtcDateTime">
+			<Name>DecidedDateTime</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>PRLDecidedDateTime</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldEnum">
+			<Name>Status</Name>
+			<AllowEdit>No</AllowEdit>
+			<EnumType>PRLDecisionStatus</EnumType>
+		</AxTableField>
+	</Fields>
+	<FullTextIndexes />
+	<Indexes>
+		<AxTableIndex>
+			<Name>RunLineEmployeeIdx</Name>
+			<AllowDuplicates>Yes</AllowDuplicates>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>RunId</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>LineNum</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>EmployeeId</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>Status</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+	</Indexes>
+	<Mappings />
+	<Relations>
+		<AxTableRelation>
+			<Name>PRLRun</Name>
+			<Cardinality>ZeroMore</Cardinality>
+			<OnDelete>Cascade</OnDelete>
+			<RelatedTable>PRLRun</RelatedTable>
+			<RelatedTableCardinality>ExactlyOne</RelatedTableCardinality>
+			<RelationshipType>Composition</RelationshipType>
+			<Constraints>
+				<AxTableRelationConstraint xmlns=""
+					i:type="AxTableRelationConstraintField">
+					<Name>RunId</Name>
+					<Field>RunId</Field>
+					<RelatedField>RunId</RelatedField>
+				</AxTableRelationConstraint>
+			</Constraints>
+		</AxTableRelation>
+	</Relations>
+	<StateMachines />
+</AxTable>

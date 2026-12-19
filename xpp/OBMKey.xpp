@@ -1,0 +1,22 @@
+/// <summary>
+/// Builds the keys used to compare legacy values in memory.
+/// </summary>
+/// <remarks>
+/// D365 compares codes without regard to case. Keys of an in-memory map are normalized here
+/// so that the rules give the same answer as the database would.
+/// </remarks>
+public final class OBMKey
+{
+    // A tab cannot be part of a code loaded from a delimited file, so composed keys cannot collide.
+    private const str Separator = '\t';
+
+    public static str normalize(str _value)
+    {
+        return strLwr(_value);
+    }
+
+    public static str compose(str _first, str _second, str _third = '')
+    {
+        return OBMKey::normalize(_first) + Separator + OBMKey::normalize(_second) + Separator + OBMKey::normalize(_third);
+    }
+}

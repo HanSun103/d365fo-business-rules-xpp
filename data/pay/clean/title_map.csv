@@ -1,0 +1,32 @@
+raw_title,role,approved_by,approved_at
+Sales Rep,SALES-REP,hr.reviewer,2026-12-10T10:00
+Inside Sales Rep,SALES-REP,hr.reviewer,2026-12-10T10:00
+Sr Sales Rep,SALES-REP,hr.reviewer,2026-12-10T10:00
+Acct Exec,SALES-REP,hr.reviewer,2026-12-10T10:00
+Territory Rep,SALES-REP,hr.reviewer,2026-12-10T10:00
+Admin Asst,ADMIN-ASST,hr.reviewer,2026-12-10T10:00
+Sales Admin Asst,ADMIN-ASST,hr.reviewer,2026-12-10T10:00
+Service Admin,ADMIN-ASST,hr.reviewer,2026-12-10T10:00
+Mat Hndlr,HANDLER,hr.reviewer,2026-12-10T10:00
+Whse Worker,HANDLER,hr.reviewer,2026-12-10T10:00
+Material Handler,HANDLER,hr.reviewer,2026-12-10T10:00
+Order Picker,HANDLER,hr.reviewer,2026-12-10T10:00
+Shpr/Rcvr,SHIPPER,hr.reviewer,2026-12-10T10:00
+Receiver,SHIPPER,hr.reviewer,2026-12-10T10:00
+Lead Shipper,SHIPPER,hr.reviewer,2026-12-10T10:00
+Truck Drvr AZ,DRIVER,hr.reviewer,2026-12-10T10:00
+Driver - Class 1,DRIVER,hr.reviewer,2026-12-10T10:00
+Delivery Drvr,DRIVER,hr.reviewer,2026-12-10T10:00
+Storekeeper,STOREKEEPER,hr.reviewer,2026-12-10T10:00
+Parts Clk,STOREKEEPER,hr.reviewer,2026-12-10T10:00
+Parts Counter,STOREKEEPER,hr.reviewer,2026-12-10T10:00
+Whse Supv,SC-SUPV,hr.reviewer,2026-12-10T10:00
+Sr. Whse Lead,SC-SUPV,hr.reviewer,2026-12-10T10:00
+Parts Supv,SC-SUPV,hr.reviewer,2026-12-10T10:00
+Acctg Clk - A/P,ACCT-CLERK,hr.reviewer,2026-12-10T10:00
+Acctg Clk - A/R,ACCT-CLERK,hr.reviewer,2026-12-10T10:00
+Sr Acctg Clk - A/R,ACCT-CLERK,hr.reviewer,2026-12-10T10:00
+Staff Acct,ACCOUNTANT,hr.reviewer,2026-12-10T10:00
+HR Gen,HR-OFFICER,hr.reviewer,2026-12-10T10:00
+Buyer II,BUYER,hr.reviewer,2026-12-10T10:00
+Help Desk Tech,IT-SUPPORT,hr.reviewer,2026-12-10T10:00

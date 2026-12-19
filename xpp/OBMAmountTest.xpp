@@ -1,0 +1,60 @@
+/// <summary>
+/// Tests the amount arithmetic every rule relies on.
+/// </summary>
+[SysTestTarget(classStr(OBMAmount), UtilElementType::Class)]
+public final class OBMAmountTest extends SysTestCase
+{
+
+    [SysTestMethod]
+    public void testRoundHalfGoesAwayFromZero()
+    {
+        this.assertEquals(0.01, OBMAmount::roundAmount(0.005), 'Half a cent rounds up.');
+        this.assertEquals(-0.01, OBMAmount::roundAmount(-0.005), 'Minus half a cent rounds away from zero.');
+        this.assertEquals(2.68, OBMAmount::roundAmount(2.675), 'A half at the third decimal rounds up.');
+        this.assertEquals(-2.68, OBMAmount::roundAmount(-2.675), 'A negative half rounds away from zero.');
+    }
+
+    [SysTestMethod]
+    public void testRoundBelowAndAboveHalf()
+    {
+        this.assertEquals(1.0, OBMAmount::roundAmount(1.004), 'Below half rounds down.');
+        this.assertEquals(1.01, OBMAmount::roundAmount(1.006), 'Above half rounds up.');
+        this.assertEquals(-1.0, OBMAmount::roundAmount(-1.004), 'Below half rounds toward zero.');
+        this.assertEquals(12.34, OBMAmount::roundAmount(12.34), 'Two decimals stay as they are.');
+    }
+
+    [SysTestMethod]
+    public void testToAccountingRoundsTheProduct()
+    {
+        this.assertEquals(135.0, OBMAmount::toAccounting(100.0, 1.35), 'A whole product is not changed.');
+        this.assertEquals(1.49, OBMAmount::toAccounting(1.1, 1.35), '1.485 rounds to 1.49.');
+        this.assertEquals(-1.49, OBMAmount::toAccounting(-1.1, 1.35), 'A credit note rounds away from zero too.');
+        this.assertEquals(250.0, OBMAmount::toAccounting(250.0, 1.0), 'The accounting currency keeps its amount.');
+    }
+
+    [SysTestMethod]
+    public void testIsEqualHasNoTolerance()
+    {
+        this.assertTrue(OBMAmount::isEqual(100.0, 100.0), 'Equal amounts are equal.');
+        this.assertFalse(OBMAmount::isEqual(100.0, 100.01), 'One cent is a difference.');
+        this.assertFalse(OBMAmount::isEqual(-0.01, 0.0), 'One cent below zero is a difference.');
+    }
+
+    [SysTestMethod]
+    public void testDebitAndCreditParts()
+    {
+        this.assertEquals(75.5, OBMAmount::debitPart(75.5), 'A positive balance is a debit.');
+        this.assertEquals(0.0, OBMAmount::creditPart(75.5), 'A positive balance has no credit.');
+        this.assertEquals(0.0, OBMAmount::debitPart(-20.0), 'A negative balance has no debit.');
+        this.assertEquals(20.0, OBMAmount::creditPart(-20.0), 'A negative balance is a credit.');
+        this.assertEquals(0.0, OBMAmount::debitPart(0.0), 'Zero has no debit.');
+        this.assertEquals(0.0, OBMAmount::creditPart(0.0), 'Zero has no credit.');
+    }
+
+    [SysTestMethod]
+    public void testStandardExchRateIsPerHundred()
+    {
+        this.assertEquals(100.0, OBMAmount::toStandardExchRate(1.0), 'The accounting currency is stored as 100.');
+        this.assertEquals(135.0, OBMAmount::toStandardExchRate(1.35), 'A rate per unit is stored per 100 units.');
+    }
+}

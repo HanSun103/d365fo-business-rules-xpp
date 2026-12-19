@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMExpectedBalancesTest</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Tests what reconciliation expects to find after posting, check by check.
+/// </summary>
+[SysTestTarget(classStr(OBMExpectedBalances), UtilElementType::Class)]
+public final class OBMExpectedBalancesTest extends SysTestCase
+{
+    private const str ClearingAccount = '999000';
+    private const str CustomerControlAccount = '130100';
+    private const str VendorControlAccount   = '200100';
+
+    private OBMAccountMapping   accountMapping;
+    private OBMExpectedBalances expected;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>setUp</Name>
+				<Source><![CDATA[
+    public void setUp()
+    {
+        super();
+
+        accountMapping = OBMAccountMapping::construct();
+        this.addMapping('1000', OBMTreatment::Ledger, '110100');
+        this.addMapping('1200', OBMTreatment::CustomerControl, CustomerControlAccount);
+        this.addMapping('2000', OBMTreatment::VendorControl, VendorControlAccount);
+        this.addMapping('4000', OBMTreatment::RetainedEarnings, '330000');
+
+        expected = OBMExpectedBalances::construct(accountMapping, ClearingAccount);
+
+        // Debit 800 equals credit 800; customers 300 and vendors 200 equal their control balances.
+        expected.addTrialBalanceRow(this.trialBalance('1000', 'SALES', 500.0, 0.0));
+        expected.addTrialBalanceRow(this.trialBalance('1200', '', 300.0, 0.0));
+        expected.addTrialBalanceRow(this.trialBalance('2000', '', 0.0, 200.0));
+        expected.addTrialBalanceRow(this.trialBalance('4000', 'SALES', 0.0, 600.0));
+
+        expected.addOpenItemRow(this.openItem(OBMPartyType::Customer, 'C001', 350.0));
+        expected.addOpenItemRow(this.openItem(OBMPartyType::Customer, 'C001', -50.0));
+        expected.addOpenItemRow(this.openItem(OBMPartyType::Vendor, 'V001', 120.0));
+        expected.addOpenItemRow(this.openItem(OBMPartyType::Vendor, 'V002', 80.0));
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testMainAccountsLeaveOutClearing</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testMainAccountsLeaveOutClearing()
+    {
+        OBMBalanceSet balances = expected.balances(OBMReconCheck::MainAccount);
+
+        this.assertEquals(2, balances.elements(), 'The ledger journal groups, without the clearing account.');
+        this.assertEquals(500.0, balances.amount('110100', 'SALES'), 'A ledger balance is expected on its account and department.');
+        this.assertEquals(-600.0, balances.amount('330000', ''), 'Retained earnings is expected without a department.');
+        this.assertFalse(balances.contains(ClearingAccount, ''), 'The clearing account has its own check.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testControlAccountsComeFromOpenItems</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testControlAccountsComeFromOpenItems()
+    {
+        OBMBalanceSet balances = expected.balances(OBMReconCheck::Control);
+
+        this.assertEquals(2, balances.elements(), 'One line per control account.');
+        this.assertEquals(300.0, balances.amount(CustomerControlAccount, ''), 'Customer items are expected as a debit on the customer control account.');
+        this.assertEquals(-200.0, balances.amount(VendorControlAccount, ''), 'Vendor items are expected as a credit on the vendor control account.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testClearingIsExpectedAtZero</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testClearingIsExpectedAtZero()
+    {
+        OBMBalanceSet balances = expected.balances(OBMReconCheck::Clearing);
+
+        this.assertEquals(1, balances.elements(), 'The clearing account is always expected.');
+        this.assertTrue(balances.contains(ClearingAccount, ''), 'The clearing account is the key.');
+        this.assertEquals(0.0, balances.amount(ClearingAccount, ''), 'The clearing account is expected to end at zero.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testCustomersAreExpectedPerCustomer</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testCustomersAreExpectedPerCustomer()
+    {
+        OBMBalanceSet balances = expected.balances(OBMReconCheck::Customer);
+
+        this.assertEquals(1, balances.elements(), 'One line per customer.');
+        this.assertEquals(300.0, balances.amount('C001', ''), 'An invoice and a credit note of one customer are netted.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testVendorsAreExpectedAsCredit</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testVendorsAreExpectedAsCredit()
+    {
+        OBMBalanceSet balances = expected.balances(OBMReconCheck::Vendor);
+
+        this.assertEquals(2, balances.elements(), 'One line per vendor.');
+        this.assertEquals(-120.0, balances.amount('V001', ''), 'What we owe a vendor is a credit.');
+        this.assertEquals(-80.0, balances.amount('V002', ''), 'What we owe a vendor is a credit.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testRowsThatAreNotValidAreIgnored</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testRowsThatAreNotValidAreIgnored()
+    {
+        OBMTrialBalance rejectedBalance = this.trialBalance('1000', 'OPS', 999.0, 0.0);
+        OBMOpenItem     rejectedItem    = this.openItem(OBMPartyType::Customer, 'C002', 999.0);
+
+        rejectedBalance.RowStatus = OBMRowStatus::Rejected;
+        rejectedItem.RowStatus    = OBMRowStatus::Rejected;
+
+        expected.addTrialBalanceRow(rejectedBalance);
+        expected.addOpenItemRow(rejectedItem);
+
+        this.assertFalse(expected.balances(OBMReconCheck::MainAccount).contains('110100', 'OPS'), 'A rejected balance was never journalized, so nothing is expected.');
+        this.assertFalse(expected.balances(OBMReconCheck::Customer).contains('C002', ''), 'A rejected item was never journalized, so nothing is expected.');
+        this.assertEquals(300.0, expected.balances(OBMReconCheck::Control).amount(CustomerControlAccount, ''), 'A rejected item does not change the control account.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testNoOpenItemsStillExpectsControlAccountsAtZero</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testNoOpenItemsStillExpectsControlAccountsAtZero()
+    {
+        OBMBalanceSet balances = OBMExpectedBalances::construct(accountMapping, ClearingAccount).balances(OBMReconCheck::Control);
+
+        this.assertEquals(2, balances.elements(), 'A mapped control account is shown even with no open items.');
+        this.assertEquals(0.0, balances.amount(CustomerControlAccount, ''), 'With no open items nothing may be posted on the control account.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>addMapping</Name>
+				<Source><![CDATA[
+    private void addMapping(OBMLegacyAccount _legacyAccount, OBMTreatment _treatment, MainAccountNum _mainAccount)
+    {
+        OBMAccountMap accountMap;
+
+        accountMap.LegacyAccount = _legacyAccount;
+        accountMap.Treatment     = _treatment;
+        accountMap.MainAccountId = _mainAccount;
+        accountMapping.add(accountMap);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>trialBalance</Name>
+				<Source><![CDATA[
+    private OBMTrialBalance trialBalance(OBMLegacyAccount _legacyAccount, DimensionValue _department, AmountMST _debit, AmountMST _credit)
+    {
+        OBMTrialBalance row;
+
+        row.LegacyAccount = _legacyAccount;
+        row.Department    = _department;
+        row.DebitAmount   = _debit;
+        row.CreditAmount  = _credit;
+        row.RowStatus     = OBMRowStatus::Valid;
+
+        return row;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>openItem</Name>
+				<Source><![CDATA[
+    private OBMOpenItem openItem(OBMPartyType _partyType, CustVendAC _account, AmountMST _amountMST)
+    {
+        OBMOpenItem row;
+
+        row.PartyType    = _partyType;
+        row.PartyAccount = _account;
+        row.AmountMST    = _amountMST;
+        row.RowStatus    = OBMRowStatus::Valid;
+
+        return row;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

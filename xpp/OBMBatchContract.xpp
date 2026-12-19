@@ -1,0 +1,26 @@
+/// <summary>
+/// The parameter of the three migration operations: the batch to work on.
+/// </summary>
+[DataContractAttribute]
+public final class OBMBatchContract implements SysOperationValidatable
+{
+    private OBMBatchId batchId;
+
+    [DataMemberAttribute('BatchId')]
+    public OBMBatchId parmBatchId(OBMBatchId _batchId = batchId)
+    {
+        batchId = _batchId;
+
+        return batchId;
+    }
+
+    public boolean validate()
+    {
+        if (!OBMBatch::exist(batchId))
+        {
+            return checkFailed(strFmt("@OBM:BatchNotFound", batchId));
+        }
+
+        return true;
+    }
+}

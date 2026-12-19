@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMTrialBalanceValidator</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Applies the trial balance row rules of a batch.
+/// </summary>
+/// <remarks>
+/// Usage has two passes, because a duplicate can only be seen in the whole set: call
+/// <c>register</c> for every row of the batch, then <c>validate</c> for each row.
+/// The class works on row buffers only and never reads the database.
+/// </remarks>
+public final class OBMTrialBalanceValidator
+{
+    private OBMAccountMapping   accountMapping;
+    private OBMTargetLookup     targetLookup;
+    private MainAccountNum      clearingAccount;
+
+    // Key of legacy account and department -> number of rows with that key.
+    private Map                 occurrences;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>new</Name>
+				<Source><![CDATA[
+    protected void new()
+    {
+        occurrences = new Map(Types::String, Types::Integer);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>construct</Name>
+				<Source><![CDATA[
+    public static OBMTrialBalanceValidator construct(
+        OBMAccountMapping   _accountMapping,
+        OBMTargetLookup     _targetLookup,
+        MainAccountNum      _clearingAccount)
+    {
+        OBMTrialBalanceValidator validator = new OBMTrialBalanceValidator();
+
+        validator.init(_accountMapping, _targetLookup, _clearingAccount);
+
+        return validator;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>init</Name>
+				<Source><![CDATA[
+    private void init(OBMAccountMapping _accountMapping, OBMTargetLookup _targetLookup, MainAccountNum _clearingAccount)
+    {
+        accountMapping  = _accountMapping;
+        targetLookup    = _targetLookup;
+        clearingAccount = _clearingAccount;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>register</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Counts a row of the batch. Every row must be registered before any row is validated.
+    /// </summary>
+    /// <param name = "_row">A trial balance row.</param>
+    public void register(OBMTrialBalance _row)
+    {
+        str key   = this.keyOf(_row);
+        int occurrenceCount = 1;
+
+        if (occurrences.exists(key))
+        {
+            int counted = occurrences.lookup(key);
+
+            occurrenceCount += counted;
+        }
+
+        occurrences.insert(key, occurrenceCount);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>validate</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Finds every rule a row breaks.
+    /// </summary>
+    /// <param name = "_row">A registered trial balance row.</param>
+    /// <returns>The rule codes in code order, joined with a semicolon, or blank.</returns>
+    public OBMRuleCodes validate(OBMTrialBalance _row)
+    {
+        OBMCodeList     codes       = new OBMCodeList();
+        boolean         isMapped    = accountMapping.isMapped(_row.LegacyAccount);
+        MainAccountNum  mainAccount = accountMapping.mainAccount(_row.LegacyAccount);
+
+        codes.addIf(!isMapped, 'T01');
+        codes.addIf(this.hasWrongAmounts(_row), 'T02');
+        codes.addIf(this.isDuplicate(_row), 'T03');
+        codes.addIf(_row.Department != '' && !targetLookup.departmentIsActive(_row.Department), 'T04');
+        codes.addIf(isMapped && !targetLookup.mainAccountExists(mainAccount), 'T05');
+        codes.addIf(isMapped && this.isReservedForSubledger(_row.LegacyAccount, mainAccount), 'T06');
+
+        return codes.joined();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>statusOf</Name>
+				<Source><![CDATA[
+    public static OBMRowStatus statusOf(OBMTrialBalance _row, OBMRuleCodes _codes)
+    {
+        if (_codes)
+        {
+            return OBMRowStatus::Rejected;
+        }
+
+        if (_row.DebitAmount == 0 && _row.CreditAmount == 0)
+        {
+            return OBMRowStatus::Skipped;
+        }
+
+        return OBMRowStatus::Valid;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>hasWrongAmounts</Name>
+				<Source><![CDATA[
+    private boolean hasWrongAmounts(OBMTrialBalance _row)
+    {
+        return _row.DebitAmount < 0
+            || _row.CreditAmount < 0
+            || (_row.DebitAmount != 0 && _row.CreditAmount != 0);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>isDuplicate</Name>
+				<Source><![CDATA[
+    private boolean isDuplicate(OBMTrialBalance _row)
+    {
+        str key = this.keyOf(_row);
+        int occurrenceCount;
+
+        if (occurrences.exists(key))
+        {
+            occurrenceCount = occurrences.lookup(key);
+        }
+
+        return occurrenceCount > 1;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>isReservedForSubledger</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Tells whether an ordinary balance is aimed at an account that only open items may build.
+    /// </summary>
+    /// <remarks>
+    /// The clearing account and the control accounts must be explained by open items alone.
+    /// A ledger balance posted there would make the clearing account end away from zero.
+    /// </remarks>
+    private boolean isReservedForSubledger(OBMLegacyAccount _legacyAccount, MainAccountNum _mainAccount)
+    {
+        if (OBMAccountMapping::isControl(accountMapping.treatment(_legacyAccount)))
+        {
+            return false;
+        }
+
+        return OBMKey::normalize(_mainAccount) == OBMKey::normalize(clearingAccount)
+            || accountMapping.isControlAccount(_mainAccount);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>keyOf</Name>
+				<Source><![CDATA[
+    private str keyOf(OBMTrialBalance _row)
+    {
+        // A blank department is a value like any other: the same account twice without a department is a duplicate.
+        return OBMKey::compose(_row.LegacyAccount, _row.Department);
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

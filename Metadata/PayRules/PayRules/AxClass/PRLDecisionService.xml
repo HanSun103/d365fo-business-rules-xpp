@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLDecisionService</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// The decisions a person makes: approve an amount once for an open line, and accept or reject
+/// a title suggestion.
+/// </summary>
+/// <remarks>
+/// Each method is called with a contract, from its menu item or from code. There is no import
+/// that reaches these methods, so a status of approved or accepted always has a user and a time
+/// behind it. <c>PRLDecisionPolicy</c> holds the rules; the methods here lock, check and write.
+/// </remarks>
+public class PRLDecisionService extends SysOperationServiceBase
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>approveLine</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Approves an amount once for an open line. The line becomes approved and pays that amount.
+    /// </summary>
+    /// <param name = "_contract">The line, the amount and the reason.</param>
+    /// <remarks>
+    /// The decision is stored with the source data and the result of the line as they are now.
+    /// That is the case the person saw, and the only case the decision counts for.
+    /// </remarks>
+    public void approveLine(PRLLineApprovalContract _contract)
+    {
+        PRLRun      run;
+        PRLPayLine  payLine;
+        PRLDecision decision;
+        AmountMST   amount  = OBMAmount::roundAmount(_contract.parmAmount());
+        UserId      userId  = curUserId();
+        str         refusal;
+
+        ttsbegin;
+
+        run     = PRLRun::checkLinesCanChange(_contract.parmRunId());
+        payLine = PRLPayLine::find(run.RunId, _contract.parmLineNum(), _contract.parmEmployeeId(), true);
+
+        if (!payLine.RecId)
+        {
+            throw error(strFmt("@PRL:LineNotFound", run.RunId, _contract.parmLineNum(), _contract.parmEmployeeId()));
+        }
+
+        refusal = PRLDecisionPolicy::approvalRefusal(payLine, run.CreatedBy, userId, amount, _contract.parmReason());
+
+        if (refusal)
+        {
+            throw error(refusal);
+        }
+
+        decision.initFromLine(payLine, amount, _contract.parmReason(), userId);
+        decision.insert();
+
+        payLine.Status    = PRLLineStatus::Approved;
+        payLine.PayAmount = amount;
+        payLine.update();
+
+        ttscommit;
+
+        info(strFmt("@PRL:LineApproved", run.RunId, payLine.LineNum, amount));
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>acceptSuggestion</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Accepts a title suggestion: the raw title enters the title map with the suggested role,
+    /// approved by the current user. From then on it is an ordinary map entry.
+    /// </summary>
+    /// <param name = "_contract">The suggestion to accept.</param>
+    public void acceptSuggestion(PRLSuggestionContract _contract)
+    {
+        PRLTitleSuggestion  suggestion;
+        PRLTitleMap         titleMap;
+        str                 refusal;
+
+        ttsbegin;
+
+        suggestion = PRLTitleSuggestion::findLocked(_contract.parmSuggestionId());
+        refusal    = PRLDecisionPolicy::acceptRefusal(suggestion, PRLTitleMap::existForTitle(suggestion.RawTitle));
+
+        if (refusal)
+        {
+            throw error(refusal);
+        }
+
+        titleMap.RawTitle         = suggestion.RawTitle;
+        titleMap.Role             = suggestion.SuggestedRole;
+        titleMap.ApprovedBy       = curUserId();
+        titleMap.ApprovedDateTime = DateTimeUtil::utcNow();
+        titleMap.insert();
+
+        this.decide(suggestion, PRLSuggestionStatus::Accepted);
+
+        ttscommit;
+
+        info(strFmt("@PRL:SuggestionAccepted", suggestion.RawTitle, suggestion.SuggestedRole));
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>rejectSuggestion</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Rejects a title suggestion. Nothing else changes: the title stays unknown until it is mapped.
+    /// </summary>
+    /// <param name = "_contract">The suggestion to reject.</param>
+    public void rejectSuggestion(PRLSuggestionContract _contract)
+    {
+        PRLTitleSuggestion  suggestion;
+        str                 refusal;
+
+        ttsbegin;
+
+        suggestion = PRLTitleSuggestion::findLocked(_contract.parmSuggestionId());
+        refusal    = PRLDecisionPolicy::rejectRefusal(suggestion);
+
+        if (refusal)
+        {
+            throw error(refusal);
+        }
+
+        this.decide(suggestion, PRLSuggestionStatus::Rejected);
+
+        ttscommit;
+
+        info(strFmt("@PRL:SuggestionRejected", suggestion.SuggestionId));
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>decide</Name>
+				<Source><![CDATA[
+    private void decide(PRLTitleSuggestion _suggestion, PRLSuggestionStatus _status)
+    {
+        _suggestion.Status          = _status;
+        _suggestion.DecidedBy       = curUserId();
+        _suggestion.DecidedDateTime = DateTimeUtil::utcNow();
+        _suggestion.update();
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

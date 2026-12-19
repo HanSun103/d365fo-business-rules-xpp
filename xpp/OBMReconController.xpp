@@ -1,0 +1,26 @@
+/// <summary>
+/// Starts the reconciliation of a migration batch against what was posted.
+/// </summary>
+public final class OBMReconController extends OBMBatchController
+{
+
+    protected void new()
+    {
+        super(classStr(OBMReconService), methodStr(OBMReconService, reconcile));
+    }
+
+    public static OBMReconController construct()
+    {
+        return new OBMReconController();
+    }
+
+    public ClassDescription defaultCaption()
+    {
+        return "@OBM:ReconcileBatch";
+    }
+
+    public static void main(Args _args)
+    {
+        OBMReconController::construct().runFromArgs(_args);
+    }
+}

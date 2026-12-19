@@ -1,0 +1,94 @@
+/// <summary>
+/// Reconciles a pay run: what D365 posted against what the lines of the run pay.
+/// </summary>
+public class PRLReconService extends SysOperationServiceBase
+{
+
+    /// <summary>
+    /// Compares posted with expected amounts and replaces the reconciliation lines of the run.
+    /// </summary>
+    /// <param name = "_contract">The run to reconcile.</param>
+    /// <remarks>
+    /// The expense account per department and the accrual account are all balances of a main
+    /// account and department, so one comparison in both directions covers them, done by the
+    /// reconciler of the opening balance model. The run becomes reconciled only when the journal
+    /// is posted and every difference is zero.
+    /// </remarks>
+    public void reconcile(PRLRunContract _contract)
+    {
+        PRLRun              run;
+        PRLPostedBalances   posted;
+        OBMReconciler       reconciler = OBMReconciler::construct();
+        PRLRunStatus        newStatus;
+
+        ttsbegin;
+
+        run = PRLRun::findLocked(_contract.parmRunId());
+
+        if (!run.hasJournal())
+        {
+            throw error(strFmt("@PRL:NoJournalToReconcile", run.RunId));
+        }
+
+        posted = PRLPostedBalances::newFromRun(run);
+        reconciler.compare(OBMReconCheck::MainAccount, PRLJournalLineBuilder::newFromRun(run).balances(), posted.balances());
+
+        this.replaceLines(run.RunId, reconciler.lines());
+
+        newStatus = PRLRun::statusAfterReconciliation(run.Status, posted.isJournalPosted(), reconciler.hasDifferences());
+
+        if (run.Status != newStatus)
+        {
+            run.Status = newStatus;
+            run.update();
+        }
+
+        ttscommit;
+
+        if (newStatus == PRLRunStatus::Reconciled)
+        {
+            info(strFmt("@PRL:RunReconciled", run.RunId));
+        }
+        else
+        {
+            warning(strFmt("@PRL:RunNotReconciled", run.RunId));
+        }
+    }
+
+    /// <summary>
+    /// Replaces the lines of the previous reconciliation, so the table always shows the latest comparison.
+    /// </summary>
+    private void replaceLines(PRLRunId _runId, List _lines)
+    {
+        PRLReconLine        reconLine;
+        RecordInsertList    insertList = new RecordInsertList(tableNum(PRLReconLine));
+        ListEnumerator      enumerator = _lines.getEnumerator();
+        OBMReconCheck       unusedCheck;
+        MainAccountNum      mainAccount;
+        DimensionValue      department;
+        AmountMST           expected;
+        AmountMST           actual;
+        AmountMST           difference;
+
+        delete_from reconLine
+            where reconLine.RunId == _runId;
+
+        while (enumerator.moveNext())
+        {
+            container line = enumerator.current();
+
+            [unusedCheck, mainAccount, department, expected, actual, difference] = line;
+
+            reconLine.clear();
+            reconLine.RunId            = _runId;
+            reconLine.MainAccountId    = mainAccount;
+            reconLine.Department       = department;
+            reconLine.ExpectedAmount   = expected;
+            reconLine.ActualAmount     = actual;
+            reconLine.DifferenceAmount = difference;
+            insertList.add(reconLine);
+        }
+
+        insertList.insertDatabase();
+    }
+}

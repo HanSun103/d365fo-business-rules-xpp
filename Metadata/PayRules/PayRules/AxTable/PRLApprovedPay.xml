@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxTable xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLApprovedPay</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// The pay that finance approved for one employee of a pay run.
+/// </summary>
+/// <remarks>
+/// An employee has one approved amount per run: the unique key refuses a second one at import,
+/// because nothing would say which of the two is right.
+/// </remarks>
+public class PRLApprovedPay extends common
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>insert</Name>
+				<Source><![CDATA[
+    public void insert()
+    {
+        ttsbegin;
+        PRLRun::checkLinesCanChange(this.RunId);
+        super();
+        ttscommit;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>update</Name>
+				<Source><![CDATA[
+    public void update()
+    {
+        ttsbegin;
+        PRLRun::checkLinesCanChange(this.orig().RunId);
+        PRLRun::checkLinesCanChange(this.RunId);
+        super();
+        ttscommit;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>delete</Name>
+				<Source><![CDATA[
+    public void delete()
+    {
+        ttsbegin;
+        PRLRun::checkLinesCanChange(this.RunId);
+        super();
+        ttscommit;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+	<DeveloperDocumentation>@PRL:TableApprovedPayDoc</DeveloperDocumentation>
+	<Label>@PRL:TableApprovedPay</Label>
+	<TableGroup>WorksheetLine</TableGroup>
+	<TitleField1>EmployeeId</TitleField1>
+	<TitleField2>Amount</TitleField2>
+	<ClusteredIndex>RunEmployeeIdx</ClusteredIndex>
+	<PrimaryIndex>RunEmployeeIdx</PrimaryIndex>
+	<ReplacementKey>RunEmployeeIdx</ReplacementKey>
+	<DeleteActions />
+	<FieldGroups>
+		<AxTableFieldGroup>
+			<Name>AutoReport</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoLookup</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoIdentification</Name>
+			<AutoPopulate>Yes</AutoPopulate>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoSummary</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoBrowse</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>Source</Name>
+			<Label>@PRL:GroupSource</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>EmployeeId</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Amount</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+	</FieldGroups>
+	<Fields>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>RunId</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>PRLRunId</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>EmployeeId</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>PRLEmployeeId</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>Amount</Name>
+			<ExtendedDataType>AmountMST</ExtendedDataType>
+			<Label>@PRL:ApprovedAmount</Label>
+		</AxTableField>
+	</Fields>
+	<FullTextIndexes />
+	<Indexes>
+		<AxTableIndex>
+			<Name>RunEmployeeIdx</Name>
+			<AlternateKey>Yes</AlternateKey>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>RunId</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>EmployeeId</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+	</Indexes>
+	<Mappings />
+	<Relations>
+		<AxTableRelation>
+			<Name>PRLRun</Name>
+			<Cardinality>ZeroMore</Cardinality>
+			<OnDelete>Cascade</OnDelete>
+			<RelatedTable>PRLRun</RelatedTable>
+			<RelatedTableCardinality>ExactlyOne</RelatedTableCardinality>
+			<RelationshipType>Composition</RelationshipType>
+			<Constraints>
+				<AxTableRelationConstraint xmlns=""
+					i:type="AxTableRelationConstraintField">
+					<Name>RunId</Name>
+					<Field>RunId</Field>
+					<RelatedField>RunId</RelatedField>
+				</AxTableRelationConstraint>
+			</Constraints>
+		</AxTableRelation>
+	</Relations>
+	<StateMachines />
+</AxTable>

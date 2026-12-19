@@ -1,0 +1,40 @@
+/// <summary>
+/// The approved translation of raw titles into standard roles.
+/// </summary>
+/// <remarks>
+/// The unique key is the title key, not the raw title, so two spellings that differ only in
+/// case or spaces cannot both be mapped, to different roles.
+/// </remarks>
+public class PRLTitleMap extends common
+{
+
+    public void insert()
+    {
+        this.TitleKey = PRLTitleKey::normalize(this.RawTitle);
+
+        super();
+    }
+
+    public void update()
+    {
+        this.TitleKey = PRLTitleKey::normalize(this.RawTitle);
+
+        super();
+    }
+
+    /// <summary>
+    /// Tells whether a raw title is in the map, whatever its case and spaces.
+    /// </summary>
+    /// <param name = "_rawTitle">The raw title.</param>
+    /// <returns>true if the title is mapped.</returns>
+    public static boolean existForTitle(PRLRawTitle _rawTitle)
+    {
+        PRLTitleMap titleMap;
+        PRLRawTitle titleKey = PRLTitleKey::normalize(_rawTitle);
+
+        select firstonly RecId from titleMap
+            where titleMap.TitleKey == titleKey;
+
+        return titleMap.RecId != 0;
+    }
+}

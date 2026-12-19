@@ -1,0 +1,26 @@
+/// <summary>
+/// Starts the creation of the opening balance journals of a migration batch.
+/// </summary>
+public final class OBMJournalController extends OBMBatchController
+{
+
+    protected void new()
+    {
+        super(classStr(OBMJournalService), methodStr(OBMJournalService, createJournals));
+    }
+
+    public static OBMJournalController construct()
+    {
+        return new OBMJournalController();
+    }
+
+    public ClassDescription defaultCaption()
+    {
+        return "@OBM:CreateJournals";
+    }
+
+    public static void main(Args _args)
+    {
+        OBMJournalController::construct().runFromArgs(_args);
+    }
+}

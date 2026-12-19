@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxTable xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLTitleSuggestion</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// A suggested role for a raw title, waiting for a person to accept or reject it.
+/// </summary>
+/// <remarks>
+/// A suggestion holds a title, a role and a reason, and nothing about employees, hours, rates
+/// or amounts. It is data like any other: the model calls no outside service to get it.
+/// </remarks>
+public class PRLTitleSuggestion extends common
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>insert</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Inserts the suggestion as pending, whatever the caller filled in.
+    /// </summary>
+    public void insert()
+    {
+        this.Status          = PRLSuggestionStatus::Pending;
+        this.DecidedBy       = '';
+        this.DecidedDateTime = DateTimeUtil::minValue();
+
+        super();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>update</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Refuses a change of what was suggested once a person has decided on it,
+    /// so the record keeps saying what that person accepted or rejected.
+    /// </summary>
+    public void update()
+    {
+        if (this.orig().Status != PRLSuggestionStatus::Pending && this.contentChanged())
+        {
+            throw error(strFmt("@PRL:SuggestionLocked", this.SuggestionId));
+        }
+
+        super();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>contentChanged</Name>
+				<Source><![CDATA[
+    private boolean contentChanged()
+    {
+        PRLTitleSuggestion original = this.orig();
+
+        return this.RawTitle      != original.RawTitle
+            || this.SuggestedRole != original.SuggestedRole
+            || this.Reason        != original.Reason
+            || this.Source        != original.Source
+            || this.Status        != original.Status;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>find</Name>
+				<Source><![CDATA[
+    public static PRLTitleSuggestion find(PRLSuggestionId _suggestionId)
+    {
+        PRLTitleSuggestion suggestion;
+
+        select firstonly suggestion
+            where suggestion.SuggestionId == _suggestionId;
+
+        return suggestion;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>findLocked</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Reads a suggestion with a pessimistic lock, so two people cannot decide on it at once.
+    /// </summary>
+    /// <param name = "_suggestionId">The suggestion.</param>
+    /// <returns>The locked suggestion record.</returns>
+    /// <remarks>Must be called inside a transaction.</remarks>
+    public static PRLTitleSuggestion findLocked(PRLSuggestionId _suggestionId)
+    {
+        PRLTitleSuggestion suggestion;
+
+        select firstonly pessimisticlock suggestion
+            where suggestion.SuggestionId == _suggestionId;
+
+        if (!suggestion.RecId)
+        {
+            throw error(strFmt("@PRL:SuggestionNotFound", _suggestionId));
+        }
+
+        return suggestion;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+	<DeveloperDocumentation>@PRL:TableTitleSuggestionDoc</DeveloperDocumentation>
+	<Label>@PRL:TableTitleSuggestion</Label>
+	<TableGroup>Worksheet</TableGroup>
+	<TitleField1>RawTitle</TitleField1>
+	<TitleField2>SuggestedRole</TitleField2>
+	<ClusteredIndex>SuggestionIdx</ClusteredIndex>
+	<PrimaryIndex>SuggestionIdx</PrimaryIndex>
+	<ReplacementKey>SuggestionIdx</ReplacementKey>
+	<DeleteActions />
+	<FieldGroups>
+		<AxTableFieldGroup>
+			<Name>AutoReport</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoLookup</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoIdentification</Name>
+			<AutoPopulate>Yes</AutoPopulate>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoSummary</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoBrowse</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>Suggestion</Name>
+			<Label>@PRL:GroupSuggestion</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>SuggestionId</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>RawTitle</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>SuggestedRole</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Reason</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Source</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>Decision</Name>
+			<Label>@PRL:GroupDecision</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>Status</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>DecidedBy</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>DecidedDateTime</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+	</FieldGroups>
+	<Fields>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>SuggestionId</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>PRLSuggestionId</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>RawTitle</Name>
+			<ExtendedDataType>PRLRawTitle</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>SuggestedRole</Name>
+			<ExtendedDataType>PRLRole</ExtendedDataType>
+			<Label>@PRL:SuggestedRole</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>Reason</Name>
+			<ExtendedDataType>PRLReason</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>Source</Name>
+			<ExtendedDataType>PRLSuggestionSource</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldEnum">
+			<Name>Status</Name>
+			<AllowEdit>No</AllowEdit>
+			<EnumType>PRLSuggestionStatus</EnumType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>DecidedBy</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>UserId</ExtendedDataType>
+			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
+			<Label>@PRL:DecidedBy</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldUtcDateTime">
+			<Name>DecidedDateTime</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>PRLDecidedDateTime</ExtendedDataType>
+		</AxTableField>
+	</Fields>
+	<FullTextIndexes />
+	<Indexes>
+		<AxTableIndex>
+			<Name>SuggestionIdx</Name>
+			<AlternateKey>Yes</AlternateKey>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>SuggestionId</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+	</Indexes>
+	<Mappings />
+	<Relations />
+	<StateMachines />
+</AxTable>

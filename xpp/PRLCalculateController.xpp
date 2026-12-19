@@ -1,0 +1,26 @@
+/// <summary>
+/// Starts the calculation of a pay run.
+/// </summary>
+public final class PRLCalculateController extends PRLRunController
+{
+
+    protected void new()
+    {
+        super(classStr(PRLCalculateService), methodStr(PRLCalculateService, calculate));
+    }
+
+    public static PRLCalculateController construct()
+    {
+        return new PRLCalculateController();
+    }
+
+    public ClassDescription defaultCaption()
+    {
+        return "@PRL:CalculateRun";
+    }
+
+    public static void main(Args _args)
+    {
+        PRLCalculateController::construct().runFromArgs(_args);
+    }
+}

@@ -1,0 +1,26 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35013.160
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FC65038C-1B2F-41E1-A629-BED71D161FFF}") = "PayRules", "PayRules.rnrproj", "{C7A41E06-9B3D-4F58-A2E1-5D8C0B6F3A92}"
+EndProject
+Project("{FC65038C-1B2F-41E1-A629-BED71D161FFF}") = "PayRulesTest", "..\PayRulesTest\PayRulesTest.rnrproj", "{1F6D9A3B-E4C2-4B7A-8D05-7A2E9C4B6F18}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C7A41E06-9B3D-4F58-A2E1-5D8C0B6F3A92}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7A41E06-9B3D-4F58-A2E1-5D8C0B6F3A92}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1F6D9A3B-E4C2-4B7A-8D05-7A2E9C4B6F18}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1F6D9A3B-E4C2-4B7A-8D05-7A2E9C4B6F18}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {64B0E8D2-3A57-4C19-B6F4-0E9D1C7A5B23}
+	EndGlobalSection
+EndGlobal

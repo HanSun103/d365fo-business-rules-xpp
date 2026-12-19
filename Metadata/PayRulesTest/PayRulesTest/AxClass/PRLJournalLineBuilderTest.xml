@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLJournalLineBuilderTest</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Tests how the lines that pay become journal lines: grouping by department, the credit of the
+/// total, the order, and what is left out.
+/// </summary>
+[SysTestTarget(classStr(PRLJournalLineBuilder), UtilElementType::Class)]
+public final class PRLJournalLineBuilderTest extends SysTestCase
+{
+    private const str ExpenseAccount = '602100';
+    private const str AccrualAccount = '215100';
+
+    private PRLJournalLineBuilder builder;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>setUp</Name>
+				<Source><![CDATA[
+    public void setUp()
+    {
+        super();
+
+        builder = PRLJournalLineBuilder::construct(ExpenseAccount, AccrualAccount);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDebitPerDepartmentAndOneCredit</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDebitPerDepartmentAndOneCredit()
+    {
+        builder.add(this.newLine('WHSE', PRLLineStatus::Calculated, 1600.0));
+        builder.add(this.newLine('OFFICE', PRLLineStatus::Calculated, 2000.5));
+        builder.add(this.newLine('whse', PRLLineStatus::Calculated, 900.25));
+
+        this.assertEquals(3, builder.lines().elements(), 'One debit per department and one credit.');
+        this.assertLine(1, ExpenseAccount, 'OFFICE', 2000.5, 0.0);
+        this.assertLine(2, ExpenseAccount, 'WHSE', 2500.25, 0.0);
+        this.assertLine(3, AccrualAccount, '', 0.0, 4500.75);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testBlankDepartmentIsAGroup</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testBlankDepartmentIsAGroup()
+    {
+        builder.add(this.newLine('WHSE', PRLLineStatus::Calculated, 100.0));
+        builder.add(this.newLine('', PRLLineStatus::Calculated, 40.0));
+
+        this.assertEquals(3, builder.lines().elements(), 'Pay without a department gets its own debit.');
+        this.assertLine(1, ExpenseAccount, '', 40.0, 0.0);
+        this.assertLine(3, AccrualAccount, '', 0.0, 140.0);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testApprovedLinePaysTheAmountApprovedOnce</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testApprovedLinePaysTheAmountApprovedOnce()
+    {
+        PRLPayLine approvedLine = this.newLine('WHSE', PRLLineStatus::Approved, 1500.0);
+
+        // The calculated amount of an approved line is what the person overruled.
+        approvedLine.CalculatedAmount = 1600.2;
+        builder.add(approvedLine);
+
+        this.assertLine(1, ExpenseAccount, 'WHSE', 1500.0, 0.0);
+        this.assertLine(2, AccrualAccount, '', 0.0, 1500.0);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testOpenLinesPayNothing</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testOpenLinesPayNothing()
+    {
+        builder.add(this.newLine('WHSE', PRLLineStatus::Open, 1600.0));
+        builder.add(this.newLine('WHSE', PRLLineStatus::NotCalculated, 1600.0));
+
+        this.assertTrue(builder.lines().empty(), 'Lines that are open or not calculated give no journal line.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDepartmentThatSumsToZeroIsLeftOut</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDepartmentThatSumsToZeroIsLeftOut()
+    {
+        builder.add(this.newLine('OFFICE', PRLLineStatus::Approved, 0.0));
+        builder.add(this.newLine('WHSE', PRLLineStatus::Calculated, 800.0));
+
+        this.assertEquals(2, builder.lines().elements(), 'A department that pays nothing has no line.');
+        this.assertLine(1, ExpenseAccount, 'WHSE', 800.0, 0.0);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testNothingPaidGivesNoLines</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testNothingPaidGivesNoLines()
+    {
+        builder.add(this.newLine('OFFICE', PRLLineStatus::Approved, 0.0));
+
+        this.assertTrue(builder.lines().empty(), 'Without pay above zero there is no credit either, so no journal.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testBalancesAreDebitPositive</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testBalancesAreDebitPositive()
+    {
+        OBMBalanceSet balances;
+
+        builder.add(this.newLine('WHSE', PRLLineStatus::Calculated, 1600.0));
+        builder.add(this.newLine('OFFICE', PRLLineStatus::Calculated, 400.0));
+        balances = builder.balances();
+
+        this.assertEquals(1600.0, balances.amount(ExpenseAccount, 'WHSE'), 'The expense per department is a debit.');
+        this.assertEquals(400.0, balances.amount(ExpenseAccount, 'OFFICE'), 'Each department has its own balance.');
+        this.assertEquals(-2000.0, balances.amount(AccrualAccount, ''), 'The accrual is a credit of the total, without a department.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>newLine</Name>
+				<Source><![CDATA[
+    private PRLPayLine newLine(DimensionValue _department, PRLLineStatus _status, AmountMST _payAmount)
+    {
+        PRLPayLine payLine;
+
+        payLine.Department = _department;
+        payLine.Status     = _status;
+        payLine.PayAmount  = _payAmount;
+
+        return payLine;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>assertLine</Name>
+				<Source><![CDATA[
+    private void assertLine(int _position, MainAccountNum _mainAccount, DimensionValue _department, AmountMST _debit, AmountMST _credit)
+    {
+        ListEnumerator  enumerator = builder.lines().getEnumerator();
+        container       journalLine;
+        MainAccountNum  mainAccount;
+        DimensionValue  department;
+        AmountMST       debit;
+        AmountMST       credit;
+        int             i;
+
+        for (i = 1; i <= _position; i++)
+        {
+            enumerator.moveNext();
+        }
+
+        journalLine = enumerator.current();
+
+        [mainAccount, department, debit, credit] = journalLine;
+
+        this.assertEquals(_mainAccount, mainAccount, strFmt('Main account of journal line %1.', _position));
+        this.assertEquals(_department, department, strFmt('Department of journal line %1.', _position));
+        this.assertEquals(_debit, debit, strFmt('Debit of journal line %1.', _position));
+        this.assertEquals(_credit, credit, strFmt('Credit of journal line %1.', _position));
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

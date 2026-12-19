@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMReconcilerTest</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Tests the comparison of expected and posted balances, in both directions.
+/// </summary>
+[SysTestTarget(classStr(OBMReconciler), UtilElementType::Class)]
+public final class OBMReconcilerTest extends SysTestCase
+{
+    private OBMBalanceSet expected;
+    private OBMBalanceSet actual;
+    private OBMReconciler reconciler;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>setUp</Name>
+				<Source><![CDATA[
+    public void setUp()
+    {
+        super();
+
+        expected   = OBMBalanceSet::construct();
+        actual     = OBMBalanceSet::construct();
+        reconciler = OBMReconciler::construct();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testEqualBalancesHaveNoDifference</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testEqualBalancesHaveNoDifference()
+    {
+        expected.add('110100', 'SALES', 100.0);
+        expected.add('330000', '', -100.0);
+        actual.add('330000', '', -100.0);
+        actual.add('110100', 'sales', 100.0);
+
+        reconciler.compare(OBMReconCheck::MainAccount, expected, actual);
+
+        this.assertFalse(reconciler.hasDifferences(), 'Equal balances reconcile, whatever the case of the keys.');
+        this.assertEquals(2, reconciler.lines().elements(), 'Every compared balance gives a line, also without a difference.');
+        this.assertLine(1, OBMReconCheck::MainAccount, '110100', 'SALES', 100.0, 100.0, 0.0);
+        this.assertLine(2, OBMReconCheck::MainAccount, '330000', '', -100.0, -100.0, 0.0);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testExpectedButNotPostedIsADifference</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testExpectedButNotPostedIsADifference()
+    {
+        expected.add('C001', '', 250.0);
+
+        reconciler.compare(OBMReconCheck::Customer, expected, actual);
+
+        this.assertTrue(reconciler.hasDifferences(), 'A balance that was not posted is a difference.');
+        this.assertLine(1, OBMReconCheck::Customer, 'C001', '', 250.0, 0.0, -250.0);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testPostedButNotExpectedIsADifference</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testPostedButNotExpectedIsADifference()
+    {
+        expected.add('V001', '', -80.0);
+        actual.add('V001', '', -80.0);
+        actual.add('V002', '', -12.5);
+
+        reconciler.compare(OBMReconCheck::Vendor, expected, actual);
+
+        this.assertTrue(reconciler.hasDifferences(), 'Something posted that nothing explains is a difference too.');
+        this.assertEquals(2, reconciler.lines().elements(), 'The unexpected balance gets its own line.');
+        this.assertLine(2, OBMReconCheck::Vendor, 'V002', '', 0.0, -12.5, -12.5);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testOneCentIsADifference</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testOneCentIsADifference()
+    {
+        expected.add('130100', '', 1000.0);
+        actual.add('130100', '', 1000.01);
+
+        reconciler.compare(OBMReconCheck::Control, expected, actual);
+
+        this.assertTrue(reconciler.hasDifferences(), 'There is no tolerance in reconciliation.');
+        this.assertLine(1, OBMReconCheck::Control, '130100', '', 1000.0, 1000.01, 0.01);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDepartmentIsPartOfTheKey</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDepartmentIsPartOfTheKey()
+    {
+        expected.add('110100', 'SALES', 100.0);
+        actual.add('110100', 'OPS', 100.0);
+
+        reconciler.compare(OBMReconCheck::MainAccount, expected, actual);
+
+        this.assertTrue(reconciler.hasDifferences(), 'The right amount on the wrong department does not reconcile.');
+        this.assertLine(1, OBMReconCheck::MainAccount, '110100', 'SALES', 100.0, 0.0, -100.0);
+        this.assertLine(2, OBMReconCheck::MainAccount, '110100', 'OPS', 0.0, 100.0, 100.0);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testClearingAtZeroReconciles</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testClearingAtZeroReconciles()
+    {
+        expected.add('999000', '', 0.0);
+        actual.add('999000', '', 300.0);
+        actual.add('999000', '', -300.0);
+
+        reconciler.compare(OBMReconCheck::Clearing, expected, actual);
+
+        this.assertFalse(reconciler.hasDifferences(), 'A clearing account that nets to zero reconciles.');
+        this.assertLine(1, OBMReconCheck::Clearing, '999000', '', 0.0, 0.0, 0.0);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testClearingWithNothingPostedStillGivesALine</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testClearingWithNothingPostedStillGivesALine()
+    {
+        expected.add('999000', '', 0.0);
+
+        reconciler.compare(OBMReconCheck::Clearing, expected, actual);
+
+        this.assertFalse(reconciler.hasDifferences(), 'Zero expected and nothing posted is no difference.');
+        this.assertEquals(1, reconciler.lines().elements(), 'The clearing account is always shown.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testClearingLeftOpenIsADifference</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testClearingLeftOpenIsADifference()
+    {
+        expected.add('999000', '', 0.0);
+        actual.add('999000', '', 42.0);
+
+        reconciler.compare(OBMReconCheck::Clearing, expected, actual);
+
+        this.assertTrue(reconciler.hasDifferences(), 'A balance left on the clearing account means subledger and ledger disagree.');
+        this.assertLine(1, OBMReconCheck::Clearing, '999000', '', 0.0, 42.0, 42.0);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testChecksAccumulate</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testChecksAccumulate()
+    {
+        OBMBalanceSet otherExpected = OBMBalanceSet::construct();
+        OBMBalanceSet otherActual   = OBMBalanceSet::construct();
+
+        expected.add('110100', '', 10.0);
+        actual.add('110100', '', 10.0);
+        otherExpected.add('C001', '', 5.0);
+
+        reconciler.compare(OBMReconCheck::MainAccount, expected, actual);
+        reconciler.compare(OBMReconCheck::Customer, otherExpected, otherActual);
+
+        this.assertTrue(reconciler.hasDifferences(), 'A difference in any check keeps the batch from reconciling.');
+        this.assertEquals(2, reconciler.lines().elements(), 'The lines of every check are kept.');
+        this.assertLine(2, OBMReconCheck::Customer, 'C001', '', 5.0, 0.0, -5.0);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testStatusBecomesReconciledOnlyWhenPostedAndEqual</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testStatusBecomesReconciledOnlyWhenPostedAndEqual()
+    {
+        this.assertEquals(OBMBatchStatus::Reconciled, OBMReconciler::statusAfterRun(OBMBatchStatus::JournalsCreated, true, false),
+            'Everything posted and no difference reconciles the batch.');
+        this.assertEquals(OBMBatchStatus::JournalsCreated, OBMReconciler::statusAfterRun(OBMBatchStatus::JournalsCreated, false, false),
+            'An unposted journal keeps the batch where it is.');
+        this.assertEquals(OBMBatchStatus::JournalsCreated, OBMReconciler::statusAfterRun(OBMBatchStatus::JournalsCreated, true, true),
+            'A difference keeps the batch where it is.');
+        this.assertEquals(OBMBatchStatus::JournalsCreated, OBMReconciler::statusAfterRun(OBMBatchStatus::JournalsCreated, false, true),
+            'Both together keep the batch where it is.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testReconciledBatchGoesBackWhenItNoLongerHolds</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testReconciledBatchGoesBackWhenItNoLongerHolds()
+    {
+        this.assertEquals(OBMBatchStatus::Reconciled, OBMReconciler::statusAfterRun(OBMBatchStatus::Reconciled, true, false),
+            'A reconciled batch that still holds stays reconciled.');
+        this.assertEquals(OBMBatchStatus::JournalsCreated, OBMReconciler::statusAfterRun(OBMBatchStatus::Reconciled, true, true),
+            'A reconciled batch that shows a difference goes back to journals created.');
+        this.assertEquals(OBMBatchStatus::JournalsCreated, OBMReconciler::statusAfterRun(OBMBatchStatus::Reconciled, false, false),
+            'A reconciled batch with an unposted journal goes back to journals created.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>assertLine</Name>
+				<Source><![CDATA[
+    private void assertLine(
+        int             _position,
+        OBMReconCheck   _check,
+        str             _key,
+        str             _department,
+        AmountMST       _expected,
+        AmountMST       _actual,
+        AmountMST       _difference)
+    {
+        ListEnumerator  enumerator = reconciler.lines().getEnumerator();
+        container       line;
+        int             i;
+
+        for (i = 1; i <= _position; i++)
+        {
+            enumerator.moveNext();
+        }
+
+        line = enumerator.current();
+
+        this.assertEquals(con2Str([_check, _key, _department, _expected, _actual, _difference]), con2Str(line), strFmt('Reconciliation line %1.', _position));
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

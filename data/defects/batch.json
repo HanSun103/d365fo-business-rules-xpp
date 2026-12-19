@@ -1,0 +1,7 @@
+{
+  "legal_entity": "NLK",
+  "accounting_currency": "CAD",
+  "cutover_date": "2026-12-31",
+  "clearing_account": "999000",
+  "posting_profile": "GEN"
+}

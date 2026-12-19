@@ -1,0 +1,123 @@
+/// <summary>
+/// One employee of a pay run: what was loaded, and what the calculation made of it.
+/// </summary>
+/// <remarks>
+/// A line with line number 0 is not an employee of the run. The calculation creates it for
+/// approved pay that no employee line explains (code P09) and removes it when the source is fixed.
+/// </remarks>
+public class PRLPayLine extends common
+{
+
+    public boolean validateWrite()
+    {
+        boolean ret = super();
+
+        // Forms and imports come through here. The calculation, which owns line number 0, does not.
+        if (ret && this.LineNum <= 0)
+        {
+            ret = checkFailed("@PRL:LineNumRequired");
+        }
+
+        return ret;
+    }
+
+    public void insert()
+    {
+        ttsbegin;
+        PRLRun::checkLinesCanChange(this.RunId);
+        this.clearResult();
+        super();
+        ttscommit;
+    }
+
+    public void update()
+    {
+        ttsbegin;
+        // The line may be moving between runs, so both must still be open.
+        PRLRun::checkLinesCanChange(this.orig().RunId);
+        PRLRun::checkLinesCanChange(this.RunId);
+
+        if (this.sourceFieldsChanged())
+        {
+            this.clearResult();
+        }
+
+        super();
+        ttscommit;
+    }
+
+    public void delete()
+    {
+        ttsbegin;
+        PRLRun::checkLinesCanChange(this.RunId);
+        super();
+        ttscommit;
+    }
+
+    public boolean isUnmatchedApprovedPay()
+    {
+        return this.LineNum == 0;
+    }
+
+    /// <summary>
+    /// Drops the result, so a new or changed line never shows a status or an amount it did not earn.
+    /// </summary>
+    /// <remarks>
+    /// A decision on the line is not touched here. The next calculation keeps it or lets it
+    /// lapse, depending on whether the case is still the one the person saw.
+    /// </remarks>
+    private void clearResult()
+    {
+        this.Role             = '';
+        this.RuleId           = '';
+        this.CalculatedAmount = 0.0;
+        this.ApprovedAmount   = 0.0;
+        this.PayAmount        = 0.0;
+        this.RuleCodes        = '';
+        this.Status           = PRLLineStatus::NotCalculated;
+    }
+
+    private boolean sourceFieldsChanged()
+    {
+        PRLPayLine original = this.orig();
+
+        return this.RunId      != original.RunId
+            || this.LineNum    != original.LineNum
+            || this.EmployeeId != original.EmployeeId
+            || this.RawTitle   != original.RawTitle
+            || this.Level      != original.Level
+            || this.Department != original.Department
+            || this.Hours      != original.Hours;
+    }
+
+    /// <summary>
+    /// Tells whether a calculation gave the line another result than the stored one.
+    /// </summary>
+    /// <returns>true if the line must be written.</returns>
+    public boolean resultChanged()
+    {
+        PRLPayLine original = this.orig();
+
+        return this.Role             != original.Role
+            || this.RuleId           != original.RuleId
+            || this.CalculatedAmount != original.CalculatedAmount
+            || this.ApprovedAmount   != original.ApprovedAmount
+            || this.PayAmount        != original.PayAmount
+            || this.RuleCodes        != original.RuleCodes
+            || this.Status           != original.Status;
+    }
+
+    public static PRLPayLine find(PRLRunId _runId, OBMLineNumber _lineNum, PRLEmployeeId _employeeId, boolean _forUpdate = false)
+    {
+        PRLPayLine payLine;
+
+        payLine.selectForUpdate(_forUpdate);
+
+        select firstonly payLine
+            where payLine.RunId      == _runId
+               && payLine.LineNum    == _lineNum
+               && payLine.EmployeeId == _employeeId;
+
+        return payLine;
+    }
+}

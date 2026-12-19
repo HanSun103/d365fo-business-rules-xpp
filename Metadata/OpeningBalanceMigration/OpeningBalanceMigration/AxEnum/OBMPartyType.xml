@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxEnum xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMPartyType</Name>
+	<Label>@OBM:PartyType</Label>
+	<EnumValues>
+		<AxEnumValue>
+			<Name>Customer</Name>
+			<Label>@OBM:PartyTypeCustomer</Label>
+		</AxEnumValue>
+		<AxEnumValue>
+			<Name>Vendor</Name>
+			<Label>@OBM:PartyTypeVendor</Label>
+			<Value>1</Value>
+		</AxEnumValue>
+	</EnumValues>
+</AxEnum>

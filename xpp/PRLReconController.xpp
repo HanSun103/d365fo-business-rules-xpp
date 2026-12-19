@@ -1,0 +1,26 @@
+/// <summary>
+/// Starts the reconciliation of a pay run.
+/// </summary>
+public final class PRLReconController extends PRLRunController
+{
+
+    protected void new()
+    {
+        super(classStr(PRLReconService), methodStr(PRLReconService, reconcile));
+    }
+
+    public static PRLReconController construct()
+    {
+        return new PRLReconController();
+    }
+
+    public ClassDescription defaultCaption()
+    {
+        return "@PRL:ReconcileRun";
+    }
+
+    public static void main(Args _args)
+    {
+        PRLReconController::construct().runFromArgs(_args);
+    }
+}

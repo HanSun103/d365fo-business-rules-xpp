@@ -1,0 +1,111 @@
+/// <summary>
+/// Validates the rows of a batch, writes each row's status and codes, and returns the batch gates.
+/// </summary>
+/// <remarks>
+/// Both the validate operation and journal creation run this class, so there is one definition of
+/// a batch that passes. The caller holds the lock on the batch and decides what to do with the gates.
+/// </remarks>
+public final class OBMValidationRunner
+{
+    private OBMBatch        batch;
+    private OBMTargetLookup targetLookup;
+    private CurrencyCode    accountingCurrency;
+
+    public static OBMValidationRunner construct(OBMBatch _batch, OBMTargetLookup _targetLookup, CurrencyCode _accountingCurrency)
+    {
+        OBMValidationRunner runner = new OBMValidationRunner();
+
+        runner.init(_batch, _targetLookup, _accountingCurrency);
+
+        return runner;
+    }
+
+    private void init(OBMBatch _batch, OBMTargetLookup _targetLookup, CurrencyCode _accountingCurrency)
+    {
+        batch              = _batch;
+        targetLookup       = _targetLookup;
+        accountingCurrency = _accountingCurrency;
+    }
+
+    /// <summary>
+    /// Validates every row and gate of the batch.
+    /// </summary>
+    /// <returns>The gate codes joined with a semicolon, or blank when the batch passes.</returns>
+    public OBMRuleCodes run()
+    {
+        OBMAccountMapping   accountMapping = OBMAccountMapping::newFromBatch(batch.BatchId);
+        OBMBatchValidator   batchValidator = OBMBatchValidator::construct(
+            accountMapping,
+            targetLookup,
+            batch.ClearingMainAccount,
+            batch.CustPostingProfile,
+            batch.VendPostingProfile);
+
+        ttsbegin;
+        this.validateTrialBalance(accountMapping, batchValidator);
+        this.validateOpenItems(batchValidator);
+        ttscommit;
+
+        return batchValidator.gates();
+    }
+
+    private void validateTrialBalance(OBMAccountMapping _accountMapping, OBMBatchValidator _batchValidator)
+    {
+        OBMTrialBalanceValidator    validator = OBMTrialBalanceValidator::construct(_accountMapping, targetLookup, batch.ClearingMainAccount);
+        OBMTrialBalance             trialBalance;
+
+        // First pass: a duplicate is only visible once every row has been counted.
+        while select trialBalance
+            where trialBalance.BatchId == batch.BatchId
+        {
+            validator.register(trialBalance);
+        }
+
+        while select forupdate trialBalance
+            where trialBalance.BatchId == batch.BatchId
+        {
+            OBMRuleCodes codes  = validator.validate(trialBalance);
+            OBMRowStatus status = OBMTrialBalanceValidator::statusOf(trialBalance, codes);
+
+            _batchValidator.addTrialBalanceRow(trialBalance, status);
+
+            if (trialBalance.RowStatus != status || trialBalance.RuleCodes != codes)
+            {
+                trialBalance.RowStatus = status;
+                trialBalance.RuleCodes = codes;
+                // The batch is locked and no source field changed, so the checks in update() are not needed.
+                trialBalance.doUpdate();
+            }
+        }
+    }
+
+    private void validateOpenItems(OBMBatchValidator _batchValidator)
+    {
+        OBMCutoverRates         cutoverRates = OBMCutoverRates::newFromBatch(batch.BatchId, accountingCurrency);
+        OBMOpenItemValidator    validator    = OBMOpenItemValidator::construct(cutoverRates, targetLookup, batch.CutoverDate);
+        OBMOpenItem             openItem;
+
+        // First pass: a duplicate is only visible once every row has been counted.
+        while select openItem
+            where openItem.BatchId == batch.BatchId
+        {
+            validator.register(openItem);
+        }
+
+        while select forupdate openItem
+            where openItem.BatchId == batch.BatchId
+        {
+            OBMRuleCodes codes  = validator.validate(openItem);
+            OBMRowStatus status = OBMOpenItemValidator::statusOf(codes);
+
+            _batchValidator.addOpenItemRow(openItem, status);
+
+            if (openItem.RowStatus != status || openItem.RuleCodes != codes)
+            {
+                openItem.RowStatus = status;
+                openItem.RuleCodes = codes;
+                openItem.doUpdate();
+            }
+        }
+    }
+}

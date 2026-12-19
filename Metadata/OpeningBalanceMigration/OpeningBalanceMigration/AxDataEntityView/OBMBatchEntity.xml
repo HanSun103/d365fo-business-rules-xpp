@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxDataEntityView xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMBatchEntity</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Loads a migration batch and its settings.
+/// </summary>
+/// <remarks>
+/// Load order in a data management project: 1. this entity, 2. the account map and the cutover
+/// rates, 3. the trial balance and the open items. Step 1 is enforced: every other entity
+/// refuses a row whose batch does not exist. Steps 2 and 3 may come in any order, because
+/// nothing is checked against the map or the rates until the batch is validated.
+/// The status, the gate codes and the journal numbers are left out on purpose. They are
+/// written by the validate, create journals and reconcile operations and must not be importable.
+/// </remarks>
+public class OBMBatchEntity extends common
+{
+}
+]]></Declaration>
+		<Methods />
+	</SourceCode>
+	<Label>@OBM:EntityBatch</Label>
+	<DataManagementEnabled>Yes</DataManagementEnabled>
+	<DataManagementStagingTable>OBMBatchStaging</DataManagementStagingTable>
+	<EntityCategory>Document</EntityCategory>
+	<IsPublic>Yes</IsPublic>
+	<PrimaryCompanyContext>DataAreaId</PrimaryCompanyContext>
+	<PrimaryKey>EntityKey</PrimaryKey>
+	<PublicCollectionName>OpeningBalanceBatches</PublicCollectionName>
+	<PublicEntityName>OpeningBalanceBatch</PublicEntityName>
+	<SupportsSetBasedSqlOperations>No</SupportsSetBasedSqlOperations>
+	<DeleteActions />
+	<FieldGroups>
+		<AxTableFieldGroup>
+			<Name>AutoReport</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoLookup</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoIdentification</Name>
+			<AutoPopulate>Yes</AutoPopulate>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoSummary</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoBrowse</Name>
+			<Fields />
+		</AxTableFieldGroup>
+	</FieldGroups>
+	<Fields>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>BatchId</Name>
+			<Mandatory>Yes</Mandatory>
+			<DataField>BatchId</DataField>
+			<DataSource>OBMBatch</DataSource>
+		</AxDataEntityViewField>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>Description</Name>
+			<DataField>Description</DataField>
+			<DataSource>OBMBatch</DataSource>
+		</AxDataEntityViewField>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>CutoverDate</Name>
+			<DataField>CutoverDate</DataField>
+			<DataSource>OBMBatch</DataSource>
+		</AxDataEntityViewField>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>ClearingMainAccount</Name>
+			<DataField>ClearingMainAccount</DataField>
+			<DataSource>OBMBatch</DataSource>
+		</AxDataEntityViewField>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>DepartmentDimension</Name>
+			<DataField>DepartmentDimension</DataField>
+			<DataSource>OBMBatch</DataSource>
+		</AxDataEntityViewField>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>JournalName</Name>
+			<DataField>JournalName</DataField>
+			<DataSource>OBMBatch</DataSource>
+		</AxDataEntityViewField>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>CustPostingProfile</Name>
+			<DataField>CustPostingProfile</DataField>
+			<DataSource>OBMBatch</DataSource>
+		</AxDataEntityViewField>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>VendPostingProfile</Name>
+			<DataField>VendPostingProfile</DataField>
+			<DataSource>OBMBatch</DataSource>
+		</AxDataEntityViewField>
+	</Fields>
+	<Keys>
+		<AxDataEntityViewKey>
+			<Name>EntityKey</Name>
+			<Fields>
+				<AxDataEntityViewKeyField>
+					<DataField>BatchId</DataField>
+				</AxDataEntityViewKeyField>
+			</Fields>
+		</AxDataEntityViewKey>
+	</Keys>
+	<Mappings />
+	<Ranges />
+	<Relations />
+	<StateMachines />
+	<ViewMetadata>
+		<Name>Metadata</Name>
+		<SourceCode>
+			<Methods>
+				<Method>
+					<Name>classDeclaration</Name>
+					<Source><![CDATA[
+[Query]
+public class Metadata extends QueryRun
+{
+}
+]]></Source>
+				</Method>
+			</Methods>
+		</SourceCode>
+		<DataSources>
+			<AxQuerySimpleRootDataSource>
+				<Name>OBMBatch</Name>
+				<DynamicFields>Yes</DynamicFields>
+				<Table>OBMBatch</Table>
+				<DataSources />
+				<DerivedDataSources />
+				<Fields />
+				<Ranges />
+				<GroupBy />
+				<Having />
+				<OrderBy />
+			</AxQuerySimpleRootDataSource>
+		</DataSources>
+	</ViewMetadata>
+</AxDataEntityView>

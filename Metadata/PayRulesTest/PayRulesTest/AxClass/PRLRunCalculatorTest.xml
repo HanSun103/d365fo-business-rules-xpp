@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLRunCalculatorTest</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Tests the calculation of a stored run: results on the lines, the lines for approved pay
+/// without an employee, and what happens to a decision when the run is calculated again.
+/// </summary>
+/// <remarks>
+/// The run has two lines. Line 1 is picker E1 with 80 hours at 20.00 and approved pay of
+/// 1,500.00: P08. Line 2 is E2 with a title that is not in the map and approved pay of 900.00:
+/// P01, with nothing calculated. Both are open, and both are cases a reviewer can decide on.
+/// </remarks>
+[SysTestTarget(classStr(PRLRunCalculator), UtilElementType::Class)]
+public final class PRLRunCalculatorTest extends SysTestCase
+{
+    private const str TestRunId = 'PRL-TEST';
+    private const str Picker    = 'E1';
+    private const str Unknown   = 'E2';
+    private const str Reviewer  = 'reviewer';
+
+    private PRLRun payRun;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>setUp</Name>
+				<Source><![CDATA[
+    public void setUp()
+    {
+        PRLTitleMap titleMap;
+        PRLPayRule  payRule;
+
+        super();
+
+        payRun.initValue();
+        payRun.RunId              = TestRunId;
+        payRun.PeriodStart        = mkDate(1, 1, 2027);
+        payRun.PeriodEnd          = mkDate(31, 1, 2027);
+        payRun.ExpenseMainAccount = '602100';
+        payRun.AccrualMainAccount = '215100';
+        payRun.insert();
+
+        titleMap.RawTitle         = 'Whse Picker';
+        titleMap.Role             = 'PICKER';
+        titleMap.ApprovedBy       = Reviewer;
+        titleMap.ApprovedDateTime = DateTimeUtil::utcNow();
+        titleMap.insert();
+
+        payRule.RuleId     = 'PICK';
+        payRule.Role       = 'PICKER';
+        payRule.HourlyRate = 20.0;
+        payRule.ValidFrom  = mkDate(1, 1, 2026);
+        payRule.insert();
+
+        this.insertLine(1, Picker, ' whse  PICKER', 80.0);
+        this.insertLine(2, Unknown, 'Whse Pckr', 80.0);
+        this.setApprovedPay(Picker, 1500.0);
+        this.setApprovedPay(Unknown, 900.0);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testResultIsWrittenOnTheLines</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testResultIsWrittenOnTheLines()
+    {
+        PRLPayLine payLine;
+
+        this.assertEquals(2, this.calculate(), 'Both lines are open.');
+
+        payLine = PRLPayLine::find(TestRunId, 1, Picker);
+        this.assertEquals('P08', payLine.RuleCodes, 'The code is stored.');
+        this.assertEquals(PRLLineStatus::Open, payLine.Status, 'The status is stored.');
+        this.assertEquals('PICKER', payLine.Role, 'The role is stored.');
+        this.assertEquals('PICK', payLine.RuleId, 'The rule used is stored.');
+        this.assertEquals(1600.0, payLine.CalculatedAmount, 'The calculated pay is stored.');
+        this.assertEquals(1500.0, payLine.ApprovedAmount, 'The approved pay is stored.');
+
+        payLine = PRLPayLine::find(TestRunId, 2, Unknown);
+        this.assertEquals('P01', payLine.RuleCodes, 'The unknown title is P01.');
+        this.assertEquals(0.0, payLine.CalculatedAmount, 'Nothing is calculated for it.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testFixingTheSourceClosesTheLine</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testFixingTheSourceClosesTheLine()
+    {
+        this.calculate();
+        this.setApprovedPay(Picker, 1600.0);
+
+        this.assertEquals(1, this.calculate(), 'With the approved file corrected, only the unknown title is open.');
+        this.assertEquals(PRLLineStatus::Calculated, PRLPayLine::find(TestRunId, 1, Picker).Status, 'The line is calculated.');
+        this.assertEquals(1600.0, PRLPayLine::find(TestRunId, 1, Picker).PayAmount, 'It pays its calculated amount.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testChangedLineLosesItsResult</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testChangedLineLosesItsResult()
+    {
+        PRLPayLine payLine;
+
+        this.calculate();
+        this.setHours(1, Picker, 40.0);
+
+        payLine = PRLPayLine::find(TestRunId, 1, Picker);
+        this.assertEquals(PRLLineStatus::NotCalculated, payLine.Status, 'A changed line does not keep a status it did not earn.');
+        this.assertEquals('', payLine.RuleCodes, 'Its codes are gone until the next calculation.');
+        this.assertEquals(0.0, payLine.CalculatedAmount, 'So is its amount.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testApprovedPayWithoutEmployeeGetsLineZero</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testApprovedPayWithoutEmployeeGetsLineZero()
+    {
+        PRLPayLine unmatchedLine;
+
+        this.setApprovedPay('E9', 700.0);
+
+        this.assertEquals(3, this.calculate(), 'The unmatched approved pay is an open line too.');
+
+        unmatchedLine = PRLPayLine::find(TestRunId, 0, 'E9');
+        this.assertTrue(unmatchedLine.RecId != 0, 'It gets a line of its own, with line number 0.');
+        this.assertEquals('P09', unmatchedLine.RuleCodes, 'The line has P09.');
+        this.assertEquals(700.0, unmatchedLine.ApprovedAmount, 'The line shows the approved pay.');
+
+        this.assertEquals(3, this.calculate(), 'A second calculation does not add the line again.');
+        this.assertEquals(3, this.lineCount(), 'The run still has three lines.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testLineZeroGoesWhenTheSourceIsFixed</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testLineZeroGoesWhenTheSourceIsFixed()
+    {
+        PRLApprovedPay approvedPay;
+
+        this.setApprovedPay('E9', 700.0);
+        this.calculate();
+
+        ttsbegin;
+
+        select firstonly forupdate approvedPay
+            where approvedPay.RunId      == TestRunId
+               && approvedPay.EmployeeId == 'E9';
+
+        approvedPay.delete();
+        ttscommit;
+
+        this.assertEquals(2, this.calculate(), 'The two employee lines are still open.');
+        this.assertTrue(PRLPayLine::find(TestRunId, 0, 'E9').RecId == 0, 'The line for the removed approved pay is gone.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDecisionApprovesTheLineOnTheNextCalculation</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDecisionApprovesTheLineOnTheNextCalculation()
+    {
+        PRLPayLine payLine;
+
+        this.calculate();
+        this.decide(1, Picker, 1550.0);
+
+        this.assertEquals(1, this.calculate(), 'The same case is calculated again, so the decision still counts.');
+
+        payLine = PRLPayLine::find(TestRunId, 1, Picker);
+        this.assertEquals(PRLLineStatus::Approved, payLine.Status, 'The line is approved.');
+        this.assertEquals(1550.0, payLine.PayAmount, 'It pays the amount approved once.');
+        this.assertEquals('P08', payLine.RuleCodes, 'Its codes stay visible.');
+        this.assertEquals(PRLDecisionStatus::Current, this.findDecision(1, Picker).Status, 'The decision is current.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDecisionLapsesWhenTheCodesChange</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDecisionLapsesWhenTheCodesChange()
+    {
+        PRLPayRule laterRule;
+
+        this.calculate();
+        this.decide(1, Picker, 1550.0);
+
+        // A rule for the department from the 16th: the line now has P05 next to P08, at the same amounts.
+        laterRule.RuleId     = 'PICK-WHSE';
+        laterRule.Role       = 'PICKER';
+        laterRule.Department = 'WHSE';
+        laterRule.HourlyRate = 20.0;
+        laterRule.ValidFrom  = mkDate(16, 1, 2027);
+        laterRule.insert();
+
+        this.assertEquals(2, this.calculate(), 'The line is open again.');
+        this.assertEquals('P05;P08', PRLPayLine::find(TestRunId, 1, Picker).RuleCodes, 'It has another set of codes.');
+        this.assertEquals(1600.0, PRLPayLine::find(TestRunId, 1, Picker).CalculatedAmount, 'The amounts did not change.');
+        this.assertLapsed(1, Picker, 1550.0);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDecisionLapsesWhenTheCalculatedAmountChanges</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDecisionLapsesWhenTheCalculatedAmountChanges()
+    {
+        PRLPayRule  payRule;
+        date        ruleStart = mkDate(1, 1, 2026);
+
+        this.calculate();
+        this.decide(1, Picker, 1550.0);
+
+        // Another rate: the line itself is as the person saw it, but it now calculates to 1,680.00.
+        ttsbegin;
+
+        select firstonly forupdate validTimeState(ruleStart) payRule
+            where payRule.RuleId == 'PICK';
+
+        payRule.HourlyRate = 21.0;
+        payRule.update();
+        ttscommit;
+
+        this.assertEquals(2, this.calculate(), 'The line is open again.');
+        this.assertEquals('P08', PRLPayLine::find(TestRunId, 1, Picker).RuleCodes, 'The codes did not change.');
+        this.assertEquals(1680.0, PRLPayLine::find(TestRunId, 1, Picker).CalculatedAmount, 'The calculated pay did.');
+        this.assertLapsed(1, Picker, 1550.0);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDecisionLapsesWhenTheApprovedAmountChanges</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDecisionLapsesWhenTheApprovedAmountChanges()
+    {
+        this.calculate();
+        this.decide(1, Picker, 1550.0);
+        this.setApprovedPay(Picker, 1510.0);
+
+        this.assertEquals(2, this.calculate(), 'The line is open again.');
+        this.assertEquals('P08', PRLPayLine::find(TestRunId, 1, Picker).RuleCodes, 'The codes did not change.');
+        this.assertEquals(1510.0, PRLPayLine::find(TestRunId, 1, Picker).ApprovedAmount, 'The approved pay did.');
+        this.assertLapsed(1, Picker, 1550.0);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDecisionLapsesWhenHoursChangeWithoutACalculatedAmount</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDecisionLapsesWhenHoursChangeWithoutACalculatedAmount()
+    {
+        PRLPayLine payLine;
+
+        this.calculate();
+        this.decide(2, Unknown, 900.0);
+        this.setHours(2, Unknown, 8.0);
+
+        this.assertEquals(2, this.calculate(), 'The line is open again.');
+
+        // Nothing the calculation works out has changed. The hours the person saw have.
+        payLine = PRLPayLine::find(TestRunId, 2, Unknown);
+        this.assertEquals('P01', payLine.RuleCodes, 'The codes did not change.');
+        this.assertEquals(0.0, payLine.CalculatedAmount, 'There still is no calculated pay.');
+        this.assertEquals(900.0, payLine.ApprovedAmount, 'The approved pay did not change.');
+        this.assertLapsed(2, Unknown, 900.0);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testLapsedDecisionDoesNotComeBack</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testLapsedDecisionDoesNotComeBack()
+    {
+        this.calculate();
+        this.decide(2, Unknown, 900.0);
+        this.setHours(2, Unknown, 8.0);
+        this.calculate();
+        this.setHours(2, Unknown, 80.0);
+
+        this.assertEquals(2, this.calculate(), 'The old case is back, but the decision on it lapsed. A person must decide again.');
+        this.assertLapsed(2, Unknown, 900.0);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDecisionLapsesWhenTheLineGetsNoCode</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDecisionLapsesWhenTheLineGetsNoCode()
+    {
+        PRLPayLine payLine;
+
+        this.calculate();
+        this.decide(1, Picker, 1550.0);
+        this.setApprovedPay(Picker, 1600.0);
+
+        this.assertEquals(1, this.calculate(), 'Only the unknown title is open.');
+
+        payLine = PRLPayLine::find(TestRunId, 1, Picker);
+        this.assertEquals(PRLLineStatus::Calculated, payLine.Status, 'The line gets the status its codes now give it.');
+        this.assertEquals(1600.0, payLine.PayAmount, 'It pays its calculated amount, not the amount approved once.');
+        this.assertEquals(PRLDecisionStatus::Lapsed, this.findDecision(1, Picker).Status, 'The decision lapsed.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDecisionLapsesWhenTheLineIsGone</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDecisionLapsesWhenTheLineIsGone()
+    {
+        PRLPayLine payLine;
+
+        this.calculate();
+        this.decide(2, Unknown, 900.0);
+
+        ttsbegin;
+        payLine = PRLPayLine::find(TestRunId, 2, Unknown, true);
+        payLine.delete();
+        ttscommit;
+
+        this.calculate();
+        this.assertEquals(PRLDecisionStatus::Lapsed, this.findDecision(2, Unknown).Status, 'A decision without its line lapses.');
+
+        // The same line is loaded again. It is the old case, and the decision still does not come back.
+        this.insertLine(2, Unknown, 'Whse Pckr', 80.0);
+        this.assertEquals(2, this.calculate(), 'The line that was loaded again is open.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>calculate</Name>
+				<Source><![CDATA[
+    private int calculate()
+    {
+        return PRLRunCalculator::construct(payRun).run();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>decide</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Stores a decision of another user on a line, as <c>PRLDecisionService</c> does after its checks.
+    /// </summary>
+    private void decide(OBMLineNumber _lineNum, PRLEmployeeId _employeeId, AmountMST _amount)
+    {
+        PRLDecision decision;
+
+        decision.initFromLine(PRLPayLine::find(TestRunId, _lineNum, _employeeId), _amount, 'Agreed with the department head.', Reviewer);
+        decision.insert();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>findDecision</Name>
+				<Source><![CDATA[
+    private PRLDecision findDecision(OBMLineNumber _lineNum, PRLEmployeeId _employeeId)
+    {
+        PRLDecision decision;
+
+        select firstonly decision
+            where decision.RunId      == TestRunId
+               && decision.LineNum    == _lineNum
+               && decision.EmployeeId == _employeeId;
+
+        return decision;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>assertLapsed</Name>
+				<Source><![CDATA[
+    private void assertLapsed(OBMLineNumber _lineNum, PRLEmployeeId _employeeId, AmountMST _decidedAmount)
+    {
+        PRLPayLine payLine = PRLPayLine::find(TestRunId, _lineNum, _employeeId);
+
+        this.assertEquals(PRLLineStatus::Open, payLine.Status, 'The line waits for a person again.');
+        this.assertEquals(0.0, payLine.PayAmount, 'It pays nothing.');
+        this.assertEquals(PRLDecisionStatus::Lapsed, this.findDecision(_lineNum, _employeeId).Status, 'The decision lapsed.');
+        this.assertEquals(_decidedAmount, this.findDecision(_lineNum, _employeeId).DecidedAmount, 'It is kept as history.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>insertLine</Name>
+				<Source><![CDATA[
+    private void insertLine(OBMLineNumber _lineNum, PRLEmployeeId _employeeId, PRLRawTitle _rawTitle, PRLHours _hours)
+    {
+        PRLPayLine payLine;
+
+        payLine.RunId      = TestRunId;
+        payLine.LineNum    = _lineNum;
+        payLine.EmployeeId = _employeeId;
+        payLine.RawTitle   = _rawTitle;
+        payLine.Department = 'WHSE';
+        payLine.Hours      = _hours;
+        payLine.insert();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>setHours</Name>
+				<Source><![CDATA[
+    private void setHours(OBMLineNumber _lineNum, PRLEmployeeId _employeeId, PRLHours _hours)
+    {
+        PRLPayLine payLine;
+
+        ttsbegin;
+        payLine = PRLPayLine::find(TestRunId, _lineNum, _employeeId, true);
+        payLine.Hours = _hours;
+        payLine.update();
+        ttscommit;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>setApprovedPay</Name>
+				<Source><![CDATA[
+    private void setApprovedPay(PRLEmployeeId _employeeId, AmountMST _amount)
+    {
+        PRLApprovedPay approvedPay;
+
+        ttsbegin;
+
+        select firstonly forupdate approvedPay
+            where approvedPay.RunId      == TestRunId
+               && approvedPay.EmployeeId == _employeeId;
+
+        approvedPay.RunId      = TestRunId;
+        approvedPay.EmployeeId = _employeeId;
+        approvedPay.Amount     = _amount;
+        approvedPay.write();
+
+        ttscommit;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>lineCount</Name>
+				<Source><![CDATA[
+    private int lineCount()
+    {
+        PRLPayLine payLine;
+
+        select count(RecId) from payLine
+            where payLine.RunId == TestRunId;
+
+        return int642int(payLine.RecId);
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

@@ -1,0 +1,22 @@
+line_key,code,reason
+3,P08,Differs from approved file
+6,P01,Unknown job title
+12,P06,Hours missing or negative
+16,P08,Differs from approved file
+18,P02,Person listed twice
+20,P08,Differs from approved file
+22,P06,Hours missing or negative
+22,P07,No approved amount
+24,P01,Unknown job title
+28,P04,Two rules tie
+31,P01,Unknown job title
+31,P07,No approved amount
+33,P01,Unknown job title
+35,P08,Differs from approved file
+37,P05,Rate changed mid-period
+37,P08,Differs from approved file
+38,P07,No approved amount
+39,P05,Rate changed mid-period
+40,P03,No rule fits
+41,P02,Person listed twice
+42,P09,Approved but not in run

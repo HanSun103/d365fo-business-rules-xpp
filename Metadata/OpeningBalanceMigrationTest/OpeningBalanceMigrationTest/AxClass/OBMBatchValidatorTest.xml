@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMBatchValidatorTest</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Tests every batch gate, alone and together.
+/// </summary>
+[SysTestTarget(classStr(OBMBatchValidator), UtilElementType::Class)]
+public final class OBMBatchValidatorTest extends SysTestCase
+{
+    private const str ClearingAccount = '999000';
+    private const str Profile         = 'GEN';
+
+    private OBMAccountMapping   accountMapping;
+    private OBMTargetLookupStub targetLookup;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>setUp</Name>
+				<Source><![CDATA[
+    public void setUp()
+    {
+        super();
+
+        accountMapping = OBMAccountMapping::construct();
+        this.addMapping('1000', OBMTreatment::Ledger, '110100');
+        this.addMapping('1200', OBMTreatment::CustomerControl, '130100');
+        this.addMapping('2000', OBMTreatment::VendorControl, '200100');
+        this.addMapping('4000', OBMTreatment::RetainedEarnings, '330000');
+
+        targetLookup = OBMTargetLookupStub::construct();
+        targetLookup.addMainAccounts(['110100', '130100', '200100', '330000', ClearingAccount]);
+        targetLookup.setSummaryAccounts(OBMPartyType::Customer, Profile, ['130100']);
+        targetLookup.setSummaryAccounts(OBMPartyType::Vendor, Profile, ['200100']);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testBalancedBatchPasses</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testBalancedBatchPasses()
+    {
+        OBMBatchValidator validator = this.newValidator();
+
+        this.addBalancedBatch(validator);
+
+        this.assertEquals('', validator.gates(), 'A balanced batch with matching open items passes.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testRejectedRowFiresB01</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testRejectedRowFiresB01()
+    {
+        OBMBatchValidator validator = this.newValidator();
+
+        this.addBalancedBatch(validator);
+        validator.addTrialBalanceRow(this.trialBalance('1000', 0.0, 0.0), OBMRowStatus::Rejected);
+
+        this.assertEquals('B01', validator.gates(), 'One rejected trial balance row stops the batch.');
+
+        validator = this.newValidator();
+        this.addBalancedBatch(validator);
+        validator.addOpenItemRow(this.openItem(OBMPartyType::Customer, 0.0), OBMRowStatus::Rejected);
+
+        this.assertEquals('B01', validator.gates(), 'One rejected open item stops the batch.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testTotalsUseRejectedRowsToo</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testTotalsUseRejectedRowsToo()
+    {
+        OBMBatchValidator validator = this.newValidator();
+
+        // The batch only balances if the rejected row counts. B02 must not fire on top of B01.
+        validator.addTrialBalanceRow(this.trialBalance('1000', 100.0, 0.0), OBMRowStatus::Rejected);
+        validator.addTrialBalanceRow(this.trialBalance('4000', 0.0, 100.0), OBMRowStatus::Valid);
+
+        this.assertEquals('B01', validator.gates(), 'Totals use all rows as loaded, whatever their status.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testOneCentOutOfBalanceFiresB02</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testOneCentOutOfBalanceFiresB02()
+    {
+        OBMBatchValidator validator = this.newValidator();
+
+        this.addBalancedBatch(validator);
+        validator.addTrialBalanceRow(this.trialBalance('1000', 0.01, 0.0), OBMRowStatus::Valid);
+
+        this.assertEquals('B02', validator.gates(), 'There is no tolerance: one cent fires the gate.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testCustomerItemsMustEqualControlB03</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testCustomerItemsMustEqualControlB03()
+    {
+        OBMBatchValidator validator = this.newValidator();
+
+        this.addBalancedBatch(validator);
+        validator.addOpenItemRow(this.openItem(OBMPartyType::Customer, 0.01), OBMRowStatus::Valid);
+
+        this.assertEquals('B03', validator.gates(), 'Customer items one cent above the control balance fire B03.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testVendorItemsMustEqualControlB04</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testVendorItemsMustEqualControlB04()
+    {
+        OBMBatchValidator validator = this.newValidator();
+
+        this.addBalancedBatch(validator);
+        validator.addOpenItemRow(this.openItem(OBMPartyType::Vendor, -0.01), OBMRowStatus::Valid);
+
+        this.assertEquals('B04', validator.gates(), 'Vendor items one cent below the control balance fire B04.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testVendorControlIsCreditLessDebit</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testVendorControlIsCreditLessDebit()
+    {
+        OBMBatchValidator validator = this.newValidator();
+
+        // A vendor control account with a debit balance: the vendors owe us, so the items are negative.
+        validator.addTrialBalanceRow(this.trialBalance('2000', 50.0, 0.0), OBMRowStatus::Valid);
+        validator.addTrialBalanceRow(this.trialBalance('4000', 0.0, 50.0), OBMRowStatus::Valid);
+        validator.addOpenItemRow(this.openItem(OBMPartyType::Vendor, -50.0), OBMRowStatus::Valid);
+
+        this.assertEquals('', validator.gates(), 'A debit on the vendor control account equals negative vendor items.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testNoTrialBalanceRowsFiresB05</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testNoTrialBalanceRowsFiresB05()
+    {
+        OBMBatchValidator validator = this.newValidator();
+
+        this.assertEquals('B05', validator.gates(), 'An empty batch does not pass.');
+
+        validator.addOpenItemRow(this.openItem(OBMPartyType::Customer, 10.0), OBMRowStatus::Valid);
+
+        this.assertEquals('B03;B05', validator.gates(), 'Open items with no trial balance have no control balance to equal.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testMissingClearingAccountFiresB06</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testMissingClearingAccountFiresB06()
+    {
+        OBMBatchValidator validator = OBMBatchValidator::construct(accountMapping, targetLookup, '999999', Profile, Profile);
+
+        this.addBalancedBatch(validator);
+
+        this.assertEquals('B06', validator.gates(), 'A clearing account that is not in the chart of accounts stops the batch.');
+
+        validator = OBMBatchValidator::construct(accountMapping, targetLookup, '', Profile, Profile);
+        this.addBalancedBatch(validator);
+
+        this.assertEquals('B06', validator.gates(), 'A blank clearing account does not exist either.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testTwoCustomerControlAccountsFireB07</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testTwoCustomerControlAccountsFireB07()
+    {
+        OBMBatchValidator validator;
+
+        this.addMapping('1210', OBMTreatment::CustomerControl, '130200');
+        validator = this.newValidator();
+        this.addBalancedBatch(validator);
+
+        this.assertEquals('B07', validator.gates(), 'Two main accounts for customer control are ambiguous.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testTwoVendorControlAccountsFireB07</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testTwoVendorControlAccountsFireB07()
+    {
+        OBMBatchValidator validator;
+
+        this.addMapping('2010', OBMTreatment::VendorControl, '200200');
+        validator = this.newValidator();
+        this.addBalancedBatch(validator);
+
+        this.assertEquals('B07', validator.gates(), 'Two main accounts for vendor control are ambiguous.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testPostingProfileOnAnotherAccountFiresB08</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testPostingProfileOnAnotherAccountFiresB08()
+    {
+        OBMBatchValidator validator = this.newValidator();
+
+        this.addBalancedBatch(validator);
+        validator.addOpenItemRow(this.openItem(OBMPartyType::Customer, 0.0), OBMRowStatus::Valid);
+
+        // One setup of the profile is right and one is not: some customers would post to the wrong account.
+        targetLookup.setSummaryAccounts(OBMPartyType::Customer, Profile, ['130100', '130900']);
+
+        this.assertEquals('B08', validator.gates(), 'Every setup of the posting profile must use the mapped control account.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testMissingPostingProfileFiresB08</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testMissingPostingProfileFiresB08()
+    {
+        OBMBatchValidator validator = this.newValidator();
+
+        this.addBalancedBatch(validator);
+        validator.addOpenItemRow(this.openItem(OBMPartyType::Vendor, 0.0), OBMRowStatus::Valid);
+        targetLookup.setSummaryAccounts(OBMPartyType::Vendor, Profile, conNull());
+
+        this.assertEquals('B08', validator.gates(), 'Vendor items cannot be posted without a posting profile.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testSameControlAccountTwiceIsNotB07</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testSameControlAccountTwiceIsNotB07()
+    {
+        OBMBatchValidator validator;
+
+        // Two legacy control accounts may share one D365 control account.
+        this.addMapping('1210', OBMTreatment::CustomerControl, '130100');
+        this.addMapping('2010', OBMTreatment::VendorControl, '200100');
+        validator = this.newValidator();
+        this.addBalancedBatch(validator);
+
+        this.assertEquals('', validator.gates(), 'B07 counts different main accounts, not map rows.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testEveryGateIsReportedInOrder</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testEveryGateIsReportedInOrder()
+    {
+        OBMBatchValidator validator;
+
+        this.addMapping('1210', OBMTreatment::CustomerControl, '130200');
+        validator = OBMBatchValidator::construct(accountMapping, targetLookup, '999999', Profile, Profile);
+
+        validator.addTrialBalanceRow(this.trialBalance('1000', 10.0, 0.0), OBMRowStatus::Rejected);
+        validator.addOpenItemRow(this.openItem(OBMPartyType::Customer, 5.0), OBMRowStatus::Valid);
+        validator.addOpenItemRow(this.openItem(OBMPartyType::Vendor, 7.0), OBMRowStatus::Valid);
+
+        this.assertEquals('B01;B02;B03;B04;B06;B07', validator.gates(), 'Every gate that applies is reported, in code order.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>addBalancedBatch</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Debit 800 equals credit 800; customers 300 and vendors 200 equal their control balances.
+    /// </summary>
+    private void addBalancedBatch(OBMBatchValidator _validator)
+    {
+        _validator.addTrialBalanceRow(this.trialBalance('1000', 500.0, 0.0), OBMRowStatus::Valid);
+        _validator.addTrialBalanceRow(this.trialBalance('1200', 300.0, 0.0), OBMRowStatus::Valid);
+        _validator.addTrialBalanceRow(this.trialBalance('2000', 0.0, 200.0), OBMRowStatus::Valid);
+        _validator.addTrialBalanceRow(this.trialBalance('4000', 0.0, 600.0), OBMRowStatus::Valid);
+
+        _validator.addOpenItemRow(this.openItem(OBMPartyType::Customer, 350.0), OBMRowStatus::Valid);
+        _validator.addOpenItemRow(this.openItem(OBMPartyType::Customer, -50.0), OBMRowStatus::Valid);
+        _validator.addOpenItemRow(this.openItem(OBMPartyType::Vendor, 200.0), OBMRowStatus::Valid);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>addMapping</Name>
+				<Source><![CDATA[
+    private void addMapping(OBMLegacyAccount _legacyAccount, OBMTreatment _treatment, MainAccountNum _mainAccount)
+    {
+        OBMAccountMap accountMap;
+
+        accountMap.LegacyAccount = _legacyAccount;
+        accountMap.Treatment     = _treatment;
+        accountMap.MainAccountId = _mainAccount;
+        accountMapping.add(accountMap);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>trialBalance</Name>
+				<Source><![CDATA[
+    private OBMTrialBalance trialBalance(OBMLegacyAccount _legacyAccount, AmountMST _debit, AmountMST _credit)
+    {
+        OBMTrialBalance row;
+
+        row.LegacyAccount = _legacyAccount;
+        row.DebitAmount   = _debit;
+        row.CreditAmount  = _credit;
+
+        return row;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>openItem</Name>
+				<Source><![CDATA[
+    private OBMOpenItem openItem(OBMPartyType _partyType, AmountMST _amountMST)
+    {
+        OBMOpenItem row;
+
+        row.PartyType = _partyType;
+        row.AmountMST = _amountMST;
+
+        return row;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>newValidator</Name>
+				<Source><![CDATA[
+    private OBMBatchValidator newValidator()
+    {
+        return OBMBatchValidator::construct(accountMapping, targetLookup, ClearingAccount, Profile, Profile);
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

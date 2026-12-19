@@ -1,0 +1,26 @@
+/// <summary>
+/// Starts the creation of the pay journal of a pay run.
+/// </summary>
+public final class PRLJournalController extends PRLRunController
+{
+
+    protected void new()
+    {
+        super(classStr(PRLJournalService), methodStr(PRLJournalService, createJournal));
+    }
+
+    public static PRLJournalController construct()
+    {
+        return new PRLJournalController();
+    }
+
+    public ClassDescription defaultCaption()
+    {
+        return "@PRL:CreateJournal";
+    }
+
+    public static void main(Args _args)
+    {
+        PRLJournalController::construct().runFromArgs(_args);
+    }
+}

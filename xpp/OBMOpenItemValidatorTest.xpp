@@ -1,0 +1,222 @@
+/// <summary>
+/// Tests every open item row rule, alone and together.
+/// </summary>
+[SysTestTarget(classStr(OBMOpenItemValidator), UtilElementType::Class)]
+public final class OBMOpenItemValidatorTest extends SysTestCase
+{
+    private const str AccountingCurrency = 'CAD';
+
+    private OBMCutoverRates     cutoverRates;
+    private OBMTargetLookupStub targetLookup;
+    private TransDate           cutoverDate;
+
+    public void setUp()
+    {
+        super();
+
+        cutoverDate = mkDate(31, 12, 2026);
+
+        cutoverRates = OBMCutoverRates::construct(AccountingCurrency);
+        this.rate('USD', 1.35);
+        this.rate('EUR', 1.5);
+
+        targetLookup = OBMTargetLookupStub::construct();
+        targetLookup.addCustomers(['C001', 'C002']);
+        targetLookup.addVendors(['V001']);
+    }
+
+    [SysTestMethod]
+    public void testValidRowsHaveNoCode()
+    {
+        this.assertEquals('', this.codesAlone(this.customerItem('C001', 'INV-1', 'CAD', 100.0, 100.0)), 'An item in accounting currency needs no rate row.');
+        this.assertEquals('', this.codesAlone(this.customerItem('C001', 'INV-2', 'USD', 100.0, 135.0)), 'An item at the cutover rate is accepted.');
+        this.assertEquals('', this.codesAlone(this.vendorItem('V001', 'BILL-1', 'EUR', -10.0, -15.0)), 'A credit note is accepted.');
+        this.assertEquals(OBMRowStatus::Valid, OBMOpenItemValidator::statusOf(''), 'A row with no code is valid.');
+        this.assertEquals(OBMRowStatus::Rejected, OBMOpenItemValidator::statusOf('I06'), 'A row with a code is rejected.');
+    }
+
+    [SysTestMethod]
+    public void testUnknownPartyIsI01()
+    {
+        this.assertEquals('I01', this.codesAlone(this.customerItem('C999', 'INV-1', 'CAD', 100.0, 100.0)), 'An unknown customer is rejected.');
+        this.assertEquals('I01', this.codesAlone(this.vendorItem('C001', 'INV-1', 'CAD', 100.0, 100.0)), 'A customer account is not a vendor.');
+        this.assertEquals('I01', this.codesAlone(this.customerItem('', 'INV-1', 'CAD', 100.0, 100.0)), 'A blank party does not exist.');
+        this.assertEquals('', this.codesAlone(this.customerItem('c001', 'INV-1', 'CAD', 100.0, 100.0)), 'Accounts are compared without regard to case.');
+    }
+
+    [SysTestMethod]
+    public void testDuplicateRejectsEveryCopy()
+    {
+        OBMOpenItem             firstCopy   = this.customerItem('C001', 'INV-1', 'CAD', 100.0, 100.0);
+        OBMOpenItem             secondCopy  = this.customerItem('c001', 'inv-1', 'CAD', 20.0, 20.0);
+        OBMOpenItem             otherParty  = this.customerItem('C002', 'INV-1', 'CAD', 30.0, 30.0);
+        OBMOpenItem             otherType   = this.vendorItem('V001', 'INV-1', 'CAD', 40.0, 40.0);
+        OBMOpenItemValidator    validator   = this.newValidator();
+
+        validator.register(firstCopy);
+        validator.register(secondCopy);
+        validator.register(otherParty);
+        validator.register(otherType);
+
+        this.assertEquals('I02', validator.validate(firstCopy), 'The first copy is rejected.');
+        this.assertEquals('I02', validator.validate(secondCopy), 'A copy that differs only in case is rejected.');
+        this.assertEquals('', validator.validate(otherParty), 'The same invoice number of another customer is not a duplicate.');
+        this.assertEquals('', validator.validate(otherType), 'The same invoice number of a vendor is not a duplicate.');
+    }
+
+    [SysTestMethod]
+    public void testBlankInvoicesAreNotCompared()
+    {
+        OBMOpenItem             firstBlank  = this.customerItem('C001', '', 'CAD', 100.0, 100.0);
+        OBMOpenItem             secondBlank = this.customerItem('C001', '', 'CAD', 20.0, 20.0);
+        OBMOpenItemValidator    validator   = this.newValidator();
+
+        validator.register(firstBlank);
+        validator.register(secondBlank);
+
+        this.assertEquals('I06', validator.validate(firstBlank), 'A blank invoice is I06, not a duplicate.');
+        this.assertEquals('I06', validator.validate(secondBlank), 'A blank invoice is I06, not a duplicate.');
+    }
+
+    [SysTestMethod]
+    public void testInvoiceDateAfterCutoverIsI03()
+    {
+        OBMOpenItem onCutover    = this.customerItem('C001', 'INV-1', 'CAD', 100.0, 100.0);
+        OBMOpenItem afterCutover = this.customerItem('C001', 'INV-2', 'CAD', 100.0, 100.0);
+
+        onCutover.InvoiceDate    = cutoverDate;
+        onCutover.DueDate        = cutoverDate + 30;
+        afterCutover.InvoiceDate = cutoverDate + 1;
+        afterCutover.DueDate     = cutoverDate + 30;
+
+        this.assertEquals('', this.codesAlone(onCutover), 'An invoice dated on the cutover date is accepted.');
+        this.assertEquals('I03', this.codesAlone(afterCutover), 'An invoice dated after the cutover date is rejected.');
+    }
+
+    [SysTestMethod]
+    public void testMissingRateIsI04AndSkipsI05()
+    {
+        // The amounts cannot agree at any rate, yet I05 is not reported: without a rate there is nothing to check.
+        this.assertEquals('I04', this.codesAlone(this.customerItem('C001', 'INV-1', 'GBP', 100.0, 1.0)), 'A currency with no rate is I04 alone.');
+        this.assertEquals('', this.codesAlone(this.customerItem('C001', 'INV-2', 'usd', 100.0, 135.0)), 'Currencies are compared without regard to case.');
+    }
+
+    [SysTestMethod]
+    public void testWrongConversionIsI05()
+    {
+        this.assertEquals('I05', this.codesAlone(this.customerItem('C001', 'INV-1', 'USD', 100.0, 135.01)), 'One cent off is rejected.');
+        this.assertEquals('I05', this.codesAlone(this.customerItem('C001', 'INV-2', 'CAD', 100.0, 99.99)), 'The accounting currency converts at 1.');
+        this.assertEquals('', this.codesAlone(this.customerItem('C001', 'INV-3', 'USD', 1.1, 1.49)), '1.485 rounds to 1.49, away from zero.');
+        this.assertEquals('I05', this.codesAlone(this.customerItem('C001', 'INV-4', 'USD', 1.1, 1.48)), 'Rounding 1.485 down is rejected.');
+        this.assertEquals('', this.codesAlone(this.customerItem('C001', 'INV-5', 'USD', -1.1, -1.49)), 'A credit note rounds away from zero too.');
+        this.assertEquals('I05', this.codesAlone(this.customerItem('C001', 'INV-6', 'USD', 100.0, -135.0)), 'A wrong sign is a wrong conversion.');
+    }
+
+    [SysTestMethod]
+    public void testAccountingCurrencyRateIsAlwaysOne()
+    {
+        // A rate row loaded for the accounting currency does not replace its implied rate of 1.
+        this.rate(AccountingCurrency, 2.0);
+
+        this.assertEquals('', this.codesAlone(this.customerItem('C001', 'INV-1', 'CAD', 100.0, 100.0)), 'The accounting currency still converts at 1.');
+    }
+
+    [SysTestMethod]
+    public void testBlankInvoiceOrZeroAmountIsI06()
+    {
+        this.assertEquals('I06', this.codesAlone(this.customerItem('C001', '', 'CAD', 100.0, 100.0)), 'A blank invoice number is rejected.');
+        this.assertEquals('I06', this.codesAlone(this.customerItem('C001', 'INV-1', 'USD', 0.0, 0.0)), 'A zero amount is rejected.');
+    }
+
+    [SysTestMethod]
+    public void testDueBeforeInvoiceIsI07()
+    {
+        OBMOpenItem dueSameDay = this.customerItem('C001', 'INV-1', 'CAD', 100.0, 100.0);
+        OBMOpenItem dueEarlier = this.customerItem('C001', 'INV-2', 'CAD', 100.0, 100.0);
+
+        dueSameDay.DueDate = dueSameDay.InvoiceDate;
+        dueEarlier.DueDate = dueEarlier.InvoiceDate - 1;
+
+        this.assertEquals('', this.codesAlone(dueSameDay), 'Due on the invoice date is accepted.');
+        this.assertEquals('I07', this.codesAlone(dueEarlier), 'Due before the invoice date is rejected.');
+    }
+
+    [SysTestMethod]
+    public void testEveryCodeIsReportedInOrder()
+    {
+        OBMOpenItem             withRate    = this.vendorItem('V999', 'BILL-1', 'USD', 0.0, 5.0);
+        OBMOpenItem             withRate2   = this.vendorItem('V999', 'BILL-1', 'USD', 10.0, 13.5);
+        OBMOpenItem             noRate      = this.vendorItem('V999', 'BILL-2', 'GBP', 0.0, 5.0);
+        OBMOpenItem             noRate2     = this.vendorItem('V999', 'BILL-2', 'GBP', 10.0, 13.5);
+        OBMOpenItemValidator    validator   = this.newValidator();
+
+        withRate.InvoiceDate = cutoverDate + 10;
+        withRate.DueDate     = cutoverDate + 5;
+        noRate.InvoiceDate   = cutoverDate + 10;
+        noRate.DueDate       = cutoverDate + 5;
+
+        validator.register(withRate);
+        validator.register(withRate2);
+        validator.register(noRate);
+        validator.register(noRate2);
+
+        this.assertEquals('I01;I02;I03;I05;I06;I07', validator.validate(withRate), 'Every code that can apply with a rate, in code order.');
+        this.assertEquals('I01;I02;I03;I04;I06;I07', validator.validate(noRate), 'Without a rate I04 takes the place of I05.');
+    }
+
+    private void rate(CurrencyCode _currencyCode, OBMRatePerUnit _rate)
+    {
+        OBMCutoverRate cutoverRate;
+
+        cutoverRate.CurrencyCode = _currencyCode;
+        cutoverRate.Rate         = _rate;
+        cutoverRates.add(cutoverRate);
+    }
+
+    private OBMOpenItem customerItem(CustVendAC _account, InvoiceId _invoiceId, CurrencyCode _currencyCode, AmountCur _amountCur, AmountMST _amountMST)
+    {
+        return this.item(OBMPartyType::Customer, _account, _invoiceId, _currencyCode, _amountCur, _amountMST);
+    }
+
+    private OBMOpenItem vendorItem(CustVendAC _account, InvoiceId _invoiceId, CurrencyCode _currencyCode, AmountCur _amountCur, AmountMST _amountMST)
+    {
+        return this.item(OBMPartyType::Vendor, _account, _invoiceId, _currencyCode, _amountCur, _amountMST);
+    }
+
+    private OBMOpenItem item(
+        OBMPartyType    _partyType,
+        CustVendAC      _account,
+        InvoiceId       _invoiceId,
+        CurrencyCode    _currencyCode,
+        AmountCur       _amountCur,
+        AmountMST       _amountMST)
+    {
+        const int DaysBeforeCutover = 30;
+        OBMOpenItem openItem;
+
+        openItem.PartyType    = _partyType;
+        openItem.PartyAccount = _account;
+        openItem.InvoiceId    = _invoiceId;
+        openItem.InvoiceDate  = cutoverDate - DaysBeforeCutover;
+        openItem.DueDate      = cutoverDate;
+        openItem.CurrencyCode = _currencyCode;
+        openItem.AmountCur    = _amountCur;
+        openItem.AmountMST    = _amountMST;
+
+        return openItem;
+    }
+
+    private OBMOpenItemValidator newValidator()
+    {
+        return OBMOpenItemValidator::construct(cutoverRates, targetLookup, cutoverDate);
+    }
+
+    private OBMRuleCodes codesAlone(OBMOpenItem _row)
+    {
+        OBMOpenItemValidator validator = this.newValidator();
+
+        validator.register(_row);
+
+        return validator.validate(_row);
+    }
+}

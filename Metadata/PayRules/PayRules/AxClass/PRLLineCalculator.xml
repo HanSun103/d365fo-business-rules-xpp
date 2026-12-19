@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLLineCalculator</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Applies the line checks of a pay run and works out the pay of each line.
+/// </summary>
+/// <remarks>
+/// Usage has two passes, because a duplicate employee and approved pay without an employee can
+/// only be seen in the whole run: call <c>register</c> for every line of the run, then
+/// <c>calculate</c> for each line. The class works on line buffers only and never reads the
+/// database. It never guesses: a line is paid by exactly one rule, or it gets a code and waits
+/// for a person.
+/// </remarks>
+public final class PRLLineCalculator
+{
+    private PRLTitleRoles   titleRoles;
+    private PRLRuleMatcher  ruleMatcher;
+    // Employee -> approved pay. The department part of the balance set is not used.
+    private OBMBalanceSet   approvedPay;
+    private TransDate       periodStart;
+    private TransDate       periodEnd;
+    // Normalized employee -> number of lines of the run with that employee.
+    private Map             occurrences;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>new</Name>
+				<Source><![CDATA[
+    protected void new()
+    {
+        occurrences = new Map(Types::String, Types::Integer);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>construct</Name>
+				<Source><![CDATA[
+    public static PRLLineCalculator construct(
+        PRLTitleRoles   _titleRoles,
+        PRLRuleMatcher  _ruleMatcher,
+        OBMBalanceSet   _approvedPay,
+        TransDate       _periodStart,
+        TransDate       _periodEnd)
+    {
+        PRLLineCalculator calculator = new PRLLineCalculator();
+
+        calculator.init(_titleRoles, _ruleMatcher, _approvedPay, _periodStart, _periodEnd);
+
+        return calculator;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>init</Name>
+				<Source><![CDATA[
+    private void init(
+        PRLTitleRoles   _titleRoles,
+        PRLRuleMatcher  _ruleMatcher,
+        OBMBalanceSet   _approvedPay,
+        TransDate       _periodStart,
+        TransDate       _periodEnd)
+    {
+        titleRoles  = _titleRoles;
+        ruleMatcher = _ruleMatcher;
+        approvedPay = _approvedPay;
+        periodStart = _periodStart;
+        periodEnd   = _periodEnd;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>register</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Counts an employee line of the run. Every line must be registered before any line is calculated.
+    /// </summary>
+    /// <param name = "_line">A pay line. A line for unmatched approved pay is not an employee and is not counted.</param>
+    public void register(PRLPayLine _line)
+    {
+        str employeeKey     = OBMKey::normalize(_line.EmployeeId);
+        int occurrenceCount = 1;
+
+        if (_line.isUnmatchedApprovedPay())
+        {
+            return;
+        }
+
+        if (occurrences.exists(employeeKey))
+        {
+            int counted = occurrences.lookup(employeeKey);
+
+            occurrenceCount += counted;
+        }
+
+        occurrences.insert(employeeKey, occurrenceCount);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>unmatchedEmployees</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Lists the employees that have approved pay but no line in the run.
+    /// </summary>
+    /// <returns>A list of employee numbers, ordered by employee.</returns>
+    public List unmatchedEmployees()
+    {
+        List            result     = new List(Types::String);
+        ListEnumerator  enumerator = approvedPay.entries().getEnumerator();
+        PRLEmployeeId   employeeId;
+        str             unusedDepartment;
+        AmountMST       amount;
+
+        while (enumerator.moveNext())
+        {
+            container entry = enumerator.current();
+
+            [employeeId, unusedDepartment, amount] = entry;
+
+            if (!occurrences.exists(OBMKey::normalize(employeeId)))
+            {
+                result.addEnd(employeeId);
+            }
+        }
+
+        return result;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>calculate</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Writes the result of the calculation on a line buffer: role, rule used, calculated pay,
+    /// approved pay, codes, status and the amount to pay. The line is not saved.
+    /// </summary>
+    /// <param name = "_line">A registered pay line, or a line for unmatched approved pay.</param>
+    /// <remarks>
+    /// A line with a code is open and pays nothing. A decision by a person is applied afterwards,
+    /// by the caller, because it depends on the result written here.
+    /// </remarks>
+    public void calculate(PRLPayLine _line)
+    {
+        if (_line.isUnmatchedApprovedPay())
+        {
+            this.calculateUnmatched(_line);
+        }
+        else
+        {
+            this.calculateEmployee(_line);
+        }
+
+        if (_line.RuleCodes)
+        {
+            _line.Status    = PRLLineStatus::Open;
+            _line.PayAmount = 0.0;
+        }
+        else
+        {
+            _line.Status    = PRLLineStatus::Calculated;
+            _line.PayAmount = _line.CalculatedAmount;
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>calculateEmployee</Name>
+				<Source><![CDATA[
+    private void calculateEmployee(PRLPayLine _line)
+    {
+        OBMCodeList codes        = new OBMCodeList();
+        PRLRole     role         = titleRoles.role(_line.RawTitle);
+        boolean     hasRole      = role != '';
+        List        bestRules    = ruleMatcher.bestRules(role, _line.Level, _line.Department, periodEnd);
+        boolean     hasOneRule   = hasRole && bestRules.elements() == 1;
+        PRLPayRule  rule         = PRLRuleMatcher::onlyRule(bestRules);
+        boolean     hasApproved  = approvedPay.contains(_line.EmployeeId, '');
+        boolean     isCalculated = hasOneRule && _line.Hours > 0;
+
+        _line.Role             = role;
+        _line.RuleId           = '';
+        _line.CalculatedAmount = 0.0;
+        _line.ApprovedAmount   = approvedPay.amount(_line.EmployeeId, '');
+
+        if (isCalculated)
+        {
+            _line.RuleId           = rule.RuleId;
+            _line.CalculatedAmount = OBMAmount::roundAmount(_line.Hours * rule.HourlyRate);
+        }
+
+        codes.addIf(!hasRole, 'P01');
+        codes.addIf(this.isDuplicate(_line), 'P02');
+        codes.addIf(hasRole && bestRules.empty(), 'P03');
+        codes.addIf(hasRole && bestRules.elements() > 1, 'P04');
+        // The amount of a P05 line stays on the line, so the reviewer can see it.
+        codes.addIf(hasOneRule && !this.isSameRuleAtPeriodStart(rule, _line), 'P05');
+        codes.addIf(_line.Hours <= 0, 'P06');
+        codes.addIf(!hasApproved, 'P07');
+        codes.addIf(isCalculated && hasApproved && !OBMAmount::isEqual(_line.CalculatedAmount, _line.ApprovedAmount), 'P08');
+
+        _line.RuleCodes = codes.joined();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>calculateUnmatched</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Fills a line that stands for approved pay without an employee in the run.
+    /// </summary>
+    private void calculateUnmatched(PRLPayLine _line)
+    {
+        _line.Role             = '';
+        _line.RuleId           = '';
+        _line.CalculatedAmount = 0.0;
+        _line.ApprovedAmount   = approvedPay.amount(_line.EmployeeId, '');
+        _line.RuleCodes        = 'P09';
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>isDuplicate</Name>
+				<Source><![CDATA[
+    private boolean isDuplicate(PRLPayLine _line)
+    {
+        str employeeKey = OBMKey::normalize(_line.EmployeeId);
+        int occurrenceCount;
+
+        if (occurrences.exists(employeeKey))
+        {
+            occurrenceCount = occurrences.lookup(employeeKey);
+        }
+
+        return occurrenceCount > 1;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>isSameRuleAtPeriodStart</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Tells whether the rule that pays the line at the period end also is the one rule at the period start.
+    /// </summary>
+    /// <remarks>
+    /// The period is paid at one rate. When the rule changed inside the period, or did not exist
+    /// or tied at its start, one rate for all hours would be a guess.
+    /// </remarks>
+    private boolean isSameRuleAtPeriodStart(PRLPayRule _ruleAtPeriodEnd, PRLPayLine _line)
+    {
+        List        bestAtStart = ruleMatcher.bestRules(_line.Role, _line.Level, _line.Department, periodStart);
+        PRLPayRule  ruleAtStart = PRLRuleMatcher::onlyRule(bestAtStart);
+
+        return bestAtStart.elements() == 1
+            && OBMKey::normalize(ruleAtStart.RuleId) == OBMKey::normalize(_ruleAtPeriodEnd.RuleId);
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

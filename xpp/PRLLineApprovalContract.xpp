@@ -1,0 +1,52 @@
+/// <summary>
+/// The parameter of a decision on a pay line: the line, the amount to pay and the reason.
+/// </summary>
+[DataContractAttribute]
+public final class PRLLineApprovalContract
+{
+    private PRLRunId        runId;
+    private OBMLineNumber   lineNum;
+    private PRLEmployeeId   employeeId;
+    private AmountMST       amount;
+    private PRLReason       reason;
+
+    [DataMemberAttribute('RunId')]
+    public PRLRunId parmRunId(PRLRunId _runId = runId)
+    {
+        runId = _runId;
+
+        return runId;
+    }
+
+    [DataMemberAttribute('LineNum')]
+    public OBMLineNumber parmLineNum(OBMLineNumber _lineNum = lineNum)
+    {
+        lineNum = _lineNum;
+
+        return lineNum;
+    }
+
+    [DataMemberAttribute('EmployeeId')]
+    public PRLEmployeeId parmEmployeeId(PRLEmployeeId _employeeId = employeeId)
+    {
+        employeeId = _employeeId;
+
+        return employeeId;
+    }
+
+    [DataMemberAttribute('Amount')]
+    public AmountMST parmAmount(AmountMST _amount = amount)
+    {
+        amount = _amount;
+
+        return amount;
+    }
+
+    [DataMemberAttribute('Reason')]
+    public PRLReason parmReason(PRLReason _reason = reason)
+    {
+        reason = _reason;
+
+        return reason;
+    }
+}

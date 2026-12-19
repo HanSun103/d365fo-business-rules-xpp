@@ -1,0 +1,76 @@
+/// <summary>
+/// Tests the pay rule table as a date-effective table: overlaps are found, a blank valid to is
+/// stored as no end, and rules are read for the period of a run, not for today.
+/// </summary>
+[SysTestTarget(tableStr(PRLPayRule), UtilElementType::Table)]
+public final class PRLPayRuleTest extends SysTestCase
+{
+
+    [SysTestMethod]
+    public void testOverlapIsFoundAndValidToIsInclusive()
+    {
+        this.newRule('R1', 'PICKER', 'L2', 'WHSE', mkDate(1, 1, 2027), mkDate(31, 1, 2027)).insert();
+
+        this.assertTrue(this.newRule('R2', 'PICKER', 'L2', 'WHSE', mkDate(31, 1, 2027), mkDate(28, 2, 2027)).overlapsExisting(), 'A rule that starts on the last valid day of another overlaps it.');
+        this.assertTrue(this.newRule('R2', 'picker', 'l2', 'whse', mkDate(15, 12, 2026), mkDate(1, 1, 2027)).overlapsExisting(), 'A rule that ends on the first valid day of another overlaps it, whatever the case of its codes.');
+        this.assertTrue(this.newRule('R2', 'PICKER', 'L2', 'WHSE', mkDate(1, 12, 2026), dateNull()).overlapsExisting(), 'A rule without an end overlaps everything after its start.');
+        this.assertFalse(this.newRule('R2', 'PICKER', 'L2', 'WHSE', mkDate(1, 2, 2027), dateNull()).overlapsExisting(), 'The day after valid to is free.');
+    }
+
+    [SysTestMethod]
+    public void testOtherLevelOrDepartmentIsNoOverlap()
+    {
+        this.newRule('R1', 'PICKER', 'L2', 'WHSE', mkDate(1, 1, 2027), dateNull()).insert();
+
+        this.assertFalse(this.newRule('R2', 'PICKER', '', 'WHSE', mkDate(1, 1, 2027), dateNull()).overlapsExisting(), 'A rule for any level is another rule. Which one wins is for the matcher.');
+        this.assertFalse(this.newRule('R2', 'PICKER', 'L2', '', mkDate(1, 1, 2027), dateNull()).overlapsExisting(), 'A rule for any department is another rule.');
+        this.assertFalse(this.newRule('R2', 'LEAD', 'L2', 'WHSE', mkDate(1, 1, 2027), dateNull()).overlapsExisting(), 'Another role is another rule.');
+    }
+
+    [SysTestMethod]
+    public void testBlankValidToIsStoredAsNoEnd()
+    {
+        PRLPayRule  stored;
+        date        longAgo = mkDate(1, 1, 2001);
+        date        noEnd   = dateMax();
+
+        this.newRule('R1', 'PICKER', '', '', longAgo, dateNull()).insert();
+
+        select firstonly validTimeState(longAgo, noEnd) stored
+            where stored.RuleId == 'R1';
+
+        this.assertEquals(dateMax(), stored.ValidTo, 'A blank valid to is stored as the maximum date.');
+    }
+
+    [SysTestMethod]
+    public void testRulesAreReadForThePeriodNotForToday()
+    {
+        PRLRuleMatcher matcher;
+
+        // All three rules ended long ago. A select without validTimeState would return none of them.
+        this.newRule('R1', 'PICKER', '', '', mkDate(1, 1, 2001), mkDate(15, 1, 2001)).insert();
+        this.newRule('R2', 'PICKER', '', '', mkDate(16, 1, 2001), mkDate(31, 12, 2001)).insert();
+        this.newRule('R3', 'PICKER', '', '', mkDate(1, 1, 2002), mkDate(31, 12, 2002)).insert();
+
+        matcher = PRLRuleMatcher::newForPeriod(mkDate(1, 1, 2001), mkDate(31, 1, 2001));
+
+        this.assertEquals('R1', PRLRuleMatcher::onlyRule(matcher.bestRules('PICKER', '', '', mkDate(1, 1, 2001))).RuleId, 'The rule at the period start is loaded.');
+        this.assertEquals('R2', PRLRuleMatcher::onlyRule(matcher.bestRules('PICKER', '', '', mkDate(31, 1, 2001))).RuleId, 'The rule at the period end is loaded.');
+        this.assertEquals(0, matcher.bestRules('PICKER', '', '', mkDate(1, 6, 2002)).elements(), 'A rule outside the period is not loaded.');
+    }
+
+    private PRLPayRule newRule(PRLRuleId _ruleId, PRLRole _role, PRLLevel _level, DimensionValue _department, date _validFrom, date _validTo)
+    {
+        PRLPayRule payRule;
+
+        payRule.RuleId     = _ruleId;
+        payRule.Role       = _role;
+        payRule.Level      = _level;
+        payRule.Department = _department;
+        payRule.HourlyRate = 20.0;
+        payRule.ValidFrom  = _validFrom;
+        payRule.ValidTo    = _validTo;
+
+        return payRule;
+    }
+}

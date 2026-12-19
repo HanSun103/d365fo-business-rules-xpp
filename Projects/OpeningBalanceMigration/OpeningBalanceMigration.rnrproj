@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <BuildTasksDirectory Condition=" '$(BuildTasksDirectory)' == ''">$(MSBuildProgramFiles32)\MSBuild\Microsoft\Dynamics\AX</BuildTasksDirectory>
+    <Model>OpeningBalanceMigration</Model>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <OutputPath>bin</OutputPath>
+    <SchemaVersion>2.0</SchemaVersion>
+    <GenerateCrossReferences>True</GenerateCrossReferences>
+    <RunAppCheckerRules>False</RunAppCheckerRules>
+    <LogAppcheckerDiagsAsErrors>False</LogAppcheckerDiagsAsErrors>
+    <DeployOnline>False</DeployOnline>
+    <ProjectGuid>{5d1f4a52-7c0b-4c53-9e0a-3b7f2a6c1e84}</ProjectGuid>
+    <Name>OpeningBalanceMigration</Name>
+    <RootNamespace>OpeningBalanceMigration</RootNamespace>
+    <StartupType>Class</StartupType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <Configuration>Debug</Configuration>
+    <DBSyncInBuild>True</DBSyncInBuild>
+    <GenerateFormAdaptors>False</GenerateFormAdaptors>
+    <Company>
+    </Company>
+    <Partition>initial</Partition>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DataEntityExpandParentChildRelations>False</DataEntityExpandParentChildRelations>
+    <DataEntityUseLabelTextAsFieldName>False</DataEntityUseLabelTextAsFieldName>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="AxClass\OBMAccountMapping">
+      <SubType>Content</SubType>
+      <Name>OBMAccountMapping</Name>
+      <Link>Classes\OBMAccountMapping</Link>
+    </Content>
+    <Content Include="AxClass\OBMAmount">
+      <SubType>Content</SubType>
+      <Name>OBMAmount</Name>
+      <Link>Classes\OBMAmount</Link>
+    </Content>
+    <Content Include="AxClass\OBMBalanceSet">
+      <SubType>Content</SubType>
+      <Name>OBMBalanceSet</Name>
+      <Link>Classes\OBMBalanceSet</Link>
+    </Content>
+    <Content Include="AxClass\OBMBatchContract">
+      <SubType>Content</SubType>
+      <Name>OBMBatchContract</Name>
+      <Link>Classes\OBMBatchContract</Link>
+    </Content>
+    <Content Include="AxClass\OBMBatchController">
+      <SubType>Content</SubType>
+      <Name>OBMBatchController</Name>
+      <Link>Classes\OBMBatchController</Link>
+    </Content>
+    <Content Include="AxClass\OBMBatchValidator">
+      <SubType>Content</SubType>
+      <Name>OBMBatchValidator</Name>
+      <Link>Classes\OBMBatchValidator</Link>
+    </Content>
+    <Content Include="AxClass\OBMCodeList">
+      <SubType>Content</SubType>
+      <Name>OBMCodeList</Name>
+      <Link>Classes\OBMCodeList</Link>
+    </Content>
+    <Content Include="AxClass\OBMCutoverRates">
+      <SubType>Content</SubType>
+      <Name>OBMCutoverRates</Name>
+      <Link>Classes\OBMCutoverRates</Link>
+    </Content>
+    <Content Include="AxClass\OBMDimensionBuilder">
+      <SubType>Content</SubType>
+      <Name>OBMDimensionBuilder</Name>
+      <Link>Classes\OBMDimensionBuilder</Link>
+    </Content>
+    <Content Include="AxClass\OBMExpectedBalances">
+      <SubType>Content</SubType>
+      <Name>OBMExpectedBalances</Name>
+      <Link>Classes\OBMExpectedBalances</Link>
+    </Content>
+    <Content Include="AxClass\OBMJournalController">
+      <SubType>Content</SubType>
+      <Name>OBMJournalController</Name>
+      <Link>Classes\OBMJournalController</Link>
+    </Content>
+    <Content Include="AxClass\OBMJournalCreator">
+      <SubType>Content</SubType>
+      <Name>OBMJournalCreator</Name>
+      <Link>Classes\OBMJournalCreator</Link>
+    </Content>
+    <Content Include="AxClass\OBMJournalService">
+      <SubType>Content</SubType>
+      <Name>OBMJournalService</Name>
+      <Link>Classes\OBMJournalService</Link>
+    </Content>
+    <Content Include="AxClass\OBMKey">
+      <SubType>Content</SubType>
+      <Name>OBMKey</Name>
+      <Link>Classes\OBMKey</Link>
+    </Content>
+    <Content Include="AxClass\OBMLedgerJournalTrans_Extension">
+      <SubType>Content</SubType>
+      <Name>OBMLedgerJournalTrans_Extension</Name>
+      <Link>Classes\OBMLedgerJournalTrans_Extension</Link>
+    </Content>
+    <Content Include="AxClass\OBMLedgerLineBuilder">
+      <SubType>Content</SubType>
+      <Name>OBMLedgerLineBuilder</Name>
+      <Link>Classes\OBMLedgerLineBuilder</Link>
+    </Content>
+    <Content Include="AxClass\OBMOpenItemValidator">
+      <SubType>Content</SubType>
+      <Name>OBMOpenItemValidator</Name>
+      <Link>Classes\OBMOpenItemValidator</Link>
+    </Content>
+    <Content Include="AxClass\OBMPostedBalances">
+      <SubType>Content</SubType>
+      <Name>OBMPostedBalances</Name>
+      <Link>Classes\OBMPostedBalances</Link>
+    </Content>
+    <Content Include="AxClass\OBMReconciler">
+      <SubType>Content</SubType>
+      <Name>OBMReconciler</Name>
+      <Link>Classes\OBMReconciler</Link>
+    </Content>
+    <Content Include="AxClass\OBMReconController">
+      <SubType>Content</SubType>
+      <Name>OBMReconController</Name>
+      <Link>Classes\OBMReconController</Link>
+    </Content>
+    <Content Include="AxClass\OBMReconService">
+      <SubType>Content</SubType>
+      <Name>OBMReconService</Name>
+      <Link>Classes\OBMReconService</Link>
+    </Content>
+    <Content Include="AxClass\OBMTargetLookup">
+      <SubType>Content</SubType>
+      <Name>OBMTargetLookup</Name>
+      <Link>Classes\OBMTargetLookup</Link>
+    </Content>
+    <Content Include="AxClass\OBMTrialBalanceValidator">
+      <SubType>Content</SubType>
+      <Name>OBMTrialBalanceValidator</Name>
+      <Link>Classes\OBMTrialBalanceValidator</Link>
+    </Content>
+    <Content Include="AxClass\OBMValidateController">
+      <SubType>Content</SubType>
+      <Name>OBMValidateController</Name>
+      <Link>Classes\OBMValidateController</Link>
+    </Content>
+    <Content Include="AxClass\OBMValidateService">
+      <SubType>Content</SubType>
+      <Name>OBMValidateService</Name>
+      <Link>Classes\OBMValidateService</Link>
+    </Content>
+    <Content Include="AxClass\OBMValidationRunner">
+      <SubType>Content</SubType>
+      <Name>OBMValidationRunner</Name>
+      <Link>Classes\OBMValidationRunner</Link>
+    </Content>
+    <Content Include="AxDataEntityView\OBMAccountMapEntity">
+      <SubType>Content</SubType>
+      <Name>OBMAccountMapEntity</Name>
+      <Link>Data Entities\OBMAccountMapEntity</Link>
+    </Content>
+    <Content Include="AxDataEntityView\OBMBatchEntity">
+      <SubType>Content</SubType>
+      <Name>OBMBatchEntity</Name>
+      <Link>Data Entities\OBMBatchEntity</Link>
+    </Content>
+    <Content Include="AxDataEntityView\OBMCutoverRateEntity">
+      <SubType>Content</SubType>
+      <Name>OBMCutoverRateEntity</Name>
+      <Link>Data Entities\OBMCutoverRateEntity</Link>
+    </Content>
+    <Content Include="AxDataEntityView\OBMOpenItemEntity">
+      <SubType>Content</SubType>
+      <Name>OBMOpenItemEntity</Name>
+      <Link>Data Entities\OBMOpenItemEntity</Link>
+    </Content>
+    <Content Include="AxDataEntityView\OBMTrialBalanceEntity">
+      <SubType>Content</SubType>
+      <Name>OBMTrialBalanceEntity</Name>
+      <Link>Data Entities\OBMTrialBalanceEntity</Link>
+    </Content>
+    <Content Include="AxEdt\OBMBatchId">
+      <SubType>Content</SubType>
+      <Name>OBMBatchId</Name>
+      <Link>Extended Data Types\OBMBatchId</Link>
+    </Content>
+    <Content Include="AxEdt\OBMLegacyAccount">
+      <SubType>Content</SubType>
+      <Name>OBMLegacyAccount</Name>
+      <Link>Extended Data Types\OBMLegacyAccount</Link>
+    </Content>
+    <Content Include="AxEdt\OBMLineNumber">
+      <SubType>Content</SubType>
+      <Name>OBMLineNumber</Name>
+      <Link>Extended Data Types\OBMLineNumber</Link>
+    </Content>
+    <Content Include="AxEdt\OBMRatePerUnit">
+      <SubType>Content</SubType>
+      <Name>OBMRatePerUnit</Name>
+      <Link>Extended Data Types\OBMRatePerUnit</Link>
+    </Content>
+    <Content Include="AxEdt\OBMReconKey">
+      <SubType>Content</SubType>
+      <Name>OBMReconKey</Name>
+      <Link>Extended Data Types\OBMReconKey</Link>
+    </Content>
+    <Content Include="AxEdt\OBMRuleCodes">
+      <SubType>Content</SubType>
+      <Name>OBMRuleCodes</Name>
+      <Link>Extended Data Types\OBMRuleCodes</Link>
+    </Content>
+    <Content Include="AxEnum\OBMBatchStatus">
+      <SubType>Content</SubType>
+      <Name>OBMBatchStatus</Name>
+      <Link>Base Enums\OBMBatchStatus</Link>
+    </Content>
+    <Content Include="AxEnum\OBMPartyType">
+      <SubType>Content</SubType>
+      <Name>OBMPartyType</Name>
+      <Link>Base Enums\OBMPartyType</Link>
+    </Content>
+    <Content Include="AxEnum\OBMReconCheck">
+      <SubType>Content</SubType>
+      <Name>OBMReconCheck</Name>
+      <Link>Base Enums\OBMReconCheck</Link>
+    </Content>
+    <Content Include="AxEnum\OBMRowStatus">
+      <SubType>Content</SubType>
+      <Name>OBMRowStatus</Name>
+      <Link>Base Enums\OBMRowStatus</Link>
+    </Content>
+    <Content Include="AxEnum\OBMTreatment">
+      <SubType>Content</SubType>
+      <Name>OBMTreatment</Name>
+      <Link>Base Enums\OBMTreatment</Link>
+    </Content>
+    <Content Include="AxLabelFile\OBM_en-US">
+      <SubType>Content</SubType>
+      <Name>OBM_en-US</Name>
+      <Link>Label Files\OBM_en-US</Link>
+    </Content>
+    <Content Include="AxMenuItemAction\OBMBatchCreateJournals">
+      <SubType>Content</SubType>
+      <Name>OBMBatchCreateJournals</Name>
+      <Link>Action Menu Items\OBMBatchCreateJournals</Link>
+    </Content>
+    <Content Include="AxMenuItemAction\OBMBatchReconcile">
+      <SubType>Content</SubType>
+      <Name>OBMBatchReconcile</Name>
+      <Link>Action Menu Items\OBMBatchReconcile</Link>
+    </Content>
+    <Content Include="AxMenuItemAction\OBMBatchValidate">
+      <SubType>Content</SubType>
+      <Name>OBMBatchValidate</Name>
+      <Link>Action Menu Items\OBMBatchValidate</Link>
+    </Content>
+    <Content Include="AxSecurityPrivilege\OBMJournalCreate">
+      <SubType>Content</SubType>
+      <Name>OBMJournalCreate</Name>
+      <Link>Security Privileges\OBMJournalCreate</Link>
+    </Content>
+    <Content Include="AxSecurityPrivilege\OBMLoadAndValidate">
+      <SubType>Content</SubType>
+      <Name>OBMLoadAndValidate</Name>
+      <Link>Security Privileges\OBMLoadAndValidate</Link>
+    </Content>
+    <Content Include="AxSecurityPrivilege\OBMReconciliationRun">
+      <SubType>Content</SubType>
+      <Name>OBMReconciliationRun</Name>
+      <Link>Security Privileges\OBMReconciliationRun</Link>
+    </Content>
+    <Content Include="AxTable\OBMAccountMap">
+      <SubType>Content</SubType>
+      <Name>OBMAccountMap</Name>
+      <Link>Tables\OBMAccountMap</Link>
+    </Content>
+    <Content Include="AxTable\OBMAccountMapStaging">
+      <SubType>Content</SubType>
+      <Name>OBMAccountMapStaging</Name>
+      <Link>Tables\OBMAccountMapStaging</Link>
+    </Content>
+    <Content Include="AxTable\OBMBatch">
+      <SubType>Content</SubType>
+      <Name>OBMBatch</Name>
+      <Link>Tables\OBMBatch</Link>
+    </Content>
+    <Content Include="AxTable\OBMBatchStaging">
+      <SubType>Content</SubType>
+      <Name>OBMBatchStaging</Name>
+      <Link>Tables\OBMBatchStaging</Link>
+    </Content>
+    <Content Include="AxTable\OBMCutoverRate">
+      <SubType>Content</SubType>
+      <Name>OBMCutoverRate</Name>
+      <Link>Tables\OBMCutoverRate</Link>
+    </Content>
+    <Content Include="AxTable\OBMCutoverRateStaging">
+      <SubType>Content</SubType>
+      <Name>OBMCutoverRateStaging</Name>
+      <Link>Tables\OBMCutoverRateStaging</Link>
+    </Content>
+    <Content Include="AxTable\OBMOpenItem">
+      <SubType>Content</SubType>
+      <Name>OBMOpenItem</Name>
+      <Link>Tables\OBMOpenItem</Link>
+    </Content>
+    <Content Include="AxTable\OBMOpenItemStaging">
+      <SubType>Content</SubType>
+      <Name>OBMOpenItemStaging</Name>
+      <Link>Tables\OBMOpenItemStaging</Link>
+    </Content>
+    <Content Include="AxTable\OBMReconLine">
+      <SubType>Content</SubType>
+      <Name>OBMReconLine</Name>
+      <Link>Tables\OBMReconLine</Link>
+    </Content>
+    <Content Include="AxTable\OBMTrialBalance">
+      <SubType>Content</SubType>
+      <Name>OBMTrialBalance</Name>
+      <Link>Tables\OBMTrialBalance</Link>
+    </Content>
+    <Content Include="AxTable\OBMTrialBalanceStaging">
+      <SubType>Content</SubType>
+      <Name>OBMTrialBalanceStaging</Name>
+      <Link>Tables\OBMTrialBalanceStaging</Link>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Action Menu Items" />
+    <Folder Include="Base Enums" />
+    <Folder Include="Classes" />
+    <Folder Include="Data Entities" />
+    <Folder Include="Extended Data Types" />
+    <Folder Include="Label Files" />
+    <Folder Include="Security Privileges" />
+    <Folder Include="Tables" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.Common.targets" />
+  <Import Project="$(BuildTasksDirectory)\Microsoft.Dynamics.Framework.Tools.BuildTasks.17.0.targets" />
+</Project>

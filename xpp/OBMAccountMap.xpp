@@ -1,0 +1,32 @@
+/// <summary>
+/// Says what happens to each legacy account at cutover.
+/// </summary>
+public class OBMAccountMap extends common
+{
+
+    public void insert()
+    {
+        ttsbegin;
+        OBMBatch::checkRowsCanChange(this.BatchId);
+        super();
+        ttscommit;
+    }
+
+    public void update()
+    {
+        ttsbegin;
+        // The row may be moving between batches, so both must still be open.
+        OBMBatch::checkRowsCanChange(this.orig().BatchId);
+        OBMBatch::checkRowsCanChange(this.BatchId);
+        super();
+        ttscommit;
+    }
+
+    public void delete()
+    {
+        ttsbegin;
+        OBMBatch::checkRowsCanChange(this.BatchId);
+        super();
+        ttscommit;
+    }
+}

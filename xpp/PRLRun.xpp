@@ -1,0 +1,221 @@
+/// <summary>
+/// One pay run: the period, the journal settings, the status and the journal created from it.
+/// </summary>
+/// <remarks>
+/// The table keeps who created the run (<c>CreatedBy</c>), because that person may not decide
+/// on its lines.
+/// </remarks>
+public class PRLRun extends common
+{
+
+    public void initValue()
+    {
+        const str DefaultDepartmentDimension = 'Department';
+
+        super();
+
+        this.DepartmentDimension = DefaultDepartmentDimension;
+    }
+
+    /// <summary>
+    /// Checks the settings that the calculation and the journal depend on, for forms and data management alike.
+    /// </summary>
+    /// <returns>true if the run can be saved.</returns>
+    /// <remarks>
+    /// Whether the two main accounts exist is checked when the journal is created, not here:
+    /// a chart of accounts can still change before that.
+    /// </remarks>
+    public boolean validateWrite()
+    {
+        boolean ret = super();
+
+        if (ret && this.PeriodStart > this.PeriodEnd)
+        {
+            ret = checkFailed(strFmt("@PRL:PeriodInvalid", this.RunId));
+        }
+
+        if (ret && this.JournalName != '' && !OBMBatch::isDailyJournalName(this.JournalName))
+        {
+            ret = checkFailed(strFmt("@OBM:JournalNameNotDaily", this.JournalName));
+        }
+
+        if (ret && this.ExpenseMainAccount == this.AccrualMainAccount)
+        {
+            ret = checkFailed("@PRL:AccountsMustDiffer");
+        }
+
+        return ret;
+    }
+
+    /// <summary>
+    /// Refuses a change of the settings or the journal number once the journal exists,
+    /// because the journal was built from them.
+    /// </summary>
+    public void update()
+    {
+        if (this.orig().hasJournal() && this.lockedFieldsChanged())
+        {
+            throw error(strFmt("@PRL:RunSettingsLocked", this.RunId));
+        }
+
+        super();
+    }
+
+    /// <summary>
+    /// Refuses to delete a run that has a journal. The run is the only record that says
+    /// which lines and decisions the journal came from.
+    /// </summary>
+    public void delete()
+    {
+        if (this.hasJournal())
+        {
+            throw error(strFmt("@PRL:RunDeleteRefused", this.RunId));
+        }
+
+        super();
+    }
+
+    public boolean hasJournal()
+    {
+        return this.JournalNum != '';
+    }
+
+    /// <summary>
+    /// Frees a run whose journal finance deleted without posting, so it can be corrected and run again.
+    /// </summary>
+    /// <remarks>Call it on a locked run.</remarks>
+    public void releaseIfJournalDiscarded()
+    {
+        if (!this.hasJournal() || OBMBatch::isJournalInUse(this.JournalNum))
+        {
+            return;
+        }
+
+        this.JournalNum = '';
+        this.Status     = PRLRunStatus::Draft;
+
+        // update() refuses any change of the journal number. This is the one allowed exception.
+        this.doUpdate();
+    }
+
+    /// <summary>
+    /// Tells whether a general journal was created by a pay run.
+    /// </summary>
+    /// <param name = "_journalNum">The journal number.</param>
+    /// <returns>true if a run in this company created the journal.</returns>
+    public static boolean ownsJournal(LedgerJournalId _journalNum)
+    {
+        PRLRun run;
+
+        if (!_journalNum)
+        {
+            return false;
+        }
+
+        select firstonly RecId from run
+            where run.JournalNum == _journalNum;
+
+        return run.RecId != 0;
+    }
+
+    private boolean lockedFieldsChanged()
+    {
+        PRLRun original = this.orig();
+
+        return this.PeriodStart         != original.PeriodStart
+            || this.PeriodEnd           != original.PeriodEnd
+            || this.JournalName         != original.JournalName
+            || this.ExpenseMainAccount  != original.ExpenseMainAccount
+            || this.AccrualMainAccount  != original.AccrualMainAccount
+            || this.DepartmentDimension != original.DepartmentDimension
+            || this.JournalNum          != original.JournalNum;
+    }
+
+    public static PRLRun find(PRLRunId _runId, boolean _forUpdate = false)
+    {
+        PRLRun run;
+
+        if (_runId)
+        {
+            run.selectForUpdate(_forUpdate);
+
+            select firstonly run
+                where run.RunId == _runId;
+        }
+
+        return run;
+    }
+
+    public static boolean exist(PRLRunId _runId)
+    {
+        return PRLRun::find(_runId).RecId != 0;
+    }
+
+    /// <summary>
+    /// Reads the run with a pessimistic lock, so every operation on one run runs one at a time.
+    /// </summary>
+    /// <param name = "_runId">The run to lock.</param>
+    /// <returns>The locked run record.</returns>
+    /// <remarks>
+    /// Must be called inside a transaction. The calculation, a decision, journal creation,
+    /// reconciliation and every change of a line start here. That is what makes the calculation
+    /// inside journal creation final: no line can change between that calculation and the journal.
+    /// </remarks>
+    public static PRLRun findLocked(PRLRunId _runId)
+    {
+        PRLRun run;
+
+        select firstonly pessimisticlock run
+            where run.RunId == _runId;
+
+        if (!run.RecId)
+        {
+            throw error(strFmt("@PRL:RunNotFound", _runId));
+        }
+
+        return run;
+    }
+
+    /// <summary>
+    /// Throws when the employees, approved pay and decisions of a run may no longer change.
+    /// </summary>
+    /// <param name = "_runId">The run that owns the record.</param>
+    /// <returns>The locked run record.</returns>
+    /// <remarks>Must be called inside a transaction, because it locks the run.</remarks>
+    public static PRLRun checkLinesCanChange(PRLRunId _runId)
+    {
+        PRLRun run = PRLRun::findLocked(_runId);
+
+        if (run.hasJournal())
+        {
+            throw error(strFmt("@PRL:LinesLocked", _runId));
+        }
+
+        return run;
+    }
+
+    /// <summary>
+    /// Decides the status of a run after a reconciliation.
+    /// </summary>
+    /// <param name = "_current">The status before the reconciliation.</param>
+    /// <param name = "_journalPosted">Whether the journal of the run is posted.</param>
+    /// <param name = "_hasDifferences">Whether any compared amount differs.</param>
+    /// <returns>
+    /// Reconciled when the journal is posted and nothing differs. A run that was reconciled and
+    /// no longer is goes back to journal created. Any other run keeps its status.
+    /// </returns>
+    public static PRLRunStatus statusAfterReconciliation(PRLRunStatus _current, boolean _journalPosted, boolean _hasDifferences)
+    {
+        if (_journalPosted && !_hasDifferences)
+        {
+            return PRLRunStatus::Reconciled;
+        }
+
+        if (_current == PRLRunStatus::Reconciled)
+        {
+            return PRLRunStatus::JournalCreated;
+        }
+
+        return _current;
+    }
+}

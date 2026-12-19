@@ -1,0 +1,9 @@
+{
+  "run": "PAY-2027-01A",
+  "period_start": "2027-01-01",
+  "period_end": "2027-01-15",
+  "journal_name": "PAY",
+  "expense_account": "610000",
+  "accrual_account": "215000",
+  "created_by": "payroll.admin"
+}

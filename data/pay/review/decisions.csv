@@ -1,0 +1,6 @@
+line_number,amount,reason,user,time,seen_employee,seen_raw_title,seen_level,seen_department,seen_hours,seen_codes,seen_calculated,seen_approved
+39,3126.75,45.00 hours at the old rate and 37.50 at the new one.,finance.reviewer,2027-01-18T10:10,E-1039,Buyer II,,ADMIN,82.50,P05,3176.25,3176.25
+28,2006.40,The department rate counts this time. The rule will be corrected.,finance.reviewer,2027-01-18T10:15,E-1028,Whse Worker,LEAD,SERVICE,88.00,P04,,2006.40
+38,3031.88,Left out of the approved file by mistake.,finance.reviewer,2027-01-18T10:20,E-1038,HR Gen,,ADMIN,82.50,P07,3031.88,
+35,2536.88,The approved file has a typing error.,payroll.admin,2027-01-18T10:25,E-1035,Sr Acctg Clk - A/R,SR,ADMIN,82.50,P08,2536.88,2563.88
+20,2538.80,The approved file has a typing error.,finance.reviewer,2027-01-15T16:40,E-1020,Driver - Class 1,,OPS,88.00,P08,2538.80,2358.80

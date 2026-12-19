@@ -1,0 +1,78 @@
+/// <summary>
+/// A suggested role for a raw title, waiting for a person to accept or reject it.
+/// </summary>
+/// <remarks>
+/// A suggestion holds a title, a role and a reason, and nothing about employees, hours, rates
+/// or amounts. It is data like any other: the model calls no outside service to get it.
+/// </remarks>
+public class PRLTitleSuggestion extends common
+{
+
+    /// <summary>
+    /// Inserts the suggestion as pending, whatever the caller filled in.
+    /// </summary>
+    public void insert()
+    {
+        this.Status          = PRLSuggestionStatus::Pending;
+        this.DecidedBy       = '';
+        this.DecidedDateTime = DateTimeUtil::minValue();
+
+        super();
+    }
+
+    /// <summary>
+    /// Refuses a change of what was suggested once a person has decided on it,
+    /// so the record keeps saying what that person accepted or rejected.
+    /// </summary>
+    public void update()
+    {
+        if (this.orig().Status != PRLSuggestionStatus::Pending && this.contentChanged())
+        {
+            throw error(strFmt("@PRL:SuggestionLocked", this.SuggestionId));
+        }
+
+        super();
+    }
+
+    private boolean contentChanged()
+    {
+        PRLTitleSuggestion original = this.orig();
+
+        return this.RawTitle      != original.RawTitle
+            || this.SuggestedRole != original.SuggestedRole
+            || this.Reason        != original.Reason
+            || this.Source        != original.Source
+            || this.Status        != original.Status;
+    }
+
+    public static PRLTitleSuggestion find(PRLSuggestionId _suggestionId)
+    {
+        PRLTitleSuggestion suggestion;
+
+        select firstonly suggestion
+            where suggestion.SuggestionId == _suggestionId;
+
+        return suggestion;
+    }
+
+    /// <summary>
+    /// Reads a suggestion with a pessimistic lock, so two people cannot decide on it at once.
+    /// </summary>
+    /// <param name = "_suggestionId">The suggestion.</param>
+    /// <returns>The locked suggestion record.</returns>
+    /// <remarks>Must be called inside a transaction.</remarks>
+    public static PRLTitleSuggestion findLocked(PRLSuggestionId _suggestionId)
+    {
+        PRLTitleSuggestion suggestion;
+
+        select firstonly pessimisticlock suggestion
+            where suggestion.SuggestionId == _suggestionId;
+
+        if (!suggestion.RecId)
+        {
+            throw error(strFmt("@PRL:SuggestionNotFound", _suggestionId));
+        }
+
+        return suggestion;
+    }
+}

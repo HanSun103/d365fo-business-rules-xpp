@@ -1,0 +1,42 @@
+/// <summary>
+/// Tests what makes two raw titles the same title, and what does not.
+/// </summary>
+[SysTestTarget(classStr(PRLTitleKey), UtilElementType::Class)]
+public final class PRLTitleKeyTest extends SysTestCase
+{
+
+    [SysTestMethod]
+    public void testCaseIsIgnored()
+    {
+        this.assertEquals(PRLTitleKey::normalize('Sr. Whse Lead'), PRLTitleKey::normalize('SR. WHSE LEAD'), 'Upper and lower case are the same title.');
+    }
+
+    [SysTestMethod]
+    public void testOuterSpacesAreIgnored()
+    {
+        this.assertEquals('sr. whse lead', PRLTitleKey::normalize('  Sr. Whse Lead'), 'Leading spaces are ignored.');
+        this.assertEquals('sr. whse lead', PRLTitleKey::normalize('Sr. Whse Lead   '), 'Trailing spaces are ignored.');
+    }
+
+    [SysTestMethod]
+    public void testRepeatedSpacesAreIgnored()
+    {
+        this.assertEquals('sr. whse lead', PRLTitleKey::normalize('Sr.  Whse    Lead'), 'Repeated spaces count as one.');
+        this.assertEquals('sr. whse lead', PRLTitleKey::normalize(' Sr.   Whse Lead '), 'All three space rules apply together.');
+    }
+
+    [SysTestMethod]
+    public void testNothingElseIsIgnored()
+    {
+        this.assertNotEqual(PRLTitleKey::normalize('Sr. Whse Lead'), PRLTitleKey::normalize('Sr Whse Lead'), 'A missing full stop is another title.');
+        this.assertNotEqual(PRLTitleKey::normalize('Sr. Whse Lead'), PRLTitleKey::normalize('Sr.Whse Lead'), 'A missing space is another title.');
+        this.assertNotEqual(PRLTitleKey::normalize('Sr. Whse Lead'), PRLTitleKey::normalize('Senior Whse Lead'), 'An abbreviation is another title.');
+    }
+
+    [SysTestMethod]
+    public void testBlankStaysBlank()
+    {
+        this.assertEquals('', PRLTitleKey::normalize(''), 'A blank title has a blank key.');
+        this.assertEquals('', PRLTitleKey::normalize('    '), 'A title of spaces has a blank key.');
+    }
+}

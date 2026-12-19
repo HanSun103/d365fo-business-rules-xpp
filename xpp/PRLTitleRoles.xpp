@@ -1,0 +1,57 @@
+/// <summary>
+/// The title map in memory: which standard role each raw title stands for.
+/// </summary>
+/// <remarks>
+/// The class holds entries only. <c>newFromTitleMap</c> is the one place that reads the table,
+/// so a run reads the map once and the rules can be tested with entries added by hand.
+/// </remarks>
+public final class PRLTitleRoles
+{
+    // Title key -> role.
+    private Map roles;
+
+    protected void new()
+    {
+        roles = new Map(Types::String, Types::String);
+    }
+
+    public static PRLTitleRoles construct()
+    {
+        return new PRLTitleRoles();
+    }
+
+    public static PRLTitleRoles newFromTitleMap()
+    {
+        PRLTitleRoles   titleRoles = PRLTitleRoles::construct();
+        PRLTitleMap     titleMap;
+
+        while select RawTitle, Role from titleMap
+        {
+            titleRoles.add(titleMap.RawTitle, titleMap.Role);
+        }
+
+        return titleRoles;
+    }
+
+    public void add(PRLRawTitle _rawTitle, PRLRole _role)
+    {
+        roles.insert(PRLTitleKey::normalize(_rawTitle), _role);
+    }
+
+    /// <summary>
+    /// Finds the role of a raw title.
+    /// </summary>
+    /// <param name = "_rawTitle">The raw title, in any case and spacing.</param>
+    /// <returns>The role, or blank when the title is blank or not in the map.</returns>
+    public PRLRole role(PRLRawTitle _rawTitle)
+    {
+        str titleKey = PRLTitleKey::normalize(_rawTitle);
+
+        if (titleKey != '' && roles.exists(titleKey))
+        {
+            return roles.lookup(titleKey);
+        }
+
+        return '';
+    }
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxEnum xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLSuggestionStatus</Name>
+	<Label>@PRL:SuggestionStatus</Label>
+	<EnumValues>
+		<AxEnumValue>
+			<Name>Pending</Name>
+			<Label>@PRL:SuggestionStatusPending</Label>
+		</AxEnumValue>
+		<AxEnumValue>
+			<Name>Accepted</Name>
+			<Label>@PRL:SuggestionStatusAccepted</Label>
+			<Value>1</Value>
+		</AxEnumValue>
+		<AxEnumValue>
+			<Name>Rejected</Name>
+			<Label>@PRL:SuggestionStatusRejected</Label>
+			<Value>2</Value>
+		</AxEnumValue>
+	</EnumValues>
+</AxEnum>

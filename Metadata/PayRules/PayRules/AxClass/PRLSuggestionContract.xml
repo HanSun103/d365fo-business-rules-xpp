@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLSuggestionContract</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// The parameter of a decision on a title suggestion: the suggestion to accept or reject.
+/// </summary>
+[DataContractAttribute]
+public final class PRLSuggestionContract
+{
+    private PRLSuggestionId suggestionId;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>parmSuggestionId</Name>
+				<Source><![CDATA[
+    [DataMemberAttribute('SuggestionId')]
+    public PRLSuggestionId parmSuggestionId(PRLSuggestionId _suggestionId = suggestionId)
+    {
+        suggestionId = _suggestionId;
+
+        return suggestionId;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

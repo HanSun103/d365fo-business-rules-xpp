@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLLineCalculatorTest</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Tests every line check, alone and together, and the amounts a line gets.
+/// </summary>
+/// <remarks>
+/// The period is January 2027. Employee E1 has approved pay of 1,600.00, which is what 80 hours
+/// of a picker at 20.00 come to.
+/// </remarks>
+[SysTestTarget(classStr(PRLLineCalculator), UtilElementType::Class)]
+public final class PRLLineCalculatorTest extends SysTestCase
+{
+    private PRLTitleRoles   titleRoles;
+    private PRLRuleMatcher  ruleMatcher;
+    private OBMBalanceSet   approvedPay;
+    private date            periodStart;
+    private date            periodEnd;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>setUp</Name>
+				<Source><![CDATA[
+    public void setUp()
+    {
+        super();
+
+        periodStart = mkDate(1, 1, 2027);
+        periodEnd   = mkDate(31, 1, 2027);
+
+        titleRoles = PRLTitleRoles::construct();
+        titleRoles.add('Whse Picker', 'PICKER');
+        titleRoles.add('Sr. Whse Lead', 'LEAD');
+        titleRoles.add('Forklift Op', 'DRIVER');
+        titleRoles.add('Dock Clerk', 'CLERK');
+        titleRoles.add('Yard Hand', 'YARD');
+        titleRoles.add('Temp', 'TEMP');
+
+        ruleMatcher = PRLRuleMatcher::construct();
+        this.addRule('PICK', 'PICKER', '', '', 20.0, mkDate(1, 1, 2026), dateNull());
+        this.addRule('PICK-L2', 'PICKER', 'L2', '', 22.0, mkDate(1, 1, 2026), dateNull());
+        // A level rule and a department rule for the same role: a lead at L3 in WHSE ties.
+        this.addRule('LEAD-L3', 'LEAD', 'L3', '', 31.0, mkDate(1, 1, 2026), dateNull());
+        this.addRule('LEAD-WHSE', 'LEAD', '', 'WHSE', 30.0, mkDate(1, 1, 2026), dateNull());
+        // The rate of a driver changes inside the period.
+        this.addRule('DRV-OLD', 'DRIVER', '', '', 24.0, mkDate(1, 1, 2026), mkDate(15, 1, 2027));
+        this.addRule('DRV-NEW', 'DRIVER', '', '', 25.0, mkDate(16, 1, 2027), dateNull());
+        // The rule of a clerk starts inside the period. The rule of a yard hand covers exactly the period.
+        this.addRule('CLERK', 'CLERK', '', '', 19.0, mkDate(2, 1, 2027), dateNull());
+        this.addRule('YARD', 'YARD', '', '', 18.0, mkDate(1, 1, 2027), mkDate(31, 1, 2027));
+        // The role TEMP is in the title map but has no rule.
+
+        approvedPay = OBMBalanceSet::construct();
+        approvedPay.add('E1', '', 1600.0);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testCleanLineIsCalculated</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testCleanLineIsCalculated()
+    {
+        PRLPayLine line = this.newLine(1, 'E1', 'Whse Picker', '', 'WHSE', 80.0);
+
+        this.calculateAlone(line);
+
+        this.assertEquals('', line.RuleCodes, 'A correct line has no code.');
+        this.assertEquals(PRLLineStatus::Calculated, line.Status, 'A line without codes is calculated.');
+        this.assertEquals('PICKER', line.Role, 'The role comes from the title map.');
+        this.assertEquals('PICK', line.RuleId, 'The rule used is stored on the line.');
+        this.assertEquals(1600.0, line.CalculatedAmount, 'Pay is hours times hourly rate.');
+        this.assertEquals(1600.0, line.ApprovedAmount, 'The approved pay is copied to the line.');
+        this.assertEquals(1600.0, line.PayAmount, 'A calculated line pays its calculated amount.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testTitleIsFoundWhateverCaseAndSpaces</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testTitleIsFoundWhateverCaseAndSpaces()
+    {
+        this.assertEquals('', this.codesAlone(this.newLine(1, 'E1', '  WHSE   picker ', '', '', 80.0)), 'Case and extra spaces do not hide a mapped title.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testUnknownTitleIsP01</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testUnknownTitleIsP01()
+    {
+        PRLPayLine line = this.newLine(1, 'E1', 'Whse Pckr', '', '', 80.0);
+
+        this.calculateAlone(line);
+
+        // P03 and P04 need a role, so an unknown title gets neither.
+        this.assertEquals('P01', line.RuleCodes, 'A title that is not in the map is P01 alone.');
+        this.assertEquals(PRLLineStatus::Open, line.Status, 'A line with a code is open.');
+        this.assertEquals('', line.Role, 'No role is guessed.');
+        this.assertEquals('', line.RuleId, 'No rule is used.');
+        this.assertEquals(0.0, line.CalculatedAmount, 'Nothing is calculated.');
+        this.assertEquals(0.0, line.PayAmount, 'An open line pays nothing.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testBlankTitleIsP01</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testBlankTitleIsP01()
+    {
+        this.assertEquals('P01', this.codesAlone(this.newLine(1, 'E1', '', '', '', 80.0)), 'A blank title is P01.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDuplicateEmployeeIsP02OnEveryCopy</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDuplicateEmployeeIsP02OnEveryCopy()
+    {
+        PRLPayLine          firstCopy  = this.newLine(1, 'E1', 'Whse Picker', '', '', 80.0);
+        PRLPayLine          secondCopy = this.newLine(2, 'e1', 'Whse Picker', '', '', 80.0);
+        PRLPayLine          otherLine  = this.newLine(3, 'E2', 'Whse Picker', '', '', 80.0);
+        PRLLineCalculator   calculator = this.newCalculator();
+
+        approvedPay.add('E2', '', 1600.0);
+        calculator.register(firstCopy);
+        calculator.register(secondCopy);
+        calculator.register(otherLine);
+        calculator.calculate(firstCopy);
+        calculator.calculate(secondCopy);
+        calculator.calculate(otherLine);
+
+        this.assertEquals('P02', firstCopy.RuleCodes, 'The first copy gets the code.');
+        this.assertEquals('P02', secondCopy.RuleCodes, 'A copy that differs only in case gets it too.');
+        this.assertEquals('PICK', firstCopy.RuleId, 'A copy is still calculated, so its rule is stored.');
+        this.assertEquals(1600.0, secondCopy.CalculatedAmount, 'Every copy shows its amount.');
+        this.assertEquals(0.0, firstCopy.PayAmount, 'Neither copy pays.');
+        this.assertEquals('', otherLine.RuleCodes, 'Another employee is not a duplicate.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testNoRuleIsP03</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testNoRuleIsP03()
+    {
+        PRLPayLine line = this.newLine(1, 'E1', 'Temp', '', '', 80.0);
+
+        this.calculateAlone(line);
+
+        this.assertEquals('P03', line.RuleCodes, 'A role without a fitting rule is P03.');
+        this.assertEquals('TEMP', line.Role, 'The role is still shown.');
+        this.assertEquals(0.0, line.CalculatedAmount, 'Nothing is calculated.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testNoRuleForLevelAndDepartmentIsP03</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testNoRuleForLevelAndDepartmentIsP03()
+    {
+        this.assertEquals('P03', this.codesAlone(this.newLine(1, 'E1', 'Sr. Whse Lead', 'L1', 'YARD', 80.0)), 'Rules exist for the role, but none fits this level and department.');
+        this.assertEquals('P03', this.codesAlone(this.newLine(1, 'E1', 'Sr. Whse Lead', '', '', 80.0)), 'A blank level and department fit no specific rule.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testTieIsP04</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testTieIsP04()
+    {
+        PRLPayLine line = this.newLine(1, 'E1', 'Sr. Whse Lead', 'L3', 'WHSE', 80.0);
+
+        this.calculateAlone(line);
+
+        // P05 needs one rule at the period end, so a tie does not get it.
+        this.assertEquals('P04', line.RuleCodes, 'A level rule and a department rule tie.');
+        this.assertEquals('', line.RuleId, 'No rule is picked.');
+        this.assertEquals(0.0, line.CalculatedAmount, 'Nothing is calculated.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testOneOfTheTyingRulesAloneApplies</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testOneOfTheTyingRulesAloneApplies()
+    {
+        PRLPayLine line = this.newLine(1, 'E1', 'Sr. Whse Lead', 'L3', 'YARD', 80.0);
+
+        approvedPay.add('E1', '', 880.0);
+        this.calculateAlone(line);
+
+        this.assertEquals('', line.RuleCodes, 'Only the level rule fits in another department.');
+        this.assertEquals('LEAD-L3', line.RuleId, 'The level rule is used.');
+        this.assertEquals(2480.0, line.CalculatedAmount, '80 hours at 31.00.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testRuleChangedInPeriodIsP05</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testRuleChangedInPeriodIsP05()
+    {
+        PRLPayLine line = this.newLine(1, 'E1', 'Forklift Op', '', '', 64.0);
+
+        this.calculateAlone(line);
+
+        this.assertEquals('P05', line.RuleCodes, 'Another rule applied at the period start.');
+        this.assertEquals('DRV-NEW', line.RuleId, 'The rule at the period end is shown.');
+        this.assertEquals(1600.0, line.CalculatedAmount, 'The amount at the period end rate is shown, so the reviewer can see it.');
+        this.assertEquals(PRLLineStatus::Open, line.Status, 'The line waits all the same.');
+        this.assertEquals(0.0, line.PayAmount, 'An open line pays nothing.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testNoRuleAtPeriodStartIsP05</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testNoRuleAtPeriodStartIsP05()
+    {
+        // 80 hours at 19.00 are 1,520.00. The approved pay is made to agree, so P08 stays out of the picture.
+        approvedPay.add('E1', '', -80.0);
+
+        this.assertEquals('P05', this.codesAlone(this.newLine(1, 'E1', 'Dock Clerk', '', '', 80.0)), 'A rule that starts on the second day did not apply at the period start.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testTieAtPeriodStartIsP05</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testTieAtPeriodStartIsP05()
+    {
+        PRLPayLine line = this.newLine(1, 'E1', 'Whse Picker', 'L2', 'WHSE', 80.0);
+
+        // Until the 15th a department rule ties with the level rule. At the period end the level rule is alone.
+        this.addRule('PICK-WHSE', 'PICKER', '', 'WHSE', 21.0, mkDate(1, 1, 2026), mkDate(15, 1, 2027));
+        approvedPay.add('E1', '', 160.0);
+        this.calculateAlone(line);
+
+        this.assertEquals('P05', line.RuleCodes, 'One rule at the period end, a tie at the period start.');
+        this.assertEquals('PICK-L2', line.RuleId, 'The rule at the period end is shown.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testRuleValidOnBothPeriodDaysIsNotP05</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testRuleValidOnBothPeriodDaysIsNotP05()
+    {
+        // 80 hours at 18.00 are 1,440.00.
+        approvedPay.add('E1', '', -160.0);
+
+        this.assertEquals('', this.codesAlone(this.newLine(1, 'E1', 'Yard Hand', '', '', 80.0)), 'A rule that starts on the first day and ends on the last day covers the period.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testHoursNotPositiveIsP06</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testHoursNotPositiveIsP06()
+    {
+        PRLPayLine line = this.newLine(1, 'E1', 'Whse Picker', '', '', 0.0);
+
+        this.calculateAlone(line);
+
+        // P08 needs a calculated amount, so the approved 1,600.00 is not compared with anything.
+        this.assertEquals('P06', line.RuleCodes, 'Zero hours are P06.');
+        this.assertEquals('', line.RuleId, 'The rule is stored only when an amount was calculated.');
+        this.assertEquals(0.0, line.CalculatedAmount, 'Nothing is calculated.');
+        this.assertEquals('P06', this.codesAlone(this.newLine(1, 'E1', 'Whse Picker', '', '', -8.0)), 'Negative hours are P06.');
+        this.assertEquals('', this.codesAlone(this.newLine(1, 'E1', 'Whse Picker', '', '', 80.0)), 'Positive hours are accepted.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testP05DoesNotNeedHours</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testP05DoesNotNeedHours()
+    {
+        this.assertEquals('P05;P06', this.codesAlone(this.newLine(1, 'E1', 'Forklift Op', '', '', 0.0)), 'A changed rule is reported even when there are no hours to pay.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testNoApprovedPayIsP07</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testNoApprovedPayIsP07()
+    {
+        PRLPayLine line = this.newLine(1, 'E7', 'Whse Picker', '', '', 80.0);
+
+        this.calculateAlone(line);
+
+        // P08 needs an approved amount, so there is nothing to compare the 1,600.00 with.
+        this.assertEquals('P07', line.RuleCodes, 'An employee without approved pay is P07.');
+        this.assertEquals(1600.0, line.CalculatedAmount, 'The amount is still calculated.');
+        this.assertEquals(0.0, line.ApprovedAmount, 'There is no approved pay to show.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testOtherAmountThanApprovedIsP08</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testOtherAmountThanApprovedIsP08()
+    {
+        PRLPayLine line = this.newLine(1, 'E1', 'Whse Picker', '', '', 80.01);
+
+        this.calculateAlone(line);
+
+        this.assertEquals('P08', line.RuleCodes, 'A difference of 20 cents is P08.');
+        this.assertEquals(1600.2, line.CalculatedAmount, '80.01 hours at 20.00.');
+        this.assertEquals(1600.0, line.ApprovedAmount, 'Both amounts are on the line.');
+
+        approvedPay.add('E1', '', 0.19);
+        this.assertEquals('P08', this.codesAlone(line), 'One cent of difference is P08 too: there is no tolerance.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testApprovedZeroIsAnAmount</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testApprovedZeroIsAnAmount()
+    {
+        approvedPay.add('E3', '', 0.0);
+
+        this.assertEquals('P08', this.codesAlone(this.newLine(1, 'E3', 'Whse Picker', '', '', 80.0)), 'Approved pay of zero exists, and differs from 1,600.00.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testPayIsRoundedHalfAwayFromZero</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testPayIsRoundedHalfAwayFromZero()
+    {
+        PRLPayLine line = this.newLine(1, 'E4', 'Whse Picker', '', 'NIGHT', 0.5);
+
+        // 0.5 hours at 20.01 are 10.005, which rounds to 10.01.
+        this.addRule('PICK-NIGHT', 'PICKER', '', 'NIGHT', 20.01, mkDate(1, 1, 2026), dateNull());
+        approvedPay.add('E4', '', 10.01);
+        this.calculateAlone(line);
+
+        this.assertEquals(10.01, line.CalculatedAmount, 'Half a cent rounds away from zero.');
+        this.assertEquals('', line.RuleCodes, 'The rounded amount equals the approved pay.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testCodesComeInCodeOrder</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testCodesComeInCodeOrder()
+    {
+        PRLPayLine          firstCopy  = this.newLine(1, 'E8', 'Whse Pckr', '', '', 0.0);
+        PRLPayLine          secondCopy = this.newLine(2, 'E8', 'Temp', '', '', -1.0);
+        PRLLineCalculator   calculator = this.newCalculator();
+
+        calculator.register(firstCopy);
+        calculator.register(secondCopy);
+        calculator.calculate(firstCopy);
+        calculator.calculate(secondCopy);
+
+        this.assertEquals('P01;P02;P06;P07', firstCopy.RuleCodes, 'Every code that applies is reported, in code order.');
+        this.assertEquals('P02;P03;P06;P07', secondCopy.RuleCodes, 'P03 takes the place of P01 when the title is known.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testP05AndP08Together</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testP05AndP08Together()
+    {
+        this.assertEquals('P05;P08', this.codesAlone(this.newLine(1, 'E1', 'Forklift Op', '', '', 80.0)), 'The amount of a P05 line is compared with the approved pay too.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testApprovedPayWithoutEmployeeIsP09</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testApprovedPayWithoutEmployeeIsP09()
+    {
+        PRLPayLine          employeeLine  = this.newLine(1, 'E1', 'Whse Picker', '', '', 80.0);
+        PRLPayLine          unmatchedLine = this.newLine(0, 'E9', '', '', '', 0.0);
+        PRLLineCalculator   calculator    = this.newCalculator();
+        ListEnumerator      enumerator;
+
+        approvedPay.add('E9', '', 500.0);
+        approvedPay.add('E5', '', 700.0);
+        calculator.register(employeeLine);
+        calculator.register(unmatchedLine);
+
+        this.assertEquals(2, calculator.unmatchedEmployees().elements(), 'Two employees have approved pay and no line.');
+        enumerator = calculator.unmatchedEmployees().getEnumerator();
+        enumerator.moveNext();
+        this.assertEquals('E5', enumerator.current(), 'They are ordered by employee.');
+
+        calculator.calculate(unmatchedLine);
+        calculator.calculate(employeeLine);
+
+        this.assertEquals('P09', unmatchedLine.RuleCodes, 'The line of its own gets P09 and no other code.');
+        this.assertEquals(500.0, unmatchedLine.ApprovedAmount, 'It shows the approved pay.');
+        this.assertEquals(0.0, unmatchedLine.CalculatedAmount, 'It has no calculated pay.');
+        this.assertEquals(PRLLineStatus::Open, unmatchedLine.Status, 'It is open.');
+        this.assertEquals('', employeeLine.RuleCodes, 'The employee lines are not affected.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>addRule</Name>
+				<Source><![CDATA[
+    private void addRule(PRLRuleId _ruleId, PRLRole _role, PRLLevel _level, DimensionValue _department, PRLHourlyRate _rate, date _validFrom, date _validTo)
+    {
+        PRLPayRule rule;
+
+        rule.RuleId     = _ruleId;
+        rule.Role       = _role;
+        rule.Level      = _level;
+        rule.Department = _department;
+        rule.HourlyRate = _rate;
+        rule.ValidFrom  = _validFrom;
+        rule.ValidTo    = _validTo;
+
+        ruleMatcher.add(rule);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>newLine</Name>
+				<Source><![CDATA[
+    private PRLPayLine newLine(OBMLineNumber _lineNum, PRLEmployeeId _employeeId, PRLRawTitle _rawTitle, PRLLevel _level, DimensionValue _department, PRLHours _hours)
+    {
+        PRLPayLine payLine;
+
+        payLine.LineNum    = _lineNum;
+        payLine.EmployeeId = _employeeId;
+        payLine.RawTitle   = _rawTitle;
+        payLine.Level      = _level;
+        payLine.Department = _department;
+        payLine.Hours      = _hours;
+
+        return payLine;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>newCalculator</Name>
+				<Source><![CDATA[
+    private PRLLineCalculator newCalculator()
+    {
+        return PRLLineCalculator::construct(titleRoles, ruleMatcher, approvedPay, periodStart, periodEnd);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>calculateAlone</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Calculates a line as the only line of its run.
+    /// </summary>
+    private void calculateAlone(PRLPayLine _line)
+    {
+        PRLLineCalculator calculator = this.newCalculator();
+
+        calculator.register(_line);
+        calculator.calculate(_line);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>codesAlone</Name>
+				<Source><![CDATA[
+    private OBMRuleCodes codesAlone(PRLPayLine _line)
+    {
+        this.calculateAlone(_line);
+
+        return _line.RuleCodes;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

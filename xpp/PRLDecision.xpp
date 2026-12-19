@@ -1,0 +1,60 @@
+/// <summary>
+/// An amount that a person approved once for a pay line, with the case that person saw.
+/// </summary>
+/// <remarks>
+/// The source data and the result of the line are copied when the decision is made. The
+/// decision counts for exactly that case. When a later calculation gives the line another case,
+/// or the line is gone, the decision lapses for good and stays here as history. Only
+/// <c>PRLDecisionService</c> and the calculation write this table: there is no data entity.
+/// </remarks>
+public class PRLDecision extends common
+{
+
+    /// <summary>
+    /// Fills a new decision with the case the person sees on a line, and with what was decided.
+    /// </summary>
+    /// <param name = "_line">The line as last calculated.</param>
+    /// <param name = "_amount">The amount to pay.</param>
+    /// <param name = "_reason">The reason given.</param>
+    /// <param name = "_decidedBy">The user who decides.</param>
+    public void initFromLine(PRLPayLine _line, AmountMST _amount, PRLReason _reason, UserId _decidedBy)
+    {
+        this.RunId            = _line.RunId;
+        this.LineNum          = _line.LineNum;
+        this.EmployeeId       = _line.EmployeeId;
+        this.RawTitle         = _line.RawTitle;
+        this.Level            = _line.Level;
+        this.Department       = _line.Department;
+        this.Hours            = _line.Hours;
+        this.RuleCodes        = _line.RuleCodes;
+        this.CalculatedAmount = _line.CalculatedAmount;
+        this.ApprovedAmount   = _line.ApprovedAmount;
+        this.DecidedAmount    = _amount;
+        this.Reason           = _reason;
+        this.DecidedBy        = _decidedBy;
+        this.DecidedDateTime  = DateTimeUtil::utcNow();
+        this.Status           = PRLDecisionStatus::Current;
+    }
+
+    /// <summary>
+    /// Marks a decision as lapsed. The record is kept.
+    /// </summary>
+    /// <param name = "_recId">The decision.</param>
+    public static void lapse(RefRecId _recId)
+    {
+        PRLDecision decision;
+
+        ttsbegin;
+
+        select firstonly forupdate decision
+            where decision.RecId == _recId;
+
+        if (decision.RecId)
+        {
+            decision.Status = PRLDecisionStatus::Lapsed;
+            decision.update();
+        }
+
+        ttscommit;
+    }
+}

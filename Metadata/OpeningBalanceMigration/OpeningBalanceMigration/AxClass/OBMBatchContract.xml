@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMBatchContract</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// The parameter of the three migration operations: the batch to work on.
+/// </summary>
+[DataContractAttribute]
+public final class OBMBatchContract implements SysOperationValidatable
+{
+    private OBMBatchId batchId;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>parmBatchId</Name>
+				<Source><![CDATA[
+    [DataMemberAttribute('BatchId')]
+    public OBMBatchId parmBatchId(OBMBatchId _batchId = batchId)
+    {
+        batchId = _batchId;
+
+        return batchId;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>validate</Name>
+				<Source><![CDATA[
+    public boolean validate()
+    {
+        if (!OBMBatch::exist(batchId))
+        {
+            return checkFailed(strFmt("@OBM:BatchNotFound", batchId));
+        }
+
+        return true;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

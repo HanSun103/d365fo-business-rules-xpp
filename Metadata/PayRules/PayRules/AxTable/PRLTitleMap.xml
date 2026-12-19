@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxTable xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLTitleMap</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// The approved translation of raw titles into standard roles.
+/// </summary>
+/// <remarks>
+/// The unique key is the title key, not the raw title, so two spellings that differ only in
+/// case or spaces cannot both be mapped, to different roles.
+/// </remarks>
+public class PRLTitleMap extends common
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>insert</Name>
+				<Source><![CDATA[
+    public void insert()
+    {
+        this.TitleKey = PRLTitleKey::normalize(this.RawTitle);
+
+        super();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>update</Name>
+				<Source><![CDATA[
+    public void update()
+    {
+        this.TitleKey = PRLTitleKey::normalize(this.RawTitle);
+
+        super();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>existForTitle</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Tells whether a raw title is in the map, whatever its case and spaces.
+    /// </summary>
+    /// <param name = "_rawTitle">The raw title.</param>
+    /// <returns>true if the title is mapped.</returns>
+    public static boolean existForTitle(PRLRawTitle _rawTitle)
+    {
+        PRLTitleMap titleMap;
+        PRLRawTitle titleKey = PRLTitleKey::normalize(_rawTitle);
+
+        select firstonly RecId from titleMap
+            where titleMap.TitleKey == titleKey;
+
+        return titleMap.RecId != 0;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+	<DeveloperDocumentation>@PRL:TableTitleMapDoc</DeveloperDocumentation>
+	<Label>@PRL:TableTitleMap</Label>
+	<TableGroup>Group</TableGroup>
+	<TitleField1>RawTitle</TitleField1>
+	<TitleField2>Role</TitleField2>
+	<ClusteredIndex>TitleKeyIdx</ClusteredIndex>
+	<PrimaryIndex>TitleKeyIdx</PrimaryIndex>
+	<ReplacementKey>TitleKeyIdx</ReplacementKey>
+	<DeleteActions />
+	<FieldGroups>
+		<AxTableFieldGroup>
+			<Name>AutoReport</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoLookup</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoIdentification</Name>
+			<AutoPopulate>Yes</AutoPopulate>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoSummary</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoBrowse</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>Mapping</Name>
+			<Label>@PRL:GroupMapping</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>RawTitle</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Role</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>Approval</Name>
+			<Label>@PRL:GroupApproval</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>ApprovedBy</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>ApprovedDateTime</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+	</FieldGroups>
+	<Fields>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>RawTitle</Name>
+			<ExtendedDataType>PRLRawTitle</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>TitleKey</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>PRLRawTitle</ExtendedDataType>
+			<Label>@PRL:TitleKey</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>Role</Name>
+			<ExtendedDataType>PRLRole</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>ApprovedBy</Name>
+			<ExtendedDataType>PRLApprovedBy</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldUtcDateTime">
+			<Name>ApprovedDateTime</Name>
+			<ExtendedDataType>PRLDecidedDateTime</ExtendedDataType>
+			<Label>@PRL:ApprovedDateTime</Label>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+	</Fields>
+	<FullTextIndexes />
+	<Indexes>
+		<AxTableIndex>
+			<Name>TitleKeyIdx</Name>
+			<AlternateKey>Yes</AlternateKey>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>TitleKey</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+	</Indexes>
+	<Mappings />
+	<Relations />
+	<StateMachines />
+</AxTable>

@@ -1,0 +1,16 @@
+/// <summary>
+/// The parameter of a decision on a title suggestion: the suggestion to accept or reject.
+/// </summary>
+[DataContractAttribute]
+public final class PRLSuggestionContract
+{
+    private PRLSuggestionId suggestionId;
+
+    [DataMemberAttribute('SuggestionId')]
+    public PRLSuggestionId parmSuggestionId(PRLSuggestionId _suggestionId = suggestionId)
+    {
+        suggestionId = _suggestionId;
+
+        return suggestionId;
+    }
+}

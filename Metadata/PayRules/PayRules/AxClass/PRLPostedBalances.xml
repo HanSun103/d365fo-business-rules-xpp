@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLPostedBalances</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// What D365 actually posted from the journal of a pay payRun.
+/// </summary>
+/// <remarks>
+/// This is the only reconciliation class that reads standard posted data. Amounts are in
+/// accounting currency with a debit positive, per main account and department, and are found
+/// through the journal number of the voucher.
+/// </remarks>
+public final class PRLPostedBalances
+{
+    private PRLRun              payRun;
+    private DimensionAttribute  departmentAttribute;
+    private OBMBalanceSet       posted;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>new</Name>
+				<Source><![CDATA[
+    protected void new()
+    {
+        posted = OBMBalanceSet::construct();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>newFromRun</Name>
+				<Source><![CDATA[
+    public static PRLPostedBalances newFromRun(PRLRun _run)
+    {
+        PRLPostedBalances postedBalances = new PRLPostedBalances();
+
+        postedBalances.init(_run);
+        postedBalances.readLedger();
+
+        return postedBalances;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>init</Name>
+				<Source><![CDATA[
+    private void init(PRLRun _run)
+    {
+        payRun              = _run;
+        departmentAttribute = DimensionAttribute::findByName(_run.DepartmentDimension);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>balances</Name>
+				<Source><![CDATA[
+    public OBMBalanceSet balances()
+    {
+        return posted;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>isJournalPosted</Name>
+				<Source><![CDATA[
+    public boolean isJournalPosted()
+    {
+        return LedgerJournalTable::find(payRun.JournalNum).Posted == NoYes::Yes;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>readLedger</Name>
+				<Source><![CDATA[
+    private void readLedger()
+    {
+        GeneralJournalAccountEntry  accountEntry;
+        GeneralJournalEntry         journalEntry;
+        LedgerEntryJournal          ledgerEntryJournal;
+        LedgerJournalId             journalNum = payRun.JournalNum;
+
+        while select sum(AccountingCurrencyAmount) from accountEntry
+            group by accountEntry.MainAccount, accountEntry.LedgerDimension
+            exists join journalEntry
+                where journalEntry.RecId  == accountEntry.GeneralJournalEntry
+                   && journalEntry.Ledger == Ledger::current()
+            exists join ledgerEntryJournal
+                where ledgerEntryJournal.RecId                        == journalEntry.LedgerEntryJournal
+                   && ledgerEntryJournal.JournalNumber                == journalNum
+                   && ledgerEntryJournal.LedgerJournalTableDataAreaId == curExt()
+        {
+            posted.add(
+                MainAccount::find(accountEntry.MainAccount).MainAccountId,
+                this.departmentOf(accountEntry.LedgerDimension),
+                accountEntry.AccountingCurrencyAmount);
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>departmentOf</Name>
+				<Source><![CDATA[
+    private DimensionValue departmentOf(LedgerDimensionAccount _ledgerDimension)
+    {
+        DimensionAttributeLevelValueAllView levelValue;
+
+        select firstonly DisplayValue from levelValue
+            where levelValue.ValueCombinationRecId == _ledgerDimension
+               && levelValue.DimensionAttribute    == departmentAttribute.RecId;
+
+        return levelValue.DisplayValue;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

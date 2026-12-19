@@ -1,0 +1,34 @@
+/// <summary>
+/// Collects the rule codes of one row or batch, in the order they are added.
+/// </summary>
+public final class OBMCodeList
+{
+    private const str Separator = ';';
+
+    private OBMRuleCodes codes;
+
+    /// <summary>
+    /// Adds a code when its rule applies. Callers add in code order, so the result is in code order.
+    /// </summary>
+    /// <param name = "_applies">Whether the rule fired.</param>
+    /// <param name = "_code">The rule code.</param>
+    public void addIf(boolean _applies, str _code)
+    {
+        if (!_applies)
+        {
+            return;
+        }
+
+        if (codes)
+        {
+            codes += Separator;
+        }
+
+        codes += _code;
+    }
+
+    public OBMRuleCodes joined()
+    {
+        return codes;
+    }
+}

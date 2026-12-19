@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLTitleRoles</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// The title map in memory: which standard role each raw title stands for.
+/// </summary>
+/// <remarks>
+/// The class holds entries only. <c>newFromTitleMap</c> is the one place that reads the table,
+/// so a run reads the map once and the rules can be tested with entries added by hand.
+/// </remarks>
+public final class PRLTitleRoles
+{
+    // Title key -> role.
+    private Map roles;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>new</Name>
+				<Source><![CDATA[
+    protected void new()
+    {
+        roles = new Map(Types::String, Types::String);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>construct</Name>
+				<Source><![CDATA[
+    public static PRLTitleRoles construct()
+    {
+        return new PRLTitleRoles();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>newFromTitleMap</Name>
+				<Source><![CDATA[
+    public static PRLTitleRoles newFromTitleMap()
+    {
+        PRLTitleRoles   titleRoles = PRLTitleRoles::construct();
+        PRLTitleMap     titleMap;
+
+        while select RawTitle, Role from titleMap
+        {
+            titleRoles.add(titleMap.RawTitle, titleMap.Role);
+        }
+
+        return titleRoles;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>add</Name>
+				<Source><![CDATA[
+    public void add(PRLRawTitle _rawTitle, PRLRole _role)
+    {
+        roles.insert(PRLTitleKey::normalize(_rawTitle), _role);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>role</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Finds the role of a raw title.
+    /// </summary>
+    /// <param name = "_rawTitle">The raw title, in any case and spacing.</param>
+    /// <returns>The role, or blank when the title is blank or not in the map.</returns>
+    public PRLRole role(PRLRawTitle _rawTitle)
+    {
+        str titleKey = PRLTitleKey::normalize(_rawTitle);
+
+        if (titleKey != '' && roles.exists(titleKey))
+        {
+            return roles.lookup(titleKey);
+        }
+
+        return '';
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

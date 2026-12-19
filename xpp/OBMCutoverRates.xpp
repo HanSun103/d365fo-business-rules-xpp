@@ -1,0 +1,87 @@
+/// <summary>
+/// The cutover rates of one batch, held in memory for the rules.
+/// </summary>
+public final class OBMCutoverRates
+{
+    private const real AccountingCurrencyRate = 1.0;
+
+    // Normalized currency code -> accounting currency per one unit.
+    private Map             rates;
+    private CurrencyCode    accountingCurrencyCode;
+
+    protected void new()
+    {
+        rates = new Map(Types::String, Types::Real);
+    }
+
+    public static OBMCutoverRates construct(CurrencyCode _accountingCurrency)
+    {
+        OBMCutoverRates cutoverRates = new OBMCutoverRates();
+
+        cutoverRates.setAccountingCurrency(_accountingCurrency);
+
+        return cutoverRates;
+    }
+
+    public static OBMCutoverRates newFromBatch(OBMBatchId _batchId, CurrencyCode _accountingCurrency)
+    {
+        OBMCutoverRates cutoverRates = OBMCutoverRates::construct(_accountingCurrency);
+        OBMCutoverRate  cutoverRate;
+
+        while select cutoverRate
+            where cutoverRate.BatchId == _batchId
+        {
+            cutoverRates.add(cutoverRate);
+        }
+
+        return cutoverRates;
+    }
+
+    private void setAccountingCurrency(CurrencyCode _accountingCurrency)
+    {
+        accountingCurrencyCode = _accountingCurrency;
+    }
+
+    public void add(OBMCutoverRate _cutoverRate)
+    {
+        rates.insert(OBMKey::normalize(_cutoverRate.CurrencyCode), _cutoverRate.Rate);
+    }
+
+    public CurrencyCode accountingCurrency()
+    {
+        return accountingCurrencyCode;
+    }
+
+    public boolean hasRate(CurrencyCode _currencyCode)
+    {
+        return this.isAccountingCurrency(_currencyCode) || rates.exists(OBMKey::normalize(_currencyCode));
+    }
+
+    /// <summary>
+    /// Gets the cutover rate of a currency.
+    /// </summary>
+    /// <param name = "_currencyCode">The currency.</param>
+    /// <returns>
+    /// Accounting currency per one unit. The accounting currency is always 1, whatever was loaded
+    /// for it. A currency with no rate returns zero: check <c>hasRate</c> first.
+    /// </returns>
+    public OBMRatePerUnit rate(CurrencyCode _currencyCode)
+    {
+        if (this.isAccountingCurrency(_currencyCode))
+        {
+            return AccountingCurrencyRate;
+        }
+
+        if (!this.hasRate(_currencyCode))
+        {
+            return 0.0;
+        }
+
+        return rates.lookup(OBMKey::normalize(_currencyCode));
+    }
+
+    private boolean isAccountingCurrency(CurrencyCode _currencyCode)
+    {
+        return OBMKey::normalize(_currencyCode) == OBMKey::normalize(accountingCurrencyCode);
+    }
+}

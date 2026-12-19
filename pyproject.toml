@@ -1,0 +1,20 @@
+[project]
+name = "obm-reference"
+version = "1.0.0"
+description = "Executable reference check for the D365 Finance opening balance migration rules"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["reference/obm_reference", "reference/pay_reference"]
+
+[tool.pytest.ini_options]
+testpaths = ["reference/tests"]
+addopts = "-q"

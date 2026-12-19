@@ -1,0 +1,111 @@
+/// <summary>
+/// Compares expected balances with posted balances, line by line.
+/// </summary>
+/// <remarks>
+/// The class only compares: it reads nothing, so it can be tested with balances built by hand.
+/// A difference is shown, never absorbed.
+/// </remarks>
+public final class OBMReconciler
+{
+    // [check, key, department, expected, actual, difference] per compared balance.
+    private List    reconLines;
+    private boolean anyDifference;
+
+    protected void new()
+    {
+        reconLines = new List(Types::Container);
+    }
+
+    public static OBMReconciler construct()
+    {
+        return new OBMReconciler();
+    }
+
+    /// <summary>
+    /// Compares the balances of one check in both directions.
+    /// </summary>
+    /// <param name = "_check">The check the balances belong to.</param>
+    /// <param name = "_expected">What the source rows say should be posted.</param>
+    /// <param name = "_actual">What was posted.</param>
+    public void compare(OBMReconCheck _check, OBMBalanceSet _expected, OBMBalanceSet _actual)
+    {
+        ListEnumerator  enumerator = _expected.entries().getEnumerator();
+        str             key;
+        DimensionValue  department;
+        AmountMST       amount;
+
+        while (enumerator.moveNext())
+        {
+            container expectedEntry = enumerator.current();
+
+            [key, department, amount] = expectedEntry;
+            this.addLine(_check, key, department, amount, _actual.amount(key, department));
+        }
+
+        // The other direction: something posted that nothing in the source rows explains.
+        enumerator = _actual.entries().getEnumerator();
+
+        while (enumerator.moveNext())
+        {
+            container actualEntry = enumerator.current();
+
+            [key, department, amount] = actualEntry;
+
+            if (!_expected.contains(key, department))
+            {
+                this.addLine(_check, key, department, 0.0, amount);
+            }
+        }
+    }
+
+    private void addLine(OBMReconCheck _check, str _key, DimensionValue _department, AmountMST _expected, AmountMST _actual)
+    {
+        AmountMST difference = OBMAmount::roundAmount(_actual - _expected);
+
+        if (difference != 0)
+        {
+            anyDifference = true;
+        }
+
+        reconLines.addEnd([_check, _key, _department, _expected, _actual, difference]);
+    }
+
+    /// <summary>
+    /// Lists every compared balance, with or without a difference.
+    /// </summary>
+    /// <returns>A list of [check, key, department, expected, actual, difference] containers.</returns>
+    public List lines()
+    {
+        return reconLines;
+    }
+
+    /// <summary>
+    /// Decides the status of a batch after a reconciliation run.
+    /// </summary>
+    /// <param name = "_current">The status before the run.</param>
+    /// <param name = "_allJournalsPosted">Whether every journal that was created is posted.</param>
+    /// <param name = "_hasDifferences">Whether any compared balance differs.</param>
+    /// <returns>
+    /// Reconciled when everything is posted and nothing differs. A batch that was reconciled and
+    /// no longer is goes back to journals created. Any other batch keeps its status.
+    /// </returns>
+    public static OBMBatchStatus statusAfterRun(OBMBatchStatus _current, boolean _allJournalsPosted, boolean _hasDifferences)
+    {
+        if (_allJournalsPosted && !_hasDifferences)
+        {
+            return OBMBatchStatus::Reconciled;
+        }
+
+        if (_current == OBMBatchStatus::Reconciled)
+        {
+            return OBMBatchStatus::JournalsCreated;
+        }
+
+        return _current;
+    }
+
+    public boolean hasDifferences()
+    {
+        return anyDifference;
+    }
+}

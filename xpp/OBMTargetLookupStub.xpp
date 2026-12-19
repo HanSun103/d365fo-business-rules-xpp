@@ -1,0 +1,104 @@
+/// <summary>
+/// A target lookup for tests: it knows exactly the customers, vendors, main accounts and
+/// departments it was given, and reads nothing from the company.
+/// </summary>
+public final class OBMTargetLookupStub extends OBMTargetLookup
+{
+    private Set customers;
+    private Set vendors;
+    private Set mainAccounts;
+    private Set departments;
+    // Party type and posting profile -> container of main accounts.
+    private Map summaryAccountsByProfile;
+
+    protected void new()
+    {
+        super();
+
+        customers    = new Set(Types::String);
+        vendors      = new Set(Types::String);
+        mainAccounts = new Set(Types::String);
+        departments  = new Set(Types::String);
+
+        summaryAccountsByProfile = new Map(Types::String, Types::Container);
+    }
+
+    public static OBMTargetLookupStub construct()
+    {
+        return new OBMTargetLookupStub();
+    }
+
+    public void addCustomers(container _accounts)
+    {
+        OBMTargetLookupStub::addAll(customers, _accounts);
+    }
+
+    public void addVendors(container _accounts)
+    {
+        OBMTargetLookupStub::addAll(vendors, _accounts);
+    }
+
+    public void addMainAccounts(container _mainAccounts)
+    {
+        OBMTargetLookupStub::addAll(mainAccounts, _mainAccounts);
+    }
+
+    public void addDepartments(container _departments)
+    {
+        OBMTargetLookupStub::addAll(departments, _departments);
+    }
+
+    public void setSummaryAccounts(OBMPartyType _partyType, PostingProfile _postingProfile, container _mainAccounts)
+    {
+        summaryAccountsByProfile.insert(OBMTargetLookupStub::profileKey(_partyType, _postingProfile), _mainAccounts);
+    }
+
+    public boolean customerExists(CustVendAC _account)
+    {
+        return customers.in(OBMKey::normalize(_account));
+    }
+
+    public boolean vendorExists(CustVendAC _account)
+    {
+        return vendors.in(OBMKey::normalize(_account));
+    }
+
+    public boolean mainAccountExists(MainAccountNum _mainAccount)
+    {
+        return mainAccounts.in(OBMKey::normalize(_mainAccount));
+    }
+
+    public boolean departmentIsActive(DimensionValue _department)
+    {
+        return departments.in(OBMKey::normalize(_department));
+    }
+
+    public container summaryAccounts(OBMPartyType _partyType, PostingProfile _postingProfile)
+    {
+        str key = OBMTargetLookupStub::profileKey(_partyType, _postingProfile);
+
+        if (!summaryAccountsByProfile.exists(key))
+        {
+            return conNull();
+        }
+
+        return summaryAccountsByProfile.lookup(key);
+    }
+
+    private static str profileKey(OBMPartyType _partyType, PostingProfile _postingProfile)
+    {
+        return OBMKey::compose(int2Str(enum2int(_partyType)), _postingProfile);
+    }
+
+    private static void addAll(Set _target, container _values)
+    {
+        int i;
+
+        for (i = 1; i <= conLen(_values); i++)
+        {
+            str value = conPeek(_values, i);
+
+            _target.add(OBMKey::normalize(value));
+        }
+    }
+}

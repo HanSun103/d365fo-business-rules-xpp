@@ -1,0 +1,26 @@
+/// <summary>
+/// The parameter of the three pay run operations: the run to work on.
+/// </summary>
+[DataContractAttribute]
+public final class PRLRunContract implements SysOperationValidatable
+{
+    private PRLRunId runId;
+
+    [DataMemberAttribute('RunId')]
+    public PRLRunId parmRunId(PRLRunId _runId = runId)
+    {
+        runId = _runId;
+
+        return runId;
+    }
+
+    public boolean validate()
+    {
+        if (!PRLRun::exist(runId))
+        {
+            return checkFailed(strFmt("@PRL:RunNotFound", runId));
+        }
+
+        return true;
+    }
+}

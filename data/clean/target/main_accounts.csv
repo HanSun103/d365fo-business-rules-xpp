@@ -1,0 +1,26 @@
+main_account,name
+110100,Bank - operating accounts
+120000,Accounts receivable - trade
+120500,Accounts receivable - other
+120900,Allowance for doubtful accounts
+130100,Inventory
+140000,Prepaid expenses
+145000,Deposits
+150000,Equipment
+150900,Accumulated depreciation - equipment
+190000,Suspense
+200000,Accounts payable - trade
+200500,Accounts payable - other
+210000,Accrued liabilities
+220000,GST/HST payable
+230000,Payroll liabilities
+250000,Bank loan
+300000,Share capital
+310000,Retained earnings
+400000,Product sales
+410000,Service revenue
+500000,Cost of goods sold
+600000,Salaries and wages
+999000,Migration clearing
+215000,Accrued wages payable
+610000,Hourly wages

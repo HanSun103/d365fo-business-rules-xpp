@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <BuildTasksDirectory Condition=" '$(BuildTasksDirectory)' == ''">$(MSBuildProgramFiles32)\MSBuild\Microsoft\Dynamics\AX</BuildTasksDirectory>
+    <Model>PayRulesTest</Model>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <OutputPath>bin</OutputPath>
+    <SchemaVersion>2.0</SchemaVersion>
+    <GenerateCrossReferences>True</GenerateCrossReferences>
+    <RunAppCheckerRules>False</RunAppCheckerRules>
+    <LogAppcheckerDiagsAsErrors>False</LogAppcheckerDiagsAsErrors>
+    <DeployOnline>False</DeployOnline>
+    <ProjectGuid>{1f6d9a3b-e4c2-4b7a-8d05-7a2e9c4b6f18}</ProjectGuid>
+    <Name>PayRulesTest</Name>
+    <RootNamespace>PayRulesTest</RootNamespace>
+    <StartupType>Class</StartupType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <Configuration>Debug</Configuration>
+    <DBSyncInBuild>True</DBSyncInBuild>
+    <GenerateFormAdaptors>False</GenerateFormAdaptors>
+    <Company>
+    </Company>
+    <Partition>initial</Partition>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DataEntityExpandParentChildRelations>False</DataEntityExpandParentChildRelations>
+    <DataEntityUseLabelTextAsFieldName>False</DataEntityUseLabelTextAsFieldName>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="AxClass\PRLDecisionPolicyTest">
+      <SubType>Content</SubType>
+      <Name>PRLDecisionPolicyTest</Name>
+      <Link>Classes\PRLDecisionPolicyTest</Link>
+    </Content>
+    <Content Include="AxClass\PRLJournalLineBuilderTest">
+      <SubType>Content</SubType>
+      <Name>PRLJournalLineBuilderTest</Name>
+      <Link>Classes\PRLJournalLineBuilderTest</Link>
+    </Content>
+    <Content Include="AxClass\PRLLineCalculatorTest">
+      <SubType>Content</SubType>
+      <Name>PRLLineCalculatorTest</Name>
+      <Link>Classes\PRLLineCalculatorTest</Link>
+    </Content>
+    <Content Include="AxClass\PRLPayRuleTest">
+      <SubType>Content</SubType>
+      <Name>PRLPayRuleTest</Name>
+      <Link>Classes\PRLPayRuleTest</Link>
+    </Content>
+    <Content Include="AxClass\PRLRuleMatcherTest">
+      <SubType>Content</SubType>
+      <Name>PRLRuleMatcherTest</Name>
+      <Link>Classes\PRLRuleMatcherTest</Link>
+    </Content>
+    <Content Include="AxClass\PRLRunCalculatorTest">
+      <SubType>Content</SubType>
+      <Name>PRLRunCalculatorTest</Name>
+      <Link>Classes\PRLRunCalculatorTest</Link>
+    </Content>
+    <Content Include="AxClass\PRLRunStatusTest">
+      <SubType>Content</SubType>
+      <Name>PRLRunStatusTest</Name>
+      <Link>Classes\PRLRunStatusTest</Link>
+    </Content>
+    <Content Include="AxClass\PRLSampleData">
+      <SubType>Content</SubType>
+      <Name>PRLSampleData</Name>
+      <Link>Classes\PRLSampleData</Link>
+    </Content>
+    <Content Include="AxClass\PRLSampleScenarioTest">
+      <SubType>Content</SubType>
+      <Name>PRLSampleScenarioTest</Name>
+      <Link>Classes\PRLSampleScenarioTest</Link>
+    </Content>
+    <Content Include="AxClass\PRLSuggestionTest">
+      <SubType>Content</SubType>
+      <Name>PRLSuggestionTest</Name>
+      <Link>Classes\PRLSuggestionTest</Link>
+    </Content>
+    <Content Include="AxClass\PRLTitleKeyTest">
+      <SubType>Content</SubType>
+      <Name>PRLTitleKeyTest</Name>
+      <Link>Classes\PRLTitleKeyTest</Link>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Classes" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.Common.targets" />
+  <Import Project="$(BuildTasksDirectory)\Microsoft.Dynamics.Framework.Tools.BuildTasks.17.0.targets" />
+</Project>

@@ -1,0 +1,216 @@
+/// <summary>
+/// What D365 actually posted from the journals of a batch.
+/// </summary>
+/// <remarks>
+/// This is the only reconciliation class that reads standard posted data. Amounts are in
+/// accounting currency with a debit positive. General ledger amounts are found through the
+/// journal number of each voucher, customer and vendor balances through the journal's vouchers.
+/// </remarks>
+public final class OBMPostedBalances
+{
+    private OBMBatch            batch;
+    private OBMAccountMapping   accountMapping;
+    private DimensionAttribute  departmentAttribute;
+    private OBMBalanceSet       mainAccounts;
+    private OBMBalanceSet       controlAccounts;
+    private OBMBalanceSet       clearing;
+    private OBMBalanceSet       customers;
+    private OBMBalanceSet       vendors;
+
+    protected void new()
+    {
+        mainAccounts    = OBMBalanceSet::construct();
+        controlAccounts = OBMBalanceSet::construct();
+        clearing        = OBMBalanceSet::construct();
+        customers       = OBMBalanceSet::construct();
+        vendors         = OBMBalanceSet::construct();
+    }
+
+    public static OBMPostedBalances newFromBatch(OBMBatch _batch, OBMAccountMapping _accountMapping)
+    {
+        OBMPostedBalances posted = new OBMPostedBalances();
+
+        posted.init(_batch, _accountMapping);
+        posted.readPosted();
+
+        return posted;
+    }
+
+    private void init(OBMBatch _batch, OBMAccountMapping _accountMapping)
+    {
+        batch               = _batch;
+        accountMapping      = _accountMapping;
+        departmentAttribute = DimensionAttribute::findByName(_batch.DepartmentDimension);
+    }
+
+    private void readPosted()
+    {
+        // All three journals hit the general ledger. Only two of them have a subledger.
+        this.readLedger(batch.LedgerJournalNum);
+        this.readLedger(batch.CustJournalNum);
+        this.readLedger(batch.VendJournalNum);
+        this.readCustomers(batch.CustJournalNum);
+        this.readVendors(batch.VendJournalNum);
+    }
+
+    /// <summary>
+    /// Gets the posted balances of one reconciliation check.
+    /// </summary>
+    /// <param name = "_check">The check.</param>
+    /// <returns>The posted balances.</returns>
+    public OBMBalanceSet balances(OBMReconCheck _check)
+    {
+        switch (_check)
+        {
+            case OBMReconCheck::MainAccount:
+                return mainAccounts;
+
+            case OBMReconCheck::Control:
+                return controlAccounts;
+
+            case OBMReconCheck::Clearing:
+                return clearing;
+
+            case OBMReconCheck::Customer:
+                return customers;
+
+            case OBMReconCheck::Vendor:
+                return vendors;
+        }
+
+        throw error(Error::wrongUseOfFunction(funcName()));
+    }
+
+    /// <summary>
+    /// Tells whether every journal that was created for the batch is posted.
+    /// </summary>
+    /// <returns>true if no created journal is left unposted.</returns>
+    public boolean allJournalsPosted()
+    {
+        return this.isPostedOrNotCreated(batch.LedgerJournalNum)
+            && this.isPostedOrNotCreated(batch.CustJournalNum)
+            && this.isPostedOrNotCreated(batch.VendJournalNum);
+    }
+
+    private boolean isPostedOrNotCreated(LedgerJournalId _journalNum)
+    {
+        // A journal that would have had no lines was never created, so there is nothing to post.
+        if (!_journalNum)
+        {
+            return true;
+        }
+
+        return LedgerJournalTable::find(_journalNum).Posted == NoYes::Yes;
+    }
+
+    /// <summary>
+    /// Adds the general ledger amounts posted from one journal.
+    /// </summary>
+    /// <param name = "_journalNum">The journal number, or blank when the journal was not created.</param>
+    private void readLedger(LedgerJournalId _journalNum)
+    {
+        GeneralJournalAccountEntry  accountEntry;
+        GeneralJournalEntry         journalEntry;
+        LedgerEntryJournal          ledgerEntryJournal;
+
+        if (!_journalNum)
+        {
+            return;
+        }
+
+        while select sum(AccountingCurrencyAmount) from accountEntry
+            group by accountEntry.MainAccount, accountEntry.LedgerDimension
+            exists join journalEntry
+                where journalEntry.RecId  == accountEntry.GeneralJournalEntry
+                   && journalEntry.Ledger == Ledger::current()
+            exists join ledgerEntryJournal
+                where ledgerEntryJournal.RecId                        == journalEntry.LedgerEntryJournal
+                   && ledgerEntryJournal.JournalNumber                == _journalNum
+                   && ledgerEntryJournal.LedgerJournalTableDataAreaId == curExt()
+        {
+            this.addLedgerAmount(
+                MainAccount::find(accountEntry.MainAccount).MainAccountId,
+                accountEntry.LedgerDimension,
+                accountEntry.AccountingCurrencyAmount);
+        }
+    }
+
+    /// <summary>
+    /// Files a posted amount under the check that owns its main account.
+    /// </summary>
+    /// <remarks>
+    /// The clearing and control accounts are kept without department, because a customer or
+    /// vendor can bring its own default dimensions to those postings.
+    /// </remarks>
+    private void addLedgerAmount(MainAccountNum _mainAccount, LedgerDimensionAccount _ledgerDimension, AmountMST _amount)
+    {
+        if (OBMKey::normalize(_mainAccount) == OBMKey::normalize(batch.ClearingMainAccount))
+        {
+            clearing.add(_mainAccount, '', _amount);
+        }
+        else if (accountMapping.isControlAccount(_mainAccount))
+        {
+            controlAccounts.add(_mainAccount, '', _amount);
+        }
+        else
+        {
+            mainAccounts.add(_mainAccount, this.departmentOf(_ledgerDimension), _amount);
+        }
+    }
+
+    private DimensionValue departmentOf(LedgerDimensionAccount _ledgerDimension)
+    {
+        DimensionAttributeLevelValueAllView levelValue;
+
+        select firstonly DisplayValue from levelValue
+            where levelValue.ValueCombinationRecId == _ledgerDimension
+               && levelValue.DimensionAttribute    == departmentAttribute.RecId;
+
+        return levelValue.DisplayValue;
+    }
+
+    private void readCustomers(LedgerJournalId _journalNum)
+    {
+        CustTrans           custTrans;
+        LedgerJournalTrans  journalTrans;
+
+        if (!_journalNum)
+        {
+            return;
+        }
+
+        // Each open item has its own voucher, so the vouchers of the journal find its transactions.
+        while select sum(AmountMST) from custTrans
+            group by custTrans.AccountNum
+            exists join journalTrans
+                where journalTrans.JournalNum  == _journalNum
+                   && journalTrans.AccountType == LedgerJournalACType::Cust
+                   && journalTrans.Voucher     == custTrans.Voucher
+                   && journalTrans.TransDate   == custTrans.TransDate
+        {
+            customers.add(custTrans.AccountNum, '', custTrans.AmountMST);
+        }
+    }
+
+    private void readVendors(LedgerJournalId _journalNum)
+    {
+        VendTrans           vendTrans;
+        LedgerJournalTrans  journalTrans;
+
+        if (!_journalNum)
+        {
+            return;
+        }
+
+        while select sum(AmountMST) from vendTrans
+            group by vendTrans.AccountNum
+            exists join journalTrans
+                where journalTrans.JournalNum  == _journalNum
+                   && journalTrans.AccountType == LedgerJournalACType::Vend
+                   && journalTrans.Voucher     == vendTrans.Voucher
+                   && journalTrans.TransDate   == vendTrans.TransDate
+        {
+            vendors.add(vendTrans.AccountNum, '', vendTrans.AmountMST);
+        }
+    }
+}

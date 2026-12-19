@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxTable xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMOpenItem</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// The open customer and vendor invoices and credit notes on the cutover date.
+/// </summary>
+/// <remarks>
+/// A positive amount increases what is owed, for both party types: the customer owes us,
+/// or we owe the vendor. A credit note is negative.
+/// </remarks>
+public class OBMOpenItem extends common
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>insert</Name>
+				<Source><![CDATA[
+    public void insert()
+    {
+        ttsbegin;
+        OBMBatch::checkRowsCanChange(this.BatchId);
+        this.checkSource();
+        this.clearValidation();
+        super();
+        ttscommit;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>update</Name>
+				<Source><![CDATA[
+    public void update()
+    {
+        ttsbegin;
+        // The row may be moving between batches, so both must still be open.
+        OBMBatch::checkRowsCanChange(this.orig().BatchId);
+        OBMBatch::checkRowsCanChange(this.BatchId);
+
+        if (this.sourceFieldsChanged())
+        {
+            this.checkSource();
+            this.clearValidation();
+        }
+
+        super();
+        ttscommit;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>delete</Name>
+				<Source><![CDATA[
+    public void delete()
+    {
+        ttsbegin;
+        OBMBatch::checkRowsCanChange(this.BatchId);
+        super();
+        ttscommit;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>checkSource</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Refuses a row that no rule could judge: a missing date, or an amount with more than two decimals.
+    /// </summary>
+    private void checkSource()
+    {
+        if (this.InvoiceDate == dateNull() || this.DueDate == dateNull())
+        {
+            throw error(strFmt("@OBM:OpenItemDatesRequired", this.BatchId, this.LineNum));
+        }
+
+        if (OBMAmount::roundAmount(this.AmountCur) != this.AmountCur || OBMAmount::roundAmount(this.AmountMST) != this.AmountMST)
+        {
+            throw error(strFmt("@OBM:AmountDecimals", this.BatchId, this.LineNum));
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>clearValidation</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Drops the validation result, so a new or changed row never shows a status it did not earn.
+    /// </summary>
+    private void clearValidation()
+    {
+        this.RowStatus = OBMRowStatus::NotValidated;
+        this.RuleCodes = '';
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>sourceFieldsChanged</Name>
+				<Source><![CDATA[
+    private boolean sourceFieldsChanged()
+    {
+        OBMOpenItem original = this.orig();
+
+        return this.BatchId      != original.BatchId
+            || this.PartyType    != original.PartyType
+            || this.PartyAccount != original.PartyAccount
+            || this.InvoiceId    != original.InvoiceId
+            || this.InvoiceDate  != original.InvoiceDate
+            || this.DueDate      != original.DueDate
+            || this.CurrencyCode != original.CurrencyCode
+            || this.AmountCur    != original.AmountCur
+            || this.AmountMST    != original.AmountMST;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>find</Name>
+				<Source><![CDATA[
+    public static OBMOpenItem find(OBMBatchId _batchId, OBMLineNumber _lineNum, boolean _forUpdate = false)
+    {
+        OBMOpenItem openItem;
+
+        openItem.selectForUpdate(_forUpdate);
+
+        select firstonly openItem
+            where openItem.BatchId == _batchId
+               && openItem.LineNum == _lineNum;
+
+        return openItem;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+	<DeveloperDocumentation>@OBM:TableOpenItemDoc</DeveloperDocumentation>
+	<Label>@OBM:TableOpenItem</Label>
+	<TableGroup>WorksheetLine</TableGroup>
+	<TitleField1>PartyAccount</TitleField1>
+	<TitleField2>InvoiceId</TitleField2>
+	<ClusteredIndex>BatchLineIdx</ClusteredIndex>
+	<PrimaryIndex>BatchLineIdx</PrimaryIndex>
+	<ReplacementKey>BatchLineIdx</ReplacementKey>
+	<DeleteActions />
+	<FieldGroups>
+		<AxTableFieldGroup>
+			<Name>AutoReport</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoLookup</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoIdentification</Name>
+			<AutoPopulate>Yes</AutoPopulate>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoSummary</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoBrowse</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>Source</Name>
+			<Label>@OBM:GroupLegacyData</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>LineNum</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>PartyType</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>PartyAccount</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>InvoiceId</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>InvoiceDate</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>DueDate</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>CurrencyCode</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>AmountCur</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>AmountMST</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>Validation</Name>
+			<Label>@OBM:GroupValidation</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>RowStatus</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>RuleCodes</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+	</FieldGroups>
+	<Fields>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>BatchId</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>OBMBatchId</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>LineNum</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>OBMLineNumber</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldEnum">
+			<Name>PartyType</Name>
+			<EnumType>OBMPartyType</EnumType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>PartyAccount</Name>
+			<ExtendedDataType>CustVendAC</ExtendedDataType>
+			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
+			<Label>@OBM:PartyAccount</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>InvoiceId</Name>
+			<ExtendedDataType>InvoiceId</ExtendedDataType>
+			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldDate">
+			<Name>InvoiceDate</Name>
+			<ExtendedDataType>InvoiceDate</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldDate">
+			<Name>DueDate</Name>
+			<ExtendedDataType>DueDate</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>CurrencyCode</Name>
+			<ExtendedDataType>CurrencyCode</ExtendedDataType>
+			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>AmountCur</Name>
+			<ExtendedDataType>AmountCur</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>AmountMST</Name>
+			<ExtendedDataType>AmountMST</ExtendedDataType>
+			<Label>@OBM:AmountAccounting</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldEnum">
+			<Name>RowStatus</Name>
+			<AllowEdit>No</AllowEdit>
+			<EnumType>OBMRowStatus</EnumType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>RuleCodes</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>OBMRuleCodes</ExtendedDataType>
+		</AxTableField>
+	</Fields>
+	<FullTextIndexes />
+	<Indexes>
+		<AxTableIndex>
+			<Name>BatchLineIdx</Name>
+			<AlternateKey>Yes</AlternateKey>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>BatchId</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>LineNum</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+		<AxTableIndex>
+			<Name>PartyInvoiceIdx</Name>
+			<AllowDuplicates>Yes</AllowDuplicates>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>BatchId</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>PartyType</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>PartyAccount</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>InvoiceId</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+	</Indexes>
+	<Mappings />
+	<Relations>
+		<AxTableRelation>
+			<Name>OBMBatch</Name>
+			<Cardinality>ZeroMore</Cardinality>
+			<OnDelete>Cascade</OnDelete>
+			<RelatedTable>OBMBatch</RelatedTable>
+			<RelatedTableCardinality>ExactlyOne</RelatedTableCardinality>
+			<RelationshipType>Composition</RelationshipType>
+			<Constraints>
+				<AxTableRelationConstraint xmlns=""
+					i:type="AxTableRelationConstraintField">
+					<Name>BatchId</Name>
+					<Field>BatchId</Field>
+					<RelatedField>BatchId</RelatedField>
+				</AxTableRelationConstraint>
+			</Constraints>
+		</AxTableRelation>
+	</Relations>
+	<StateMachines />
+</AxTable>

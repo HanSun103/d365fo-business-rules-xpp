@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMLedgerLineBuilder</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Turns the valid trial balance rows into the lines of the ledger journal.
+/// </summary>
+/// <remarks>
+/// The class works on row buffers only. <c>newFromBatch</c> is the one place that reads the rows
+/// of a batch, so journal creation and reconciliation are certain to use the same lines.
+/// </remarks>
+public final class OBMLedgerLineBuilder
+{
+    private OBMAccountMapping   accountMapping;
+    private MainAccountNum      clearingAccount;
+    private OBMBalanceSet       balances;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>new</Name>
+				<Source><![CDATA[
+    protected void new()
+    {
+        balances = OBMBalanceSet::construct();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>construct</Name>
+				<Source><![CDATA[
+    public static OBMLedgerLineBuilder construct(OBMAccountMapping _accountMapping, MainAccountNum _clearingAccount)
+    {
+        OBMLedgerLineBuilder builder = new OBMLedgerLineBuilder();
+
+        builder.init(_accountMapping, _clearingAccount);
+
+        return builder;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>newFromBatch</Name>
+				<Source><![CDATA[
+    public static OBMLedgerLineBuilder newFromBatch(OBMBatch _batch, OBMAccountMapping _accountMapping)
+    {
+        OBMLedgerLineBuilder    builder = OBMLedgerLineBuilder::construct(_accountMapping, _batch.ClearingMainAccount);
+        OBMTrialBalance         trialBalance;
+
+        while select trialBalance
+            where trialBalance.BatchId   == _batch.BatchId
+               && trialBalance.RowStatus == OBMRowStatus::Valid
+        {
+            builder.add(trialBalance);
+        }
+
+        return builder;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>init</Name>
+				<Source><![CDATA[
+    private void init(OBMAccountMapping _accountMapping, MainAccountNum _clearingAccount)
+    {
+        accountMapping  = _accountMapping;
+        clearingAccount = _clearingAccount;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>add</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Adds a trial balance row to its group. A row that is not valid is ignored.
+    /// </summary>
+    /// <param name = "_row">A validated trial balance row.</param>
+    public void add(OBMTrialBalance _row)
+    {
+        if (_row.RowStatus != OBMRowStatus::Valid)
+        {
+            return;
+        }
+
+        balances.add(this.targetMainAccount(_row), this.targetDepartment(_row), _row.DebitAmount - _row.CreditAmount);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>targetMainAccount</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Finds the main account a row's balance goes to.
+    /// </summary>
+    /// <param name = "_row">A trial balance row.</param>
+    /// <returns>
+    /// The clearing account for a control account, because the control account itself is built
+    /// by the customer and vendor journals. Otherwise the mapped main account.
+    /// </returns>
+    public MainAccountNum targetMainAccount(OBMTrialBalance _row)
+    {
+        if (OBMAccountMapping::isControl(accountMapping.treatment(_row.LegacyAccount)))
+        {
+            return clearingAccount;
+        }
+
+        return accountMapping.mainAccount(_row.LegacyAccount);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>targetDepartment</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Finds the department a row's balance keeps. Only an ordinary balance sheet account keeps it.
+    /// </summary>
+    /// <param name = "_row">A trial balance row.</param>
+    /// <returns>The department, or blank.</returns>
+    public DimensionValue targetDepartment(OBMTrialBalance _row)
+    {
+        if (accountMapping.treatment(_row.LegacyAccount) == OBMTreatment::Ledger)
+        {
+            return _row.Department;
+        }
+
+        return '';
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>lines</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Lists the journal lines: one per main account and department whose balance is not zero.
+    /// </summary>
+    /// <returns>A list of [main account, department, debit, credit] containers, ordered by main account and department.</returns>
+    public List lines()
+    {
+        List            result     = new List(Types::Container);
+        ListEnumerator  enumerator = balances.entries().getEnumerator();
+        MainAccountNum  mainAccount;
+        DimensionValue  department;
+        AmountMST       balance;
+
+        while (enumerator.moveNext())
+        {
+            container entry = enumerator.current();
+
+            [mainAccount, department, balance] = entry;
+
+            if (balance != 0)
+            {
+                result.addEnd([mainAccount, department, OBMAmount::debitPart(balance), OBMAmount::creditPart(balance)]);
+            }
+        }
+
+        return result;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

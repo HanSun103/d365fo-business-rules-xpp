@@ -1,0 +1,45 @@
+/// <summary>
+/// Creates the pay journal of a pay run. The journal is not posted.
+/// </summary>
+public class PRLJournalService extends SysOperationServiceBase
+{
+
+    /// <summary>
+    /// Calculates the run again and creates its journal, all or nothing.
+    /// </summary>
+    /// <param name = "_contract">The run to journalize.</param>
+    /// <remarks>
+    /// Everything runs in one transaction that starts by locking the run. A second request waits
+    /// for the first and then finds the journal. A title, rule, line or approved amount changed
+    /// since the last calculation is calculated again here, and a decision whose case changed
+    /// lapses here, before anything is written. Nothing is caught inside the transaction: any
+    /// error must roll back the journal, and with it the calculation.
+    /// </remarks>
+    public void createJournal(PRLRunContract _contract)
+    {
+        PRLRun  run;
+        int     openLines;
+
+        ttsbegin;
+
+        run = PRLRun::findLocked(_contract.parmRunId());
+
+        if (run.hasJournal())
+        {
+            throw error(strFmt("@PRL:JournalAlreadyCreated", run.RunId));
+        }
+
+        openLines = PRLRunCalculator::construct(run).run();
+
+        if (openLines > 0)
+        {
+            throw error(strFmt("@PRL:JournalRefused", run.RunId, openLines));
+        }
+
+        PRLJournalCreator::construct(run, Ledger::accountingCurrency()).run();
+
+        ttscommit;
+
+        info(strFmt("@PRL:JournalCreated", run.RunId, run.JournalNum));
+    }
+}

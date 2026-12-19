@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMAmount</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Amount arithmetic shared by every rule, so that rounding is defined in one place.
+/// </summary>
+public final class OBMAmount
+{
+    private const real Precision = 0.01;
+    private const real StandardRateUnits = 100.0;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>roundAmount</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Rounds to two decimals, half away from zero.
+    /// </summary>
+    /// <param name = "_amount">The amount to round.</param>
+    /// <returns>The rounded amount.</returns>
+    public static AmountMST roundAmount(real _amount)
+    {
+        return round(_amount, Precision);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>toAccounting</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Converts an amount to accounting currency at a cutover rate.
+    /// </summary>
+    /// <param name = "_amountCur">The amount in its own currency.</param>
+    /// <param name = "_rate">Accounting currency per one unit of the currency.</param>
+    /// <returns>The rounded amount in accounting currency.</returns>
+    public static AmountMST toAccounting(AmountCur _amountCur, OBMRatePerUnit _rate)
+    {
+        return OBMAmount::roundAmount(_amountCur * _rate);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>isEqual</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Compares two amounts at two decimals. There is no tolerance: one cent is a difference.
+    /// </summary>
+    /// <param name = "_left">The first amount.</param>
+    /// <param name = "_right">The second amount.</param>
+    /// <returns>true if the amounts are equal at two decimals.</returns>
+    public static boolean isEqual(real _left, real _right)
+    {
+        return OBMAmount::roundAmount(_left) == OBMAmount::roundAmount(_right);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>debitPart</Name>
+				<Source><![CDATA[
+    public static real debitPart(real _debitPositive)
+    {
+        if (_debitPositive > 0)
+        {
+            return _debitPositive;
+        }
+
+        return 0.0;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>creditPart</Name>
+				<Source><![CDATA[
+    public static real creditPart(real _debitPositive)
+    {
+        if (_debitPositive < 0)
+        {
+            return -_debitPositive;
+        }
+
+        return 0.0;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>toStandardExchRate</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Converts a cutover rate to the form journal lines store.
+    /// </summary>
+    /// <param name = "_rate">Accounting currency per one unit of the currency.</param>
+    /// <returns>The rate per 100 units, as D365 stores exchange rates.</returns>
+    public static ExchRate toStandardExchRate(OBMRatePerUnit _rate)
+    {
+        return _rate * StandardRateUnits;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

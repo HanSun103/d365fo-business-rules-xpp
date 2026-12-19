@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLDecisionPolicy</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// The rules for decisions by a person: who may approve which line, when a decision still
+/// counts, and which title suggestions can be accepted or rejected.
+/// </summary>
+/// <remarks>
+/// The class reads nothing and knows no current user: callers pass in who is deciding. Security
+/// privileges decide who can start a decision at all. The rules here hold for everyone,
+/// whatever their roles. A refusal is returned as text, blank meaning allowed, so the service
+/// can show it and a test can tell which rule refused.
+/// </remarks>
+public final class PRLDecisionPolicy
+{
+    private const str DuplicateEmployeeCode = 'P02';
+    private const str UnmatchedApprovedCode = 'P09';
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>approvalRefusal</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Finds the reason why an amount cannot be approved once for a line.
+    /// </summary>
+    /// <param name = "_line">The pay line as last calculated.</param>
+    /// <param name = "_runCreatedBy">The user who created the pay run.</param>
+    /// <param name = "_decidedBy">The user who wants to approve.</param>
+    /// <param name = "_amount">The amount to pay.</param>
+    /// <param name = "_reason">The reason given.</param>
+    /// <returns>The first reason for refusal, or blank when the approval is allowed.</returns>
+    public static str approvalRefusal(
+        PRLPayLine  _line,
+        UserId      _runCreatedBy,
+        UserId      _decidedBy,
+        AmountMST   _amount,
+        PRLReason   _reason)
+    {
+        if (_line.Status != PRLLineStatus::Open)
+        {
+            return "@PRL:DecisionLineNotOpen";
+        }
+
+        if (PRLDecisionPolicy::sourceMustBeFixed(_line.RuleCodes))
+        {
+            return "@PRL:DecisionSourceMustBeFixed";
+        }
+
+        if (OBMKey::normalize(_decidedBy) == OBMKey::normalize(_runCreatedBy))
+        {
+            return "@PRL:DecisionByCreator";
+        }
+
+        if (strLTrim(_reason) == '')
+        {
+            return "@PRL:DecisionReasonRequired";
+        }
+
+        if (_amount < 0)
+        {
+            return "@PRL:DecisionAmountNegative";
+        }
+
+        return '';
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>sourceMustBeFixed</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Tells whether the codes of a line rule out an approval.
+    /// </summary>
+    /// <param name = "_codes">The codes of the line.</param>
+    /// <returns>
+    /// true for a duplicate employee and for approved pay without an employee: it is unclear who
+    /// would be paid, so only fixing the source closes the line.
+    /// </returns>
+    public static boolean sourceMustBeFixed(OBMRuleCodes _codes)
+    {
+        return strScan(_codes, DuplicateEmployeeCode, 1, strLen(_codes)) > 0
+            || strScan(_codes, UnmatchedApprovedCode, 1, strLen(_codes)) > 0;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>stillApplies</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Tells whether a decision still counts for a line after a calculation.
+    /// </summary>
+    /// <param name = "_decision">The decision, with the case the person saw.</param>
+    /// <param name = "_line">The line as just calculated.</param>
+    /// <returns>
+    /// true if the employee, raw title, level, department, hours, codes, calculated pay and
+    /// approved pay are all as the person saw them. Anything else is a new case that nobody has
+    /// decided on, even when the amounts happen to be the same.
+    /// </returns>
+    /// <remarks>
+    /// Titles and codes are compared as everywhere else: a title without regard to case and
+    /// extra spaces, a code without regard to case.
+    /// </remarks>
+    public static boolean stillApplies(PRLDecision _decision, PRLPayLine _line)
+    {
+        return _decision.Status == PRLDecisionStatus::Current
+            && _line.RuleCodes  != ''
+            && OBMKey::normalize(_decision.EmployeeId) == OBMKey::normalize(_line.EmployeeId)
+            && PRLTitleKey::normalize(_decision.RawTitle) == PRLTitleKey::normalize(_line.RawTitle)
+            && OBMKey::normalize(_decision.Level) == OBMKey::normalize(_line.Level)
+            && OBMKey::normalize(_decision.Department) == OBMKey::normalize(_line.Department)
+            && _decision.Hours == _line.Hours
+            && _decision.RuleCodes == _line.RuleCodes
+            && OBMAmount::isEqual(_decision.CalculatedAmount, _line.CalculatedAmount)
+            && OBMAmount::isEqual(_decision.ApprovedAmount, _line.ApprovedAmount);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>acceptRefusal</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Finds the reason why a title suggestion cannot be accepted.
+    /// </summary>
+    /// <param name = "_suggestion">The suggestion.</param>
+    /// <param name = "_titleIsMapped">Whether the raw title is already in the title map.</param>
+    /// <returns>The first reason for refusal, or blank when the suggestion can be accepted.</returns>
+    public static str acceptRefusal(PRLTitleSuggestion _suggestion, boolean _titleIsMapped)
+    {
+        if (_suggestion.Status != PRLSuggestionStatus::Pending)
+        {
+            return "@PRL:SuggestionAlreadyDecided";
+        }
+
+        if (_suggestion.SuggestedRole == '')
+        {
+            return "@PRL:SuggestionWithoutRole";
+        }
+
+        if (PRLTitleKey::normalize(_suggestion.RawTitle) == '')
+        {
+            return "@PRL:SuggestionWithoutTitle";
+        }
+
+        if (_titleIsMapped)
+        {
+            return "@PRL:SuggestionTitleMapped";
+        }
+
+        return '';
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>rejectRefusal</Name>
+				<Source><![CDATA[
+    public static str rejectRefusal(PRLTitleSuggestion _suggestion)
+    {
+        if (_suggestion.Status != PRLSuggestionStatus::Pending)
+        {
+            return "@PRL:SuggestionAlreadyDecided";
+        }
+
+        return '';
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

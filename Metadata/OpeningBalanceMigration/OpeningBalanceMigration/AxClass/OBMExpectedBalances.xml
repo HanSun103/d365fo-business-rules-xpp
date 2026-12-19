@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMExpectedBalances</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// What should be in D365 after posting, worked out from the source rows of a batch.
+/// </summary>
+/// <remarks>
+/// Amounts are in accounting currency with a debit positive. The class works on row buffers;
+/// <c>newFromBatch</c> reads the rows of a batch.
+/// </remarks>
+public final class OBMExpectedBalances
+{
+    private OBMAccountMapping       accountMapping;
+    private MainAccountNum          clearingAccount;
+    private OBMLedgerLineBuilder    lineBuilder;
+    private OBMBalanceSet           customers;
+    private OBMBalanceSet           vendors;
+    private AmountMST               customerTotal;
+    private AmountMST               vendorTotal;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>new</Name>
+				<Source><![CDATA[
+    protected void new()
+    {
+        customers = OBMBalanceSet::construct();
+        vendors   = OBMBalanceSet::construct();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>construct</Name>
+				<Source><![CDATA[
+    public static OBMExpectedBalances construct(OBMAccountMapping _accountMapping, MainAccountNum _clearingAccount)
+    {
+        OBMExpectedBalances expected = new OBMExpectedBalances();
+
+        expected.init(_accountMapping, _clearingAccount);
+
+        return expected;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>newFromBatch</Name>
+				<Source><![CDATA[
+    public static OBMExpectedBalances newFromBatch(OBMBatch _batch, OBMAccountMapping _accountMapping)
+    {
+        OBMExpectedBalances expected = OBMExpectedBalances::construct(_accountMapping, _batch.ClearingMainAccount);
+        OBMTrialBalance     trialBalance;
+        OBMOpenItem         openItem;
+
+        while select trialBalance
+            where trialBalance.BatchId   == _batch.BatchId
+               && trialBalance.RowStatus == OBMRowStatus::Valid
+        {
+            expected.addTrialBalanceRow(trialBalance);
+        }
+
+        while select openItem
+            where openItem.BatchId   == _batch.BatchId
+               && openItem.RowStatus == OBMRowStatus::Valid
+        {
+            expected.addOpenItemRow(openItem);
+        }
+
+        return expected;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>init</Name>
+				<Source><![CDATA[
+    private void init(OBMAccountMapping _accountMapping, MainAccountNum _clearingAccount)
+    {
+        accountMapping  = _accountMapping;
+        clearingAccount = _clearingAccount;
+        lineBuilder     = OBMLedgerLineBuilder::construct(_accountMapping, _clearingAccount);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>addTrialBalanceRow</Name>
+				<Source><![CDATA[
+    public void addTrialBalanceRow(OBMTrialBalance _row)
+    {
+        lineBuilder.add(_row);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>addOpenItemRow</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Adds an open item to the balance of its party. A row that is not valid is ignored.
+    /// </summary>
+    /// <param name = "_row">A validated open item row.</param>
+    public void addOpenItemRow(OBMOpenItem _row)
+    {
+        if (_row.RowStatus != OBMRowStatus::Valid)
+        {
+            return;
+        }
+
+        if (_row.PartyType == OBMPartyType::Customer)
+        {
+            customers.add(_row.PartyAccount, '', _row.AmountMST);
+            customerTotal += _row.AmountMST;
+        }
+        else
+        {
+            // A positive vendor item is owed by us: a credit, so negative with a debit positive.
+            vendors.add(_row.PartyAccount, '', -_row.AmountMST);
+            vendorTotal -= _row.AmountMST;
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>balances</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Gets the expected balances of one reconciliation check.
+    /// </summary>
+    /// <param name = "_check">The check.</param>
+    /// <returns>The expected balances.</returns>
+    public OBMBalanceSet balances(OBMReconCheck _check)
+    {
+        switch (_check)
+        {
+            case OBMReconCheck::MainAccount:
+                return this.mainAccountBalances();
+
+            case OBMReconCheck::Control:
+                return this.controlBalances();
+
+            case OBMReconCheck::Clearing:
+                return this.clearingBalances();
+
+            case OBMReconCheck::Customer:
+                return customers;
+
+            case OBMReconCheck::Vendor:
+                return vendors;
+        }
+
+        throw error(Error::wrongUseOfFunction(funcName()));
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>mainAccountBalances</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// The groups of the ledger journal, without the clearing account.
+    /// </summary>
+    private OBMBalanceSet mainAccountBalances()
+    {
+        OBMBalanceSet   result     = OBMBalanceSet::construct();
+        ListEnumerator  enumerator = lineBuilder.lines().getEnumerator();
+        MainAccountNum  mainAccount;
+        DimensionValue  department;
+        AmountMST       debit;
+        AmountMST       credit;
+
+        while (enumerator.moveNext())
+        {
+            container line = enumerator.current();
+
+            [mainAccount, department, debit, credit] = line;
+
+            if (OBMKey::normalize(mainAccount) != OBMKey::normalize(clearingAccount))
+            {
+                result.add(mainAccount, department, debit - credit);
+            }
+        }
+
+        return result;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>controlBalances</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// The control accounts, which only the customer and vendor journals build.
+    /// </summary>
+    /// <remarks>
+    /// A batch that passed validation maps one main account per control treatment, so all
+    /// customer items are expected on one account and all vendor items on one account.
+    /// </remarks>
+    private OBMBalanceSet controlBalances()
+    {
+        OBMBalanceSet result = OBMBalanceSet::construct();
+
+        this.addControlBalance(result, OBMTreatment::CustomerControl, customerTotal);
+        this.addControlBalance(result, OBMTreatment::VendorControl, vendorTotal);
+
+        return result;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>addControlBalance</Name>
+				<Source><![CDATA[
+    private void addControlBalance(OBMBalanceSet _result, OBMTreatment _treatment, AmountMST _total)
+    {
+        MainAccountNum controlAccount = accountMapping.controlAccount(_treatment);
+
+        // With no control account in the map there is nothing to expect, unless open items exist anyway.
+        if (controlAccount != '' || _total != 0)
+        {
+            _result.add(controlAccount, '', _total);
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>clearingBalances</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// The clearing account, which ends at zero only if subledger and ledger agree.
+    /// </summary>
+    private OBMBalanceSet clearingBalances()
+    {
+        OBMBalanceSet result = OBMBalanceSet::construct();
+
+        result.add(clearingAccount, '', 0.0);
+
+        return result;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

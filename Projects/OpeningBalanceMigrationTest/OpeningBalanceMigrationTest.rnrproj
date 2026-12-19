@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <BuildTasksDirectory Condition=" '$(BuildTasksDirectory)' == ''">$(MSBuildProgramFiles32)\MSBuild\Microsoft\Dynamics\AX</BuildTasksDirectory>
+    <Model>OpeningBalanceMigrationTest</Model>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <OutputPath>bin</OutputPath>
+    <SchemaVersion>2.0</SchemaVersion>
+    <GenerateCrossReferences>True</GenerateCrossReferences>
+    <RunAppCheckerRules>False</RunAppCheckerRules>
+    <LogAppcheckerDiagsAsErrors>False</LogAppcheckerDiagsAsErrors>
+    <DeployOnline>False</DeployOnline>
+    <ProjectGuid>{8e2b7c91-3f4d-4a6e-b1c5-9d0a7e5f2c36}</ProjectGuid>
+    <Name>OpeningBalanceMigrationTest</Name>
+    <RootNamespace>OpeningBalanceMigrationTest</RootNamespace>
+    <StartupType>Class</StartupType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <Configuration>Debug</Configuration>
+    <DBSyncInBuild>True</DBSyncInBuild>
+    <GenerateFormAdaptors>False</GenerateFormAdaptors>
+    <Company>
+    </Company>
+    <Partition>initial</Partition>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DataEntityExpandParentChildRelations>False</DataEntityExpandParentChildRelations>
+    <DataEntityUseLabelTextAsFieldName>False</DataEntityUseLabelTextAsFieldName>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="AxClass\OBMAmountTest">
+      <SubType>Content</SubType>
+      <Name>OBMAmountTest</Name>
+      <Link>Classes\OBMAmountTest</Link>
+    </Content>
+    <Content Include="AxClass\OBMBatchValidatorTest">
+      <SubType>Content</SubType>
+      <Name>OBMBatchValidatorTest</Name>
+      <Link>Classes\OBMBatchValidatorTest</Link>
+    </Content>
+    <Content Include="AxClass\OBMExpectedBalancesTest">
+      <SubType>Content</SubType>
+      <Name>OBMExpectedBalancesTest</Name>
+      <Link>Classes\OBMExpectedBalancesTest</Link>
+    </Content>
+    <Content Include="AxClass\OBMLedgerLineBuilderTest">
+      <SubType>Content</SubType>
+      <Name>OBMLedgerLineBuilderTest</Name>
+      <Link>Classes\OBMLedgerLineBuilderTest</Link>
+    </Content>
+    <Content Include="AxClass\OBMOpenItemValidatorTest">
+      <SubType>Content</SubType>
+      <Name>OBMOpenItemValidatorTest</Name>
+      <Link>Classes\OBMOpenItemValidatorTest</Link>
+    </Content>
+    <Content Include="AxClass\OBMReconcilerTest">
+      <SubType>Content</SubType>
+      <Name>OBMReconcilerTest</Name>
+      <Link>Classes\OBMReconcilerTest</Link>
+    </Content>
+    <Content Include="AxClass\OBMSampleData">
+      <SubType>Content</SubType>
+      <Name>OBMSampleData</Name>
+      <Link>Classes\OBMSampleData</Link>
+    </Content>
+    <Content Include="AxClass\OBMSampleScenarioTest">
+      <SubType>Content</SubType>
+      <Name>OBMSampleScenarioTest</Name>
+      <Link>Classes\OBMSampleScenarioTest</Link>
+    </Content>
+    <Content Include="AxClass\OBMTargetLookupStub">
+      <SubType>Content</SubType>
+      <Name>OBMTargetLookupStub</Name>
+      <Link>Classes\OBMTargetLookupStub</Link>
+    </Content>
+    <Content Include="AxClass\OBMTrialBalanceValidatorTest">
+      <SubType>Content</SubType>
+      <Name>OBMTrialBalanceValidatorTest</Name>
+      <Link>Classes\OBMTrialBalanceValidatorTest</Link>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Classes" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.Common.targets" />
+  <Import Project="$(BuildTasksDirectory)\Microsoft.Dynamics.Framework.Tools.BuildTasks.17.0.targets" />
+</Project>

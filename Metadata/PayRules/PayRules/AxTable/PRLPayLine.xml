@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxTable xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLPayLine</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// One employee of a pay run: what was loaded, and what the calculation made of it.
+/// </summary>
+/// <remarks>
+/// A line with line number 0 is not an employee of the run. The calculation creates it for
+/// approved pay that no employee line explains (code P09) and removes it when the source is fixed.
+/// </remarks>
+public class PRLPayLine extends common
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>validateWrite</Name>
+				<Source><![CDATA[
+    public boolean validateWrite()
+    {
+        boolean ret = super();
+
+        // Forms and imports come through here. The calculation, which owns line number 0, does not.
+        if (ret && this.LineNum <= 0)
+        {
+            ret = checkFailed("@PRL:LineNumRequired");
+        }
+
+        return ret;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>insert</Name>
+				<Source><![CDATA[
+    public void insert()
+    {
+        ttsbegin;
+        PRLRun::checkLinesCanChange(this.RunId);
+        this.clearResult();
+        super();
+        ttscommit;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>update</Name>
+				<Source><![CDATA[
+    public void update()
+    {
+        ttsbegin;
+        // The line may be moving between runs, so both must still be open.
+        PRLRun::checkLinesCanChange(this.orig().RunId);
+        PRLRun::checkLinesCanChange(this.RunId);
+
+        if (this.sourceFieldsChanged())
+        {
+            this.clearResult();
+        }
+
+        super();
+        ttscommit;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>delete</Name>
+				<Source><![CDATA[
+    public void delete()
+    {
+        ttsbegin;
+        PRLRun::checkLinesCanChange(this.RunId);
+        super();
+        ttscommit;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>isUnmatchedApprovedPay</Name>
+				<Source><![CDATA[
+    public boolean isUnmatchedApprovedPay()
+    {
+        return this.LineNum == 0;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>clearResult</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Drops the result, so a new or changed line never shows a status or an amount it did not earn.
+    /// </summary>
+    /// <remarks>
+    /// A decision on the line is not touched here. The next calculation keeps it or lets it
+    /// lapse, depending on whether the case is still the one the person saw.
+    /// </remarks>
+    private void clearResult()
+    {
+        this.Role             = '';
+        this.RuleId           = '';
+        this.CalculatedAmount = 0.0;
+        this.ApprovedAmount   = 0.0;
+        this.PayAmount        = 0.0;
+        this.RuleCodes        = '';
+        this.Status           = PRLLineStatus::NotCalculated;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>sourceFieldsChanged</Name>
+				<Source><![CDATA[
+    private boolean sourceFieldsChanged()
+    {
+        PRLPayLine original = this.orig();
+
+        return this.RunId      != original.RunId
+            || this.LineNum    != original.LineNum
+            || this.EmployeeId != original.EmployeeId
+            || this.RawTitle   != original.RawTitle
+            || this.Level      != original.Level
+            || this.Department != original.Department
+            || this.Hours      != original.Hours;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>resultChanged</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Tells whether a calculation gave the line another result than the stored one.
+    /// </summary>
+    /// <returns>true if the line must be written.</returns>
+    public boolean resultChanged()
+    {
+        PRLPayLine original = this.orig();
+
+        return this.Role             != original.Role
+            || this.RuleId           != original.RuleId
+            || this.CalculatedAmount != original.CalculatedAmount
+            || this.ApprovedAmount   != original.ApprovedAmount
+            || this.PayAmount        != original.PayAmount
+            || this.RuleCodes        != original.RuleCodes
+            || this.Status           != original.Status;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>find</Name>
+				<Source><![CDATA[
+    public static PRLPayLine find(PRLRunId _runId, OBMLineNumber _lineNum, PRLEmployeeId _employeeId, boolean _forUpdate = false)
+    {
+        PRLPayLine payLine;
+
+        payLine.selectForUpdate(_forUpdate);
+
+        select firstonly payLine
+            where payLine.RunId      == _runId
+               && payLine.LineNum    == _lineNum
+               && payLine.EmployeeId == _employeeId;
+
+        return payLine;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+	<DeveloperDocumentation>@PRL:TablePayLineDoc</DeveloperDocumentation>
+	<Label>@PRL:TablePayLine</Label>
+	<TableGroup>WorksheetLine</TableGroup>
+	<TitleField1>EmployeeId</TitleField1>
+	<TitleField2>RawTitle</TitleField2>
+	<ClusteredIndex>RunLineEmployeeIdx</ClusteredIndex>
+	<PrimaryIndex>RunLineEmployeeIdx</PrimaryIndex>
+	<ReplacementKey>RunLineEmployeeIdx</ReplacementKey>
+	<DeleteActions />
+	<FieldGroups>
+		<AxTableFieldGroup>
+			<Name>AutoReport</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoLookup</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoIdentification</Name>
+			<AutoPopulate>Yes</AutoPopulate>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoSummary</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoBrowse</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>Source</Name>
+			<Label>@PRL:GroupSource</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>LineNum</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>EmployeeId</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>RawTitle</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Level</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Department</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Hours</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>Result</Name>
+			<Label>@PRL:GroupResult</Label>
+			<Fields>
+				<AxTableFieldGroupField>
+					<DataField>Role</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>RuleId</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>CalculatedAmount</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>ApprovedAmount</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>PayAmount</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>RuleCodes</DataField>
+				</AxTableFieldGroupField>
+				<AxTableFieldGroupField>
+					<DataField>Status</DataField>
+				</AxTableFieldGroupField>
+			</Fields>
+		</AxTableFieldGroup>
+	</FieldGroups>
+	<Fields>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>RunId</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>PRLRunId</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldInt">
+			<Name>LineNum</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>OBMLineNumber</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>EmployeeId</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>PRLEmployeeId</ExtendedDataType>
+			<Mandatory>Yes</Mandatory>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>RawTitle</Name>
+			<ExtendedDataType>PRLRawTitle</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>Level</Name>
+			<ExtendedDataType>PRLLevel</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>Department</Name>
+			<ExtendedDataType>DimensionValue</ExtendedDataType>
+			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
+			<Label>@PRL:Department</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>Hours</Name>
+			<ExtendedDataType>PRLHours</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>Role</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>PRLRole</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>RuleId</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>PRLRuleId</ExtendedDataType>
+			<IgnoreEDTRelation>Yes</IgnoreEDTRelation>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>CalculatedAmount</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>AmountMST</ExtendedDataType>
+			<Label>@PRL:CalculatedAmount</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>ApprovedAmount</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>AmountMST</ExtendedDataType>
+			<Label>@PRL:ApprovedAmount</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldReal">
+			<Name>PayAmount</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>AmountMST</ExtendedDataType>
+			<Label>@PRL:PayAmount</Label>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldString">
+			<Name>RuleCodes</Name>
+			<AllowEdit>No</AllowEdit>
+			<ExtendedDataType>OBMRuleCodes</ExtendedDataType>
+		</AxTableField>
+		<AxTableField xmlns=""
+			i:type="AxTableFieldEnum">
+			<Name>Status</Name>
+			<AllowEdit>No</AllowEdit>
+			<EnumType>PRLLineStatus</EnumType>
+		</AxTableField>
+	</Fields>
+	<FullTextIndexes />
+	<Indexes>
+		<AxTableIndex>
+			<Name>RunLineEmployeeIdx</Name>
+			<AlternateKey>Yes</AlternateKey>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>RunId</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>LineNum</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>EmployeeId</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+		<AxTableIndex>
+			<Name>RunEmployeeIdx</Name>
+			<AllowDuplicates>Yes</AllowDuplicates>
+			<Fields>
+				<AxTableIndexField>
+					<DataField>RunId</DataField>
+				</AxTableIndexField>
+				<AxTableIndexField>
+					<DataField>EmployeeId</DataField>
+				</AxTableIndexField>
+			</Fields>
+		</AxTableIndex>
+	</Indexes>
+	<Mappings />
+	<Relations>
+		<AxTableRelation>
+			<Name>PRLRun</Name>
+			<Cardinality>ZeroMore</Cardinality>
+			<OnDelete>Cascade</OnDelete>
+			<RelatedTable>PRLRun</RelatedTable>
+			<RelatedTableCardinality>ExactlyOne</RelatedTableCardinality>
+			<RelationshipType>Composition</RelationshipType>
+			<Constraints>
+				<AxTableRelationConstraint xmlns=""
+					i:type="AxTableRelationConstraintField">
+					<Name>RunId</Name>
+					<Field>RunId</Field>
+					<RelatedField>RunId</RelatedField>
+				</AxTableRelationConstraint>
+			</Constraints>
+		</AxTableRelation>
+	</Relations>
+	<StateMachines />
+</AxTable>

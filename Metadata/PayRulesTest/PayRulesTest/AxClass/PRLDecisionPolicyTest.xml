@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLDecisionPolicyTest</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Tests who may approve which line, when a decision still counts, and which title suggestions
+/// can be accepted.
+/// </summary>
+[SysTestTarget(classStr(PRLDecisionPolicy), UtilElementType::Class)]
+public final class PRLDecisionPolicyTest extends SysTestCase
+{
+    private const str Creator  = 'loader';
+    private const str Reviewer = 'reviewer';
+    private const str Reason   = 'Agreed with the department head.';
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>testReviewerMayApproveAnOpenLine</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testReviewerMayApproveAnOpenLine()
+    {
+        this.assertEquals('', PRLDecisionPolicy::approvalRefusal(this.openLine('P08'), Creator, Reviewer, 1500.0, Reason), 'Another user may approve an open line with a reason.');
+        this.assertEquals('', PRLDecisionPolicy::approvalRefusal(this.openLine('P01;P07'), Creator, Reviewer, 0.0, Reason), 'Zero is an amount that can be approved.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testCreatorCannotDecide</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testCreatorCannotDecide()
+    {
+        this.assertEquals("@PRL:DecisionByCreator", PRLDecisionPolicy::approvalRefusal(this.openLine('P08'), Creator, Creator, 1500.0, Reason), 'The person who created the run cannot decide on its lines.');
+        this.assertEquals("@PRL:DecisionByCreator", PRLDecisionPolicy::approvalRefusal(this.openLine('P08'), Creator, 'LOADER', 1500.0, Reason), 'User names are compared without regard to case.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testReasonIsRequired</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testReasonIsRequired()
+    {
+        this.assertEquals("@PRL:DecisionReasonRequired", PRLDecisionPolicy::approvalRefusal(this.openLine('P08'), Creator, Reviewer, 1500.0, ''), 'A decision without a reason is refused.');
+        this.assertEquals("@PRL:DecisionReasonRequired", PRLDecisionPolicy::approvalRefusal(this.openLine('P08'), Creator, Reviewer, 1500.0, '   '), 'Spaces are not a reason.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testAmountCannotBeNegative</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testAmountCannotBeNegative()
+    {
+        this.assertEquals("@PRL:DecisionAmountNegative", PRLDecisionPolicy::approvalRefusal(this.openLine('P08'), Creator, Reviewer, -0.01, Reason), 'A negative amount is refused.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDuplicateAndUnmatchedCannotBeApproved</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDuplicateAndUnmatchedCannotBeApproved()
+    {
+        this.assertEquals("@PRL:DecisionSourceMustBeFixed", PRLDecisionPolicy::approvalRefusal(this.openLine('P02'), Creator, Reviewer, 1500.0, Reason), 'A duplicate employee must be fixed in the source.');
+        this.assertEquals("@PRL:DecisionSourceMustBeFixed", PRLDecisionPolicy::approvalRefusal(this.openLine('P01;P02;P07'), Creator, Reviewer, 1500.0, Reason), 'P02 among other codes rules an approval out too.');
+        this.assertEquals("@PRL:DecisionSourceMustBeFixed", PRLDecisionPolicy::approvalRefusal(this.openLine('P09'), Creator, Reviewer, 1500.0, Reason), 'Approved pay without an employee must be fixed in the source.');
+        this.assertFalse(PRLDecisionPolicy::sourceMustBeFixed('P01;P03;P08'), 'Other codes can be approved.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testOnlyAnOpenLineCanBeApproved</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testOnlyAnOpenLineCanBeApproved()
+    {
+        PRLPayLine line = this.openLine('P08');
+
+        line.Status = PRLLineStatus::Approved;
+        this.assertEquals("@PRL:DecisionLineNotOpen", PRLDecisionPolicy::approvalRefusal(line, Creator, Reviewer, 1500.0, Reason), 'An approved line is not approved twice.');
+
+        line.Status    = PRLLineStatus::Calculated;
+        line.RuleCodes = '';
+        this.assertEquals("@PRL:DecisionLineNotOpen", PRLDecisionPolicy::approvalRefusal(line, Creator, Reviewer, 1500.0, Reason), 'A calculated line needs no decision.');
+
+        line.Status = PRLLineStatus::NotCalculated;
+        this.assertEquals("@PRL:DecisionLineNotOpen", PRLDecisionPolicy::approvalRefusal(line, Creator, Reviewer, 1500.0, Reason), 'A line that was not calculated shows no case to decide on.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDecisionCountsForTheCaseSeen</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDecisionCountsForTheCaseSeen()
+    {
+        PRLPayLine  line     = this.openLine('P08');
+        PRLDecision decision = this.decisionFor(line);
+
+        this.assertTrue(PRLDecisionPolicy::stillApplies(decision, line), 'The same source data, codes and amounts are the case the person saw.');
+
+        line.RawTitle   = ' whse  PICKER ';
+        line.Level      = 'l2';
+        line.Department = 'whse';
+        line.EmployeeId = 'e1';
+        this.assertTrue(PRLDecisionPolicy::stillApplies(decision, line), 'Case and extra spaces do not make another case.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDecisionLapsesOnOtherCodes</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDecisionLapsesOnOtherCodes()
+    {
+        PRLPayLine  line     = this.openLine('P08');
+        PRLDecision decision = this.decisionFor(line);
+
+        line.RuleCodes = 'P05;P08';
+        this.assertFalse(PRLDecisionPolicy::stillApplies(decision, line), 'A new code is a new case.');
+
+        line.RuleCodes = '';
+        this.assertFalse(PRLDecisionPolicy::stillApplies(decision, line), 'A line that no longer has a code needs no decision.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDecisionLapsesOnOtherCalculatedAmount</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDecisionLapsesOnOtherCalculatedAmount()
+    {
+        PRLPayLine  line     = this.openLine('P08');
+        PRLDecision decision = this.decisionFor(line);
+
+        line.CalculatedAmount += 0.01;
+
+        this.assertFalse(PRLDecisionPolicy::stillApplies(decision, line), 'One cent more calculated pay is a new case.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDecisionLapsesOnOtherApprovedAmount</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDecisionLapsesOnOtherApprovedAmount()
+    {
+        PRLPayLine  line     = this.openLine('P08');
+        PRLDecision decision = this.decisionFor(line);
+
+        line.ApprovedAmount -= 0.01;
+
+        this.assertFalse(PRLDecisionPolicy::stillApplies(decision, line), 'One cent less approved pay is a new case.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDecisionLapsesOnOtherHours</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDecisionLapsesOnOtherHours()
+    {
+        PRLPayLine  line     = this.openLine('P01');
+        PRLDecision decision;
+
+        // An unknown title: nothing is calculated, so the codes and both amounts stay the same whatever the hours.
+        line.CalculatedAmount = 0.0;
+        decision = this.decisionFor(line);
+        line.Hours = 40.0;
+
+        this.assertFalse(PRLDecisionPolicy::stillApplies(decision, line), 'Other hours are a new case, even when no amount depends on them yet.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testDecisionLapsesOnOtherSourceData</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testDecisionLapsesOnOtherSourceData()
+    {
+        PRLPayLine  line     = this.openLine('P08');
+        PRLDecision decision = this.decisionFor(line);
+
+        line.RawTitle = 'Whse Pick';
+        this.assertFalse(PRLDecisionPolicy::stillApplies(decision, line), 'Another raw title is a new case.');
+
+        line = this.openLine('P08');
+        line.Level = 'L3';
+        this.assertFalse(PRLDecisionPolicy::stillApplies(decision, line), 'Another level is a new case.');
+
+        line = this.openLine('P08');
+        line.Department = 'YARD';
+        this.assertFalse(PRLDecisionPolicy::stillApplies(decision, line), 'Another department is a new case.');
+
+        line = this.openLine('P08');
+        line.EmployeeId = 'E2';
+        this.assertFalse(PRLDecisionPolicy::stillApplies(decision, line), 'Another employee is a new case.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testLapsedDecisionNeverAppliesAgain</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testLapsedDecisionNeverAppliesAgain()
+    {
+        PRLPayLine  line     = this.openLine('P08');
+        PRLDecision decision = this.decisionFor(line);
+
+        decision.Status = PRLDecisionStatus::Lapsed;
+
+        this.assertFalse(PRLDecisionPolicy::stillApplies(decision, line), 'A lapsed decision is history, even when the old case comes back.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testSuggestionWithRoleForUnknownTitleCanBeAccepted</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testSuggestionWithRoleForUnknownTitleCanBeAccepted()
+    {
+        this.assertEquals('', PRLDecisionPolicy::acceptRefusal(this.newSuggestion('Sr. Whse Lead', 'LEAD'), false), 'A pending suggestion with a role for an unmapped title can be accepted.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testSuggestionWithoutRoleCannotBeAccepted</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testSuggestionWithoutRoleCannotBeAccepted()
+    {
+        this.assertEquals("@PRL:SuggestionWithoutRole", PRLDecisionPolicy::acceptRefusal(this.newSuggestion('Sr. Whse Lead', ''), false), 'A suggestion that names no role cannot be accepted.');
+        this.assertEquals('', PRLDecisionPolicy::rejectRefusal(this.newSuggestion('Sr. Whse Lead', '')), 'It can be rejected.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testSuggestionWithBlankTitleCannotBeAccepted</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testSuggestionWithBlankTitleCannotBeAccepted()
+    {
+        this.assertEquals("@PRL:SuggestionWithoutTitle", PRLDecisionPolicy::acceptRefusal(this.newSuggestion('', 'LEAD'), false), 'A suggestion without a title cannot be accepted.');
+        this.assertEquals("@PRL:SuggestionWithoutTitle", PRLDecisionPolicy::acceptRefusal(this.newSuggestion('   ', 'LEAD'), false), 'Spaces are not a title.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testSuggestionForMappedTitleCannotBeAccepted</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testSuggestionForMappedTitleCannotBeAccepted()
+    {
+        this.assertEquals("@PRL:SuggestionTitleMapped", PRLDecisionPolicy::acceptRefusal(this.newSuggestion('Sr. Whse Lead', 'LEAD'), true), 'A title that is already mapped cannot be accepted again.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testSuggestionIsAnsweredOnce</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testSuggestionIsAnsweredOnce()
+    {
+        PRLTitleSuggestion suggestion = this.newSuggestion('Sr. Whse Lead', 'LEAD');
+
+        suggestion.Status = PRLSuggestionStatus::Rejected;
+        this.assertEquals("@PRL:SuggestionAlreadyDecided", PRLDecisionPolicy::acceptRefusal(suggestion, false), 'A rejected suggestion cannot be accepted later.');
+        this.assertEquals("@PRL:SuggestionAlreadyDecided", PRLDecisionPolicy::rejectRefusal(suggestion), 'It cannot be rejected twice.');
+
+        suggestion.Status = PRLSuggestionStatus::Accepted;
+        this.assertEquals("@PRL:SuggestionAlreadyDecided", PRLDecisionPolicy::rejectRefusal(suggestion), 'An accepted suggestion cannot be rejected later.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>openLine</Name>
+				<Source><![CDATA[
+    private PRLPayLine openLine(OBMRuleCodes _codes)
+    {
+        PRLPayLine line;
+
+        line.LineNum          = 1;
+        line.EmployeeId       = 'E1';
+        line.RawTitle         = 'Whse Picker';
+        line.Level            = 'L2';
+        line.Department       = 'WHSE';
+        line.Hours            = 80.01;
+        line.RuleCodes        = _codes;
+        line.CalculatedAmount = 1600.2;
+        line.ApprovedAmount   = 1600.0;
+        line.Status           = PRLLineStatus::Open;
+
+        return line;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>decisionFor</Name>
+				<Source><![CDATA[
+    private PRLDecision decisionFor(PRLPayLine _line)
+    {
+        PRLDecision decision;
+
+        decision.initFromLine(_line, 1500.0, Reason, Reviewer);
+
+        return decision;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>newSuggestion</Name>
+				<Source><![CDATA[
+    private PRLTitleSuggestion newSuggestion(PRLRawTitle _rawTitle, PRLRole _suggestedRole)
+    {
+        PRLTitleSuggestion suggestion;
+
+        suggestion.SuggestionId  = 'S1';
+        suggestion.RawTitle      = _rawTitle;
+        suggestion.SuggestedRole = _suggestedRole;
+        suggestion.Status        = PRLSuggestionStatus::Pending;
+
+        return suggestion;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

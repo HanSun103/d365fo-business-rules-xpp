@@ -1,0 +1,48 @@
+/// <summary>
+/// Calculates a pay run: every line check, and the pay of every line that exactly one rule pays.
+/// </summary>
+public class PRLCalculateService extends SysOperationServiceBase
+{
+
+    /// <summary>
+    /// Calculates the run and stores the result on its lines.
+    /// </summary>
+    /// <param name = "_contract">The run to calculate.</param>
+    public void calculate(PRLRunContract _contract)
+    {
+        PRLRun  run;
+        int     openLines;
+
+        ttsbegin;
+
+        run = PRLRun::findLocked(_contract.parmRunId());
+
+        run.releaseIfJournalDiscarded();
+
+        // The journal was built from the lines as they were calculated then. A new calculation
+        // could only disagree with a journal that already exists.
+        if (run.hasJournal())
+        {
+            throw error(strFmt("@PRL:CalculationRefused", run.RunId));
+        }
+
+        openLines = PRLRunCalculator::construct(run).run();
+
+        if (run.Status != PRLRunStatus::Calculated)
+        {
+            run.Status = PRLRunStatus::Calculated;
+            run.update();
+        }
+
+        ttscommit;
+
+        if (openLines > 0)
+        {
+            warning(strFmt("@PRL:RunHasOpenLines", run.RunId, openLines));
+        }
+        else
+        {
+            info(strFmt("@PRL:RunCalculated", run.RunId));
+        }
+    }
+}

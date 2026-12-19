@@ -1,0 +1,25 @@
+method,result,titles
+exact match,Right role,0
+exact match,Rightly no suggestion,36
+exact match,Missed,106
+exact match,Wrong role,0
+"text, best",Right role,58
+"text, best",Rightly no suggestion,18
+"text, best",Missed,10
+"text, best",Wrong role,56
+"text, cautious",Right role,14
+"text, cautious",Rightly no suggestion,33
+"text, cautious",Missed,88
+"text, cautious",Wrong role,7
+AI run 1,Right role,68
+AI run 1,Rightly no suggestion,36
+AI run 1,Missed,31
+AI run 1,Wrong role,7
+AI run 2,Right role,66
+AI run 2,Rightly no suggestion,36
+AI run 2,Missed,32
+AI run 2,Wrong role,8
+AI run 3,Right role,64
+AI run 3,Rightly no suggestion,36
+AI run 3,Missed,34
+AI run 3,Wrong role,8

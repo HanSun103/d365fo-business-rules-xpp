@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMReconService</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Reconciles a migration batch: what D365 posted against what the source rows say.
+/// </summary>
+public class OBMReconService extends SysOperationServiceBase
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>reconcile</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Compares posted with expected balances and replaces the reconciliation lines of the batch.
+    /// </summary>
+    /// <param name = "_contract">The batch to reconcile.</param>
+    /// <remarks>
+    /// The batch becomes reconciled only when every journal that was created is posted and every
+    /// difference is zero. <c>OBMReconciler::statusAfterRun</c> holds that decision.
+    /// </remarks>
+    public void reconcile(OBMBatchContract _contract)
+    {
+        OBMBatch            batch;
+        OBMAccountMapping   accountMapping;
+        OBMPostedBalances   posted;
+        OBMReconciler       reconciler;
+        OBMBatchStatus      newStatus;
+
+        ttsbegin;
+
+        batch = OBMBatch::findLocked(_contract.parmBatchId());
+
+        if (!batch.hasJournals())
+        {
+            throw error(strFmt("@OBM:NoJournalsToReconcile", batch.BatchId));
+        }
+
+        accountMapping = OBMAccountMapping::newFromBatch(batch.BatchId);
+        posted         = OBMPostedBalances::newFromBatch(batch, accountMapping);
+        reconciler     = this.compareAll(OBMExpectedBalances::newFromBatch(batch, accountMapping), posted);
+
+        this.replaceLines(batch.BatchId, reconciler.lines());
+
+        newStatus = OBMReconciler::statusAfterRun(batch.Status, posted.allJournalsPosted(), reconciler.hasDifferences());
+
+        if (batch.Status != newStatus)
+        {
+            batch.Status = newStatus;
+            batch.update();
+        }
+
+        ttscommit;
+
+        if (newStatus == OBMBatchStatus::Reconciled)
+        {
+            info(strFmt("@OBM:BatchReconciled", batch.BatchId));
+        }
+        else
+        {
+            warning(strFmt("@OBM:BatchNotReconciled", batch.BatchId));
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>compareAll</Name>
+				<Source><![CDATA[
+    private OBMReconciler compareAll(OBMExpectedBalances _expected, OBMPostedBalances _posted)
+    {
+        OBMReconciler   reconciler = OBMReconciler::construct();
+        DictEnum        reconChecks = new DictEnum(enumNum(OBMReconCheck));
+        OBMReconCheck   reconCheck;
+        int             i;
+
+        for (i = 0; i < reconChecks.values(); i++)
+        {
+            reconCheck = reconChecks.index2Value(i);
+            reconciler.compare(reconCheck, _expected.balances(reconCheck), _posted.balances(reconCheck));
+        }
+
+        return reconciler;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>replaceLines</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Replaces the lines of the previous run, so the table always shows the latest comparison.
+    /// </summary>
+    private void replaceLines(OBMBatchId _batchId, List _lines)
+    {
+        OBMReconLine        reconLine;
+        RecordInsertList    insertList = new RecordInsertList(tableNum(OBMReconLine));
+        ListEnumerator      enumerator = _lines.getEnumerator();
+        OBMReconCheck       reconCheck;
+        OBMReconKey         reconKey;
+        DimensionValue      department;
+        AmountMST           expected;
+        AmountMST           actual;
+        AmountMST           difference;
+
+        delete_from reconLine
+            where reconLine.BatchId == _batchId;
+
+        while (enumerator.moveNext())
+        {
+            container line = enumerator.current();
+
+            [reconCheck, reconKey, department, expected, actual, difference] = line;
+
+            reconLine.clear();
+            reconLine.BatchId          = _batchId;
+            reconLine.ReconCheck       = reconCheck;
+            reconLine.ReconKey         = reconKey;
+            reconLine.Department       = department;
+            reconLine.ExpectedAmount   = expected;
+            reconLine.ActualAmount     = actual;
+            reconLine.DifferenceAmount = difference;
+            insertList.add(reconLine);
+        }
+
+        insertList.insertDatabase();
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

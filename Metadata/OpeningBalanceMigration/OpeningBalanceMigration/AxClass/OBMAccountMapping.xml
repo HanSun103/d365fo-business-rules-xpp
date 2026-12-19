@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMAccountMapping</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// The account map of one batch, held in memory for the rules.
+/// </summary>
+public final class OBMAccountMapping
+{
+    // Normalized legacy account -> [treatment, main account].
+    private Map entries;
+
+    // Normalized main accounts that the map uses with a control treatment.
+    private Set controlAccounts;
+
+    // Control treatment (as integer) -> Set of normalized main accounts mapped with it.
+    private Map controlAccountsByTreatment;
+
+    // Control treatment (as integer) -> the first main account mapped with it, as loaded.
+    private Map firstControlAccount;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>new</Name>
+				<Source><![CDATA[
+    protected void new()
+    {
+        entries                    = new Map(Types::String, Types::Container);
+        controlAccounts            = new Set(Types::String);
+        controlAccountsByTreatment = new Map(Types::Integer, Types::Class);
+        firstControlAccount        = new Map(Types::Integer, Types::String);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>construct</Name>
+				<Source><![CDATA[
+    public static OBMAccountMapping construct()
+    {
+        return new OBMAccountMapping();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>newFromBatch</Name>
+				<Source><![CDATA[
+    public static OBMAccountMapping newFromBatch(OBMBatchId _batchId)
+    {
+        OBMAccountMapping   accountMapping = OBMAccountMapping::construct();
+        OBMAccountMap       accountMap;
+
+        while select accountMap
+            order by accountMap.LegacyAccount
+            where accountMap.BatchId == _batchId
+        {
+            accountMapping.add(accountMap);
+        }
+
+        return accountMapping;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>add</Name>
+				<Source><![CDATA[
+    public void add(OBMAccountMap _accountMap)
+    {
+        entries.insert(OBMKey::normalize(_accountMap.LegacyAccount), [_accountMap.Treatment, _accountMap.MainAccountId]);
+
+        if (OBMAccountMapping::isControl(_accountMap.Treatment))
+        {
+            this.addControlAccount(_accountMap.Treatment, _accountMap.MainAccountId);
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>addControlAccount</Name>
+				<Source><![CDATA[
+    private void addControlAccount(OBMTreatment _treatment, MainAccountNum _mainAccount)
+    {
+        int treatmentKey = enum2int(_treatment);
+        str accountKey   = OBMKey::normalize(_mainAccount);
+        Set accounts;
+
+        if (controlAccountsByTreatment.exists(treatmentKey))
+        {
+            accounts = controlAccountsByTreatment.lookup(treatmentKey);
+        }
+        else
+        {
+            accounts = new Set(Types::String);
+            controlAccountsByTreatment.insert(treatmentKey, accounts);
+            firstControlAccount.insert(treatmentKey, _mainAccount);
+        }
+
+        accounts.add(accountKey);
+        controlAccounts.add(accountKey);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>isMapped</Name>
+				<Source><![CDATA[
+    public boolean isMapped(OBMLegacyAccount _legacyAccount)
+    {
+        return entries.exists(OBMKey::normalize(_legacyAccount));
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>treatment</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Gets the treatment of a legacy account. Check <c>isMapped</c> first: an account that is
+    /// not in the map has no treatment, and the default enum value is returned for it.
+    /// </summary>
+    /// <param name = "_legacyAccount">The legacy account.</param>
+    /// <returns>The treatment.</returns>
+    public OBMTreatment treatment(OBMLegacyAccount _legacyAccount)
+    {
+        OBMTreatment    mappedTreatment;
+        MainAccountNum  mappedAccount;
+
+        [mappedTreatment, mappedAccount] = this.entryOf(_legacyAccount);
+
+        return mappedTreatment;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>mainAccount</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Gets the main account a legacy account is mapped to, or blank when it is not in the map.
+    /// </summary>
+    /// <param name = "_legacyAccount">The legacy account.</param>
+    /// <returns>The mapped main account.</returns>
+    public MainAccountNum mainAccount(OBMLegacyAccount _legacyAccount)
+    {
+        OBMTreatment    mappedTreatment;
+        MainAccountNum  mappedAccount;
+
+        [mappedTreatment, mappedAccount] = this.entryOf(_legacyAccount);
+
+        return mappedAccount;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>entryOf</Name>
+				<Source><![CDATA[
+    private container entryOf(OBMLegacyAccount _legacyAccount)
+    {
+        str key = OBMKey::normalize(_legacyAccount);
+
+        if (!entries.exists(key))
+        {
+            return [OBMTreatment::Ledger, ''];
+        }
+
+        return entries.lookup(key);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>isControlAccount</Name>
+				<Source><![CDATA[
+    public boolean isControlAccount(MainAccountNum _mainAccount)
+    {
+        return controlAccounts.in(OBMKey::normalize(_mainAccount));
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>isControlAccountOf</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Tells whether the map names a main account for one control treatment.
+    /// </summary>
+    /// <param name = "_treatment">A control treatment.</param>
+    /// <param name = "_mainAccount">The main account.</param>
+    /// <returns>true if the map uses the main account for this treatment.</returns>
+    public boolean isControlAccountOf(OBMTreatment _treatment, MainAccountNum _mainAccount)
+    {
+        int treatmentKey = enum2int(_treatment);
+        Set accounts;
+
+        if (!controlAccountsByTreatment.exists(treatmentKey))
+        {
+            return false;
+        }
+
+        accounts = controlAccountsByTreatment.lookup(treatmentKey);
+
+        return accounts.in(OBMKey::normalize(_mainAccount));
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>controlAccountCount</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Counts the different main accounts the map names for a control treatment.
+    /// </summary>
+    /// <param name = "_treatment">A control treatment.</param>
+    /// <returns>The number of different main accounts.</returns>
+    public int controlAccountCount(OBMTreatment _treatment)
+    {
+        int treatmentKey = enum2int(_treatment);
+        Set accounts;
+
+        if (!controlAccountsByTreatment.exists(treatmentKey))
+        {
+            return 0;
+        }
+
+        accounts = controlAccountsByTreatment.lookup(treatmentKey);
+
+        return accounts.elements();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>controlAccount</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Gets the control account of a treatment. A batch that passed validation has at most one.
+    /// </summary>
+    /// <param name = "_treatment">A control treatment.</param>
+    /// <returns>The main account, or blank when the map has no account with this treatment.</returns>
+    public MainAccountNum controlAccount(OBMTreatment _treatment)
+    {
+        int treatmentKey = enum2int(_treatment);
+
+        if (!firstControlAccount.exists(treatmentKey))
+        {
+            return '';
+        }
+
+        return firstControlAccount.lookup(treatmentKey);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>isControl</Name>
+				<Source><![CDATA[
+    public static boolean isControl(OBMTreatment _treatment)
+    {
+        return _treatment == OBMTreatment::CustomerControl
+            || _treatment == OBMTreatment::VendorControl;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

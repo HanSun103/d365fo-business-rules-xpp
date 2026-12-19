@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLLedgerJournalTrans_Extension</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Protects the lines of pay journals from being changed or deleted by hand.
+/// </summary>
+/// <remarks>
+/// Reconciliation compares what was posted with what the pay lines say. A line edited
+/// between creation and posting would break that link without leaving a trace in the run.
+/// </remarks>
+[ExtensionOf(tableStr(LedgerJournalTrans))]
+final class PRLLedgerJournalTrans_Extension
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>update</Name>
+				<Source><![CDATA[
+    public void update()
+    {
+        // Standard posting updates journal lines too, so a blanket refusal would block posting.
+        // Only the fields that decide what gets posted are compared, and posting does not change
+        // those. The fields are compared first because that needs no database read, which keeps
+        // the cost for every other journal in the company at a few comparisons.
+        if (this.prlPostedValuesChanged() && PRLRun::ownsJournal(this.JournalNum))
+        {
+            throw error(strFmt("@PRL:JournalLineProtected", this.JournalNum));
+        }
+
+        next update();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>validateDelete</Name>
+				<Source><![CDATA[
+    public boolean validateDelete()
+    {
+        boolean ret = next validateDelete();
+
+        // validateDelete is what the journal form asks before a user deletes a line. Posting does
+        // not delete lines, and deleting a whole unposted journal from the journal list does not
+        // come through here, so finance can still discard a journal as a whole.
+        if (ret && PRLRun::ownsJournal(this.JournalNum))
+        {
+            ret = checkFailed(strFmt("@PRL:JournalLineDeleteRefused", this.JournalNum));
+        }
+
+        return ret;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>prlPostedValuesChanged</Name>
+				<Source><![CDATA[
+    private boolean prlPostedValuesChanged()
+    {
+        LedgerJournalTrans original = this.orig();
+
+        return this.AccountType           != original.AccountType
+            || this.LedgerDimension       != original.LedgerDimension
+            || this.OffsetAccountType     != original.OffsetAccountType
+            || this.OffsetLedgerDimension != original.OffsetLedgerDimension
+            || this.CurrencyCode          != original.CurrencyCode
+            || this.ExchRate              != original.ExchRate
+            || this.AmountCurDebit        != original.AmountCurDebit
+            || this.AmountCurCredit       != original.AmountCurCredit
+            || this.TransDate             != original.TransDate;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

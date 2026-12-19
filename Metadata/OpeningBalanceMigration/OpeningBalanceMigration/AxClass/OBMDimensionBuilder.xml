@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMDimensionBuilder</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Builds the ledger dimensions of the journal lines from account numbers and a department.
+/// </summary>
+public final class OBMDimensionBuilder
+{
+    private DimensionAttribute departmentAttribute;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>construct</Name>
+				<Source><![CDATA[
+    public static OBMDimensionBuilder construct(Name _departmentDimension)
+    {
+        OBMDimensionBuilder builder = new OBMDimensionBuilder();
+
+        builder.init(_departmentDimension);
+
+        return builder;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>init</Name>
+				<Source><![CDATA[
+    private void init(Name _departmentDimension)
+    {
+        departmentAttribute = DimensionAttribute::findByName(_departmentDimension);
+
+        if (!departmentAttribute.RecId)
+        {
+            throw error(strFmt("@OBM:DimensionNotFound", _departmentDimension));
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>defaultDimension</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Builds a default dimension that holds only the department.
+    /// </summary>
+    /// <param name = "_department">The department, or blank.</param>
+    /// <returns>The default dimension, or zero when the department is blank.</returns>
+    public DimensionDefault defaultDimension(DimensionValue _department)
+    {
+        DimensionAttributeValueSetStorage   storage;
+        DimensionAttributeValue             attributeValue;
+
+        if (!_department)
+        {
+            return 0;
+        }
+
+        attributeValue = DimensionAttributeValue::findByDimensionAttributeAndValueNoError(departmentAttribute, _department, false, true);
+
+        if (!attributeValue.RecId)
+        {
+            throw error(strFmt("@OBM:DepartmentNotFound", _department));
+        }
+
+        storage = new DimensionAttributeValueSetStorage();
+        storage.addItem(attributeValue);
+
+        return storage.save();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>ledgerAccount</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Builds the ledger account of a main account and department.
+    /// </summary>
+    /// <param name = "_mainAccount">The main account number.</param>
+    /// <param name = "_department">The department, or blank.</param>
+    /// <returns>The ledger dimension.</returns>
+    /// <remarks>
+    /// Only the department is carried over. If the account structure requires more dimensions,
+    /// standard journal validation reports it when the journal is validated or posted.
+    /// </remarks>
+    public LedgerDimensionAccount ledgerAccount(MainAccountNum _mainAccount, DimensionValue _department = '')
+    {
+        MainAccount                     mainAccount = MainAccount::findByMainAccountIdAndCOA(_mainAccount, LedgerChartOfAccounts::current());
+        LedgerDimensionDefaultAccount   defaultAccount;
+
+        if (!mainAccount.RecId)
+        {
+            throw error(strFmt("@OBM:MainAccountNotFound", _mainAccount));
+        }
+
+        defaultAccount = LedgerDefaultAccountHelper::getDefaultAccountFromMainAccountRecId(mainAccount.RecId);
+
+        return LedgerDimensionFacade::serviceCreateLedgerDimension(defaultAccount, this.defaultDimension(_department));
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>partyAccount</Name>
+				<Source><![CDATA[
+    public DimensionDynamicAccount partyAccount(OBMPartyType _partyType, CustVendAC _account)
+    {
+        return LedgerDynamicAccountHelper::getDynamicAccountFromAccountNumber(_account, OBMDimensionBuilder::accountType(_partyType));
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>accountType</Name>
+				<Source><![CDATA[
+    public static LedgerJournalACType accountType(OBMPartyType _partyType)
+    {
+        if (_partyType == OBMPartyType::Customer)
+        {
+            return LedgerJournalACType::Cust;
+        }
+
+        return LedgerJournalACType::Vend;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

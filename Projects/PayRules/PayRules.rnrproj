@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <BuildTasksDirectory Condition=" '$(BuildTasksDirectory)' == ''">$(MSBuildProgramFiles32)\MSBuild\Microsoft\Dynamics\AX</BuildTasksDirectory>
+    <Model>PayRules</Model>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <OutputPath>bin</OutputPath>
+    <SchemaVersion>2.0</SchemaVersion>
+    <GenerateCrossReferences>True</GenerateCrossReferences>
+    <RunAppCheckerRules>False</RunAppCheckerRules>
+    <LogAppcheckerDiagsAsErrors>False</LogAppcheckerDiagsAsErrors>
+    <DeployOnline>False</DeployOnline>
+    <ProjectGuid>{c7a41e06-9b3d-4f58-a2e1-5d8c0b6f3a92}</ProjectGuid>
+    <Name>PayRules</Name>
+    <RootNamespace>PayRules</RootNamespace>
+    <StartupType>Class</StartupType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <Configuration>Debug</Configuration>
+    <DBSyncInBuild>True</DBSyncInBuild>
+    <GenerateFormAdaptors>False</GenerateFormAdaptors>
+    <Company>
+    </Company>
+    <Partition>initial</Partition>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DataEntityExpandParentChildRelations>False</DataEntityExpandParentChildRelations>
+    <DataEntityUseLabelTextAsFieldName>False</DataEntityUseLabelTextAsFieldName>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="AxClass\PRLCalculateController">
+      <SubType>Content</SubType>
+      <Name>PRLCalculateController</Name>
+      <Link>Classes\PRLCalculateController</Link>
+    </Content>
+    <Content Include="AxClass\PRLCalculateService">
+      <SubType>Content</SubType>
+      <Name>PRLCalculateService</Name>
+      <Link>Classes\PRLCalculateService</Link>
+    </Content>
+    <Content Include="AxClass\PRLDecisionPolicy">
+      <SubType>Content</SubType>
+      <Name>PRLDecisionPolicy</Name>
+      <Link>Classes\PRLDecisionPolicy</Link>
+    </Content>
+    <Content Include="AxClass\PRLDecisionService">
+      <SubType>Content</SubType>
+      <Name>PRLDecisionService</Name>
+      <Link>Classes\PRLDecisionService</Link>
+    </Content>
+    <Content Include="AxClass\PRLJournalController">
+      <SubType>Content</SubType>
+      <Name>PRLJournalController</Name>
+      <Link>Classes\PRLJournalController</Link>
+    </Content>
+    <Content Include="AxClass\PRLJournalCreator">
+      <SubType>Content</SubType>
+      <Name>PRLJournalCreator</Name>
+      <Link>Classes\PRLJournalCreator</Link>
+    </Content>
+    <Content Include="AxClass\PRLJournalLineBuilder">
+      <SubType>Content</SubType>
+      <Name>PRLJournalLineBuilder</Name>
+      <Link>Classes\PRLJournalLineBuilder</Link>
+    </Content>
+    <Content Include="AxClass\PRLJournalService">
+      <SubType>Content</SubType>
+      <Name>PRLJournalService</Name>
+      <Link>Classes\PRLJournalService</Link>
+    </Content>
+    <Content Include="AxClass\PRLLedgerJournalTrans_Extension">
+      <SubType>Content</SubType>
+      <Name>PRLLedgerJournalTrans_Extension</Name>
+      <Link>Classes\PRLLedgerJournalTrans_Extension</Link>
+    </Content>
+    <Content Include="AxClass\PRLLineApprovalContract">
+      <SubType>Content</SubType>
+      <Name>PRLLineApprovalContract</Name>
+      <Link>Classes\PRLLineApprovalContract</Link>
+    </Content>
+    <Content Include="AxClass\PRLLineCalculator">
+      <SubType>Content</SubType>
+      <Name>PRLLineCalculator</Name>
+      <Link>Classes\PRLLineCalculator</Link>
+    </Content>
+    <Content Include="AxClass\PRLPostedBalances">
+      <SubType>Content</SubType>
+      <Name>PRLPostedBalances</Name>
+      <Link>Classes\PRLPostedBalances</Link>
+    </Content>
+    <Content Include="AxClass\PRLReconController">
+      <SubType>Content</SubType>
+      <Name>PRLReconController</Name>
+      <Link>Classes\PRLReconController</Link>
+    </Content>
+    <Content Include="AxClass\PRLReconService">
+      <SubType>Content</SubType>
+      <Name>PRLReconService</Name>
+      <Link>Classes\PRLReconService</Link>
+    </Content>
+    <Content Include="AxClass\PRLRuleMatcher">
+      <SubType>Content</SubType>
+      <Name>PRLRuleMatcher</Name>
+      <Link>Classes\PRLRuleMatcher</Link>
+    </Content>
+    <Content Include="AxClass\PRLRunCalculator">
+      <SubType>Content</SubType>
+      <Name>PRLRunCalculator</Name>
+      <Link>Classes\PRLRunCalculator</Link>
+    </Content>
+    <Content Include="AxClass\PRLRunContract">
+      <SubType>Content</SubType>
+      <Name>PRLRunContract</Name>
+      <Link>Classes\PRLRunContract</Link>
+    </Content>
+    <Content Include="AxClass\PRLRunController">
+      <SubType>Content</SubType>
+      <Name>PRLRunController</Name>
+      <Link>Classes\PRLRunController</Link>
+    </Content>
+    <Content Include="AxClass\PRLSuggestionContract">
+      <SubType>Content</SubType>
+      <Name>PRLSuggestionContract</Name>
+      <Link>Classes\PRLSuggestionContract</Link>
+    </Content>
+    <Content Include="AxClass\PRLTitleKey">
+      <SubType>Content</SubType>
+      <Name>PRLTitleKey</Name>
+      <Link>Classes\PRLTitleKey</Link>
+    </Content>
+    <Content Include="AxClass\PRLTitleRoles">
+      <SubType>Content</SubType>
+      <Name>PRLTitleRoles</Name>
+      <Link>Classes\PRLTitleRoles</Link>
+    </Content>
+    <Content Include="AxDataEntityView\PRLApprovedPayEntity">
+      <SubType>Content</SubType>
+      <Name>PRLApprovedPayEntity</Name>
+      <Link>Data Entities\PRLApprovedPayEntity</Link>
+    </Content>
+    <Content Include="AxDataEntityView\PRLEmployeeEntity">
+      <SubType>Content</SubType>
+      <Name>PRLEmployeeEntity</Name>
+      <Link>Data Entities\PRLEmployeeEntity</Link>
+    </Content>
+    <Content Include="AxDataEntityView\PRLPayRuleEntity">
+      <SubType>Content</SubType>
+      <Name>PRLPayRuleEntity</Name>
+      <Link>Data Entities\PRLPayRuleEntity</Link>
+    </Content>
+    <Content Include="AxDataEntityView\PRLRunEntity">
+      <SubType>Content</SubType>
+      <Name>PRLRunEntity</Name>
+      <Link>Data Entities\PRLRunEntity</Link>
+    </Content>
+    <Content Include="AxDataEntityView\PRLTitleMapEntity">
+      <SubType>Content</SubType>
+      <Name>PRLTitleMapEntity</Name>
+      <Link>Data Entities\PRLTitleMapEntity</Link>
+    </Content>
+    <Content Include="AxDataEntityView\PRLTitleSuggestionEntity">
+      <SubType>Content</SubType>
+      <Name>PRLTitleSuggestionEntity</Name>
+      <Link>Data Entities\PRLTitleSuggestionEntity</Link>
+    </Content>
+    <Content Include="AxEdt\PRLApprovedBy">
+      <SubType>Content</SubType>
+      <Name>PRLApprovedBy</Name>
+      <Link>Extended Data Types\PRLApprovedBy</Link>
+    </Content>
+    <Content Include="AxEdt\PRLDecidedDateTime">
+      <SubType>Content</SubType>
+      <Name>PRLDecidedDateTime</Name>
+      <Link>Extended Data Types\PRLDecidedDateTime</Link>
+    </Content>
+    <Content Include="AxEdt\PRLEmployeeId">
+      <SubType>Content</SubType>
+      <Name>PRLEmployeeId</Name>
+      <Link>Extended Data Types\PRLEmployeeId</Link>
+    </Content>
+    <Content Include="AxEdt\PRLHourlyRate">
+      <SubType>Content</SubType>
+      <Name>PRLHourlyRate</Name>
+      <Link>Extended Data Types\PRLHourlyRate</Link>
+    </Content>
+    <Content Include="AxEdt\PRLHours">
+      <SubType>Content</SubType>
+      <Name>PRLHours</Name>
+      <Link>Extended Data Types\PRLHours</Link>
+    </Content>
+    <Content Include="AxEdt\PRLLevel">
+      <SubType>Content</SubType>
+      <Name>PRLLevel</Name>
+      <Link>Extended Data Types\PRLLevel</Link>
+    </Content>
+    <Content Include="AxEdt\PRLRawTitle">
+      <SubType>Content</SubType>
+      <Name>PRLRawTitle</Name>
+      <Link>Extended Data Types\PRLRawTitle</Link>
+    </Content>
+    <Content Include="AxEdt\PRLReason">
+      <SubType>Content</SubType>
+      <Name>PRLReason</Name>
+      <Link>Extended Data Types\PRLReason</Link>
+    </Content>
+    <Content Include="AxEdt\PRLRole">
+      <SubType>Content</SubType>
+      <Name>PRLRole</Name>
+      <Link>Extended Data Types\PRLRole</Link>
+    </Content>
+    <Content Include="AxEdt\PRLRuleId">
+      <SubType>Content</SubType>
+      <Name>PRLRuleId</Name>
+      <Link>Extended Data Types\PRLRuleId</Link>
+    </Content>
+    <Content Include="AxEdt\PRLRunId">
+      <SubType>Content</SubType>
+      <Name>PRLRunId</Name>
+      <Link>Extended Data Types\PRLRunId</Link>
+    </Content>
+    <Content Include="AxEdt\PRLSuggestionId">
+      <SubType>Content</SubType>
+      <Name>PRLSuggestionId</Name>
+      <Link>Extended Data Types\PRLSuggestionId</Link>
+    </Content>
+    <Content Include="AxEdt\PRLSuggestionSource">
+      <SubType>Content</SubType>
+      <Name>PRLSuggestionSource</Name>
+      <Link>Extended Data Types\PRLSuggestionSource</Link>
+    </Content>
+    <Content Include="AxEnum\PRLDecisionStatus">
+      <SubType>Content</SubType>
+      <Name>PRLDecisionStatus</Name>
+      <Link>Base Enums\PRLDecisionStatus</Link>
+    </Content>
+    <Content Include="AxEnum\PRLLineStatus">
+      <SubType>Content</SubType>
+      <Name>PRLLineStatus</Name>
+      <Link>Base Enums\PRLLineStatus</Link>
+    </Content>
+    <Content Include="AxEnum\PRLRunStatus">
+      <SubType>Content</SubType>
+      <Name>PRLRunStatus</Name>
+      <Link>Base Enums\PRLRunStatus</Link>
+    </Content>
+    <Content Include="AxEnum\PRLSuggestionStatus">
+      <SubType>Content</SubType>
+      <Name>PRLSuggestionStatus</Name>
+      <Link>Base Enums\PRLSuggestionStatus</Link>
+    </Content>
+    <Content Include="AxLabelFile\PRL_en-US">
+      <SubType>Content</SubType>
+      <Name>PRL_en-US</Name>
+      <Link>Label Files\PRL_en-US</Link>
+    </Content>
+    <Content Include="AxMenuItemAction\PRLLineApprove">
+      <SubType>Content</SubType>
+      <Name>PRLLineApprove</Name>
+      <Link>Action Menu Items\PRLLineApprove</Link>
+    </Content>
+    <Content Include="AxMenuItemAction\PRLRunCalculate">
+      <SubType>Content</SubType>
+      <Name>PRLRunCalculate</Name>
+      <Link>Action Menu Items\PRLRunCalculate</Link>
+    </Content>
+    <Content Include="AxMenuItemAction\PRLRunCreateJournal">
+      <SubType>Content</SubType>
+      <Name>PRLRunCreateJournal</Name>
+      <Link>Action Menu Items\PRLRunCreateJournal</Link>
+    </Content>
+    <Content Include="AxMenuItemAction\PRLRunReconcile">
+      <SubType>Content</SubType>
+      <Name>PRLRunReconcile</Name>
+      <Link>Action Menu Items\PRLRunReconcile</Link>
+    </Content>
+    <Content Include="AxMenuItemAction\PRLSuggestionAccept">
+      <SubType>Content</SubType>
+      <Name>PRLSuggestionAccept</Name>
+      <Link>Action Menu Items\PRLSuggestionAccept</Link>
+    </Content>
+    <Content Include="AxMenuItemAction\PRLSuggestionReject">
+      <SubType>Content</SubType>
+      <Name>PRLSuggestionReject</Name>
+      <Link>Action Menu Items\PRLSuggestionReject</Link>
+    </Content>
+    <Content Include="AxSecurityPrivilege\PRLDecide">
+      <SubType>Content</SubType>
+      <Name>PRLDecide</Name>
+      <Link>Security Privileges\PRLDecide</Link>
+    </Content>
+    <Content Include="AxSecurityPrivilege\PRLJournalCreate">
+      <SubType>Content</SubType>
+      <Name>PRLJournalCreate</Name>
+      <Link>Security Privileges\PRLJournalCreate</Link>
+    </Content>
+    <Content Include="AxSecurityPrivilege\PRLLoadAndCalculate">
+      <SubType>Content</SubType>
+      <Name>PRLLoadAndCalculate</Name>
+      <Link>Security Privileges\PRLLoadAndCalculate</Link>
+    </Content>
+    <Content Include="AxSecurityPrivilege\PRLLoadApprovedPay">
+      <SubType>Content</SubType>
+      <Name>PRLLoadApprovedPay</Name>
+      <Link>Security Privileges\PRLLoadApprovedPay</Link>
+    </Content>
+    <Content Include="AxSecurityPrivilege\PRLReconciliationRun">
+      <SubType>Content</SubType>
+      <Name>PRLReconciliationRun</Name>
+      <Link>Security Privileges\PRLReconciliationRun</Link>
+    </Content>
+    <Content Include="AxTable\PRLApprovedPay">
+      <SubType>Content</SubType>
+      <Name>PRLApprovedPay</Name>
+      <Link>Tables\PRLApprovedPay</Link>
+    </Content>
+    <Content Include="AxTable\PRLApprovedPayStaging">
+      <SubType>Content</SubType>
+      <Name>PRLApprovedPayStaging</Name>
+      <Link>Tables\PRLApprovedPayStaging</Link>
+    </Content>
+    <Content Include="AxTable\PRLDecision">
+      <SubType>Content</SubType>
+      <Name>PRLDecision</Name>
+      <Link>Tables\PRLDecision</Link>
+    </Content>
+    <Content Include="AxTable\PRLEmployeeStaging">
+      <SubType>Content</SubType>
+      <Name>PRLEmployeeStaging</Name>
+      <Link>Tables\PRLEmployeeStaging</Link>
+    </Content>
+    <Content Include="AxTable\PRLPayLine">
+      <SubType>Content</SubType>
+      <Name>PRLPayLine</Name>
+      <Link>Tables\PRLPayLine</Link>
+    </Content>
+    <Content Include="AxTable\PRLPayRule">
+      <SubType>Content</SubType>
+      <Name>PRLPayRule</Name>
+      <Link>Tables\PRLPayRule</Link>
+    </Content>
+    <Content Include="AxTable\PRLPayRuleStaging">
+      <SubType>Content</SubType>
+      <Name>PRLPayRuleStaging</Name>
+      <Link>Tables\PRLPayRuleStaging</Link>
+    </Content>
+    <Content Include="AxTable\PRLReconLine">
+      <SubType>Content</SubType>
+      <Name>PRLReconLine</Name>
+      <Link>Tables\PRLReconLine</Link>
+    </Content>
+    <Content Include="AxTable\PRLRun">
+      <SubType>Content</SubType>
+      <Name>PRLRun</Name>
+      <Link>Tables\PRLRun</Link>
+    </Content>
+    <Content Include="AxTable\PRLRunStaging">
+      <SubType>Content</SubType>
+      <Name>PRLRunStaging</Name>
+      <Link>Tables\PRLRunStaging</Link>
+    </Content>
+    <Content Include="AxTable\PRLTitleMap">
+      <SubType>Content</SubType>
+      <Name>PRLTitleMap</Name>
+      <Link>Tables\PRLTitleMap</Link>
+    </Content>
+    <Content Include="AxTable\PRLTitleMapStaging">
+      <SubType>Content</SubType>
+      <Name>PRLTitleMapStaging</Name>
+      <Link>Tables\PRLTitleMapStaging</Link>
+    </Content>
+    <Content Include="AxTable\PRLTitleSuggestion">
+      <SubType>Content</SubType>
+      <Name>PRLTitleSuggestion</Name>
+      <Link>Tables\PRLTitleSuggestion</Link>
+    </Content>
+    <Content Include="AxTable\PRLTitleSuggestionStaging">
+      <SubType>Content</SubType>
+      <Name>PRLTitleSuggestionStaging</Name>
+      <Link>Tables\PRLTitleSuggestionStaging</Link>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Action Menu Items" />
+    <Folder Include="Base Enums" />
+    <Folder Include="Classes" />
+    <Folder Include="Data Entities" />
+    <Folder Include="Extended Data Types" />
+    <Folder Include="Label Files" />
+    <Folder Include="Security Privileges" />
+    <Folder Include="Tables" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.Common.targets" />
+  <Import Project="$(BuildTasksDirectory)\Microsoft.Dynamics.Framework.Tools.BuildTasks.17.0.targets" />
+</Project>

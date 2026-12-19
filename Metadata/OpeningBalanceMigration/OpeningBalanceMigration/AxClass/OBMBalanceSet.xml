@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMBalanceSet</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Balances in accounting currency, debit positive, held per key and department.
+/// </summary>
+/// <remarks>
+/// The key is a main account, a customer or a vendor. Journal groups, expected balances and
+/// posted balances all use this class, which is why reconciliation can compare any two of them.
+/// Entries come back ordered by key and then department.
+/// </remarks>
+public final class OBMBalanceSet
+{
+    // Normalized key -> Map of normalized department -> [key, department, balance].
+    private Map departmentsByKey;
+    private int entryCount;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>new</Name>
+				<Source><![CDATA[
+    protected void new()
+    {
+        departmentsByKey = new Map(Types::String, Types::Class);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>construct</Name>
+				<Source><![CDATA[
+    public static OBMBalanceSet construct()
+    {
+        return new OBMBalanceSet();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>add</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Adds an amount to the balance of a key and department. A zero amount still creates the entry.
+    /// </summary>
+    /// <param name = "_key">The main account, customer or vendor.</param>
+    /// <param name = "_department">The department, or blank.</param>
+    /// <param name = "_amount">The amount, debit positive.</param>
+    public void add(str _key, str _department, AmountMST _amount)
+    {
+        Map         departments     = this.departmentsOf(_key, true);
+        str         departmentKey   = OBMKey::normalize(_department);
+        str         firstKey        = _key;
+        str         firstDepartment = _department;
+        AmountMST   balance;
+
+        if (departments.exists(departmentKey))
+        {
+            // The spelling seen first is kept, so a later difference in case does not rename the entry.
+            container entry = departments.lookup(departmentKey);
+
+            [firstKey, firstDepartment, balance] = entry;
+        }
+        else
+        {
+            entryCount++;
+        }
+
+        departments.insert(departmentKey, [firstKey, firstDepartment, balance + _amount]);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>contains</Name>
+				<Source><![CDATA[
+    public boolean contains(str _key, str _department)
+    {
+        Map departments = this.departmentsOf(_key, false);
+
+        return departments != null && departments.exists(OBMKey::normalize(_department));
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>amount</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Gets the balance of a key and department.
+    /// </summary>
+    /// <param name = "_key">The main account, customer or vendor.</param>
+    /// <param name = "_department">The department, or blank.</param>
+    /// <returns>The balance, or zero when there is no entry.</returns>
+    public AmountMST amount(str _key, str _department)
+    {
+        str         firstKey;
+        str         firstDepartment;
+        AmountMST   balance;
+
+        if (this.contains(_key, _department))
+        {
+            container entry = this.departmentsOf(_key, false).lookup(OBMKey::normalize(_department));
+
+            [firstKey, firstDepartment, balance] = entry;
+        }
+
+        return balance;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>elements</Name>
+				<Source><![CDATA[
+    public int elements()
+    {
+        return entryCount;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>entries</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Lists the entries ordered by key and then department.
+    /// </summary>
+    /// <returns>A list of [key, department, balance] containers.</returns>
+    public List entries()
+    {
+        List            result        = new List(Types::Container);
+        MapEnumerator   keyEnumerator = departmentsByKey.getEnumerator();
+
+        while (keyEnumerator.moveNext())
+        {
+            Map             departments          = keyEnumerator.currentValue();
+            MapEnumerator   departmentEnumerator = departments.getEnumerator();
+
+            while (departmentEnumerator.moveNext())
+            {
+                result.addEnd(departmentEnumerator.currentValue());
+            }
+        }
+
+        return result;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>departmentsOf</Name>
+				<Source><![CDATA[
+    private Map departmentsOf(str _key, boolean _createIfMissing)
+    {
+        str normalizedKey = OBMKey::normalize(_key);
+        Map departments;
+
+        if (departmentsByKey.exists(normalizedKey))
+        {
+            departments = departmentsByKey.lookup(normalizedKey);
+        }
+        else if (_createIfMissing)
+        {
+            departments = new Map(Types::String, Types::Container);
+            departmentsByKey.insert(normalizedKey, departments);
+        }
+
+        return departments;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

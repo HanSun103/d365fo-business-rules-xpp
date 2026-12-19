@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMCodeList</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Collects the rule codes of one row or batch, in the order they are added.
+/// </summary>
+public final class OBMCodeList
+{
+    private const str Separator = ';';
+
+    private OBMRuleCodes codes;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>addIf</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Adds a code when its rule applies. Callers add in code order, so the result is in code order.
+    /// </summary>
+    /// <param name = "_applies">Whether the rule fired.</param>
+    /// <param name = "_code">The rule code.</param>
+    public void addIf(boolean _applies, str _code)
+    {
+        if (!_applies)
+        {
+            return;
+        }
+
+        if (codes)
+        {
+            codes += Separator;
+        }
+
+        codes += _code;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>joined</Name>
+				<Source><![CDATA[
+    public OBMRuleCodes joined()
+    {
+        return codes;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

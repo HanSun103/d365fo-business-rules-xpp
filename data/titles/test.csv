@@ -1,0 +1,143 @@
+case,raw_title,right_role,kind,noc_title,noc_group
+T001,"Jr. HELP DESK ANLST, SYSTEMS",IT-SUPPORT,role,help desk analyst - systems,22221
+T002,Sr JAILER,,other occupation,jailer,43201
+T003,Jr. Checker,,generic word,checker,
+T004,Sr stock receiver,SHIPPER,role,stock receiver,14400
+T005,Sign And Display Leasing Agt,SALES-REP,role,sign and display leasing agent,64101
+T006,TYPIST (PT),OFFICE-CLERK,role,typist,14100
+T007,Salvage Clk (PT),STOREKEEPER,role,salvage clerk,14401
+T008,Senior Staffing Ofcr,HR-OFFICER,role,senior staffing officer,12101
+T009,Sr. Acctg And Fin Control Chief,FIN-MGR,role,accounting and financial control chief,10010
+T010,Division Ctrlr - Acctg,ACCOUNTANT,role,division controller - accounting,11100
+T011,PERS SELECTION OFCR,HR-OFFICER,role,personnel selection officer,12101
+T012,Jr. Intertype machine operator,,nearby occupation,Intertype machine operator,14112
+T013,Logistics Team Leader,SC-SUPV,role,logistics team leader,12013
+T014,Human Resources Secretary III,ADMIN-ASST,role,human resources secretary,13110
+T015,Freight Forwarding Clk,SHIPPER,role,freight forwarding clerk,14400
+T016,Feature Editor III,,other occupation,feature editor,51110
+T017,"Sr. SKIDDER, FRUIT PACKING",HANDLER,role,skidder - fruit packing,75101
+T018,Sr SOCIOLINGUIST,,other occupation,sociolinguist,41409
+T019,Telephone Equip Salesperson/Retail,,nearby occupation,telephone equipment salesperson - retail,64100
+T020,Tile Layer,,nearby occupation,tile layer,73101
+T021,SUPPLY CLK II,INVENTORY,role,supply clerk,14403
+T022,regional truck drvr,DRIVER,role,regional truck driver,73300
+T023,assigned public accountants chief,FIN-MGR,role,assigned public accountants chief,10010
+T024,PURCHASING CONTRACTS ADMIN,BUYER,role,purchasing contracts administrator,12102
+T025,Sr. DUMPSTER TRK DRVR,DRIVER,role,dumpster truck driver,73300
+T026,Sr. TECH TRANSLATOR,,other occupation,technical translator,51114
+T027,Sr FINANCE CHIEF,FIN-MGR,role,finance chief,10010
+T028,Human Resources Administrator II,ADMIN-ASST,role,human resources administrator,13110
+T029,FIN AUDIT MGR,FIN-MGR,role,financial audit manager,10010
+T030,MATLS COORDINATOR,BUYER,role,materials coordinator,12102
+T031,Jr. Financial Officer,BOOKKEEPER,role,financial officer,12200
+T032,Unmanned Aerial Sys (UAS) Maintainer,,nearby occupation,unmanned aerial system (UAS) maintainer,22301
+T033,MOTOR VEHICLE REPAIR SHOP COORD,LOGISTICS,role,motor vehicle repair shop coordinator,13201
+T034,shpg coordinator,LOGISTICS,role,shipping coordinator,13201
+T035,Air Trans Operations Supp Supv,SC-SUPV,role,air transport operations support supervisor,12013
+T036,Transportation Planning Coord II,LOGISTICS,role,transportation planning coordinator,13201
+T037,logistics spec,LOGISTICS,role,logistics specialist,13201
+T038,"FOOD CTRLR, INV",INVENTORY,role,food controller - inventory,14403
+T039,Jr. Grain Inspection Supv,,nearby occupation,grain inspection supervisor,22111
+T040,School Secretary,ADMIN-ASST,role,school secretary,13110
+T041,INVOICE CONTROL CLK,INVENTORY,role,invoice control clerk,14403
+T042,Jr. Recv Checker,SHIPPER,role,receiving checker,14400
+T043,Cost Accounting Supv,ACCOUNTANT,role,cost accounting supervisor,11100
+T044,Health Information Clk,OFFICE-CLERK,role,health information clerk,14100
+T045,aerodrome supervisor,SC-SUPV,role,aerodrome supervisor,12013
+T046,Conveyor Oper - Material Handling (Except Underground Mines),HANDLER,role,conveyor operator - material handling (except underground mines),75101
+T047,Ctrl Clk - Hotel And Restaurant,ACCT-CLERK,role,control clerk - hotel and restaurant,14200
+T048,Ctrlr,,generic word,controller,
+T049,NATIONAL SLS MGR,SALES-MGR,role,national sales manager,60010
+T050,CONSULTANT,,generic word,consultant,
+T051,Sr HELP DESK TECH AGT,IT-SUPPORT,role,help desk technical agent,22221
+T052,LUMBER TALLYMAN/WOMAN (FT),,nearby occupation,lumber tallyman/woman,14402
+T053,STOCK CLERK/PARTS AND EQUIP,STOREKEEPER,role,stock clerk - parts and equipment,14401
+T054,COST CLK,ACCT-CLERK,role,cost clerk,14200
+T055,Jr. Employment Supv,HR-OFFICER,role,employment supervisor,12101
+T056,INVOICE AND PURCHASE ORDER CHECKER,INVENTORY,role,invoice and purchase order checker,14403
+T057,Dangerous Goods Trk Drvr,DRIVER,role,dangerous goods truck driver,73300
+T058,Jr. Vault Clk,ACCT-CLERK,role,vault clerk,14200
+T059,INDEPENDENT PUBLIC ACCOUNTANTS CHIEF (PT),FIN-MGR,role,independent public accountants chief,10010
+T060,Laboratory Animal Veterinarian,,other occupation,laboratory animal veterinarian,31103
+T061,Sr. low-bed semi-trailer drvr,DRIVER,role,low-bed semi-trailer driver,73300
+T062,HOME ORGANIZER,,other occupation,home organizer,52121
+T063,spec,,generic word,specialist,
+T064,Automotive Parts Clk - Retail,STOREKEEPER,role,automotive parts clerk - retail,14401
+T065,MEETING COORD,,nearby occupation,meeting coordinator,12103
+T066,"Sr. LUMPER, MARINE CARGO HANDLING",,nearby occupation,lumper - marine cargo handling,75100
+T067,automobile parts counter sls clk/retail,STOREKEEPER,role,automobile parts counter sales clerk - retail,14401
+T068,EXPORT SLS MGR II,SALES-MGR,role,export sales manager,60010
+T069,Municipal Ofc Clk,OFFICE-CLERK,role,municipal office clerk,14100
+T070,Ship Supply Clk,INVENTORY,role,ship supply clerk,14403
+T071,Admin,,generic word,administrator,
+T072,Unit Clk,OFFICE-CLERK,role,unit clerk,14100
+T073,HELP DESK SPECIALIST (PT),IT-SUPPORT,role,help desk specialist,22221
+T074,Coord,,generic word,coordinator,
+T075,tax analyst,ACCOUNTANT,role,tax analyst,11100
+T076,Sls Planning Mgr II,SALES-MGR,role,sales planning manager,60010
+T077,Lumber Sls Rep/Whsl I,SALES-REP,role,lumber sales representative - wholesale,64101
+T078,ADMIN ASST - OFC,ADMIN-ASST,role,administrative assistant - office,13110
+T079,Agent (FT),,generic word,agent,
+T080,SYSTEMS TECH SUPP ANALYST,IT-SUPPORT,role,systems technical support analyst,22221
+T081,Acct Manager/Sls,SALES-MGR,role,account manager - sales,60010
+T082,Complaints Adjuster,,nearby occupation,complaints adjuster,64409
+T083,retail district mgr,SALES-MGR,role,retail district manager,60010
+T084,Recv Room Clerk (FT),SHIPPER,role,receiving room clerk,14400
+T085,Jr. Senior Bookkeeper,BOOKKEEPER,role,senior bookkeeper,12200
+T086,Journeyman/Woman Water Well Driller,,other occupation,journeyman/woman water well driller,72501
+T087,SUPERMARKET JIGGER OPERATOR (PT),HANDLER,role,supermarket jigger operator,75101
+T088,DOCTOR OF ACUPUNCTURE,,other occupation,doctor of acupuncture,32200
+T089,Rate Clk,ACCT-CLERK,role,rate clerk,14200
+T090,Labour Force Consultant,HR-OFFICER,role,labour force consultant,12101
+T091,Technical Support Rep/Information Technology (IT) II,IT-SUPPORT,role,technical support representative - information technology (IT),22221
+T092,RECV CLERK FOR RETURNED MERCHANDISE,SHIPPER,role,receiving clerk for returned merchandise,14400
+T093,LAND AGT,BUYER,role,land agent,12102
+T094,Purch Ctrl Clk,INVENTORY,role,purchasing control clerk,14403
+T095,Recruiting Ofcr,HR-OFFICER,role,recruiting officer,12101
+T096,Rep,,generic word,representative,
+T097,"INTERNAL AUDITORS SUPERVISOR, FINANCES I",ACCOUNTANT,role,internal auditors supervisor - finances,11100
+T098,Sr. trans route schedulers supervisor,SC-SUPV,role,transportation route schedulers supervisor,12013
+T099,SECRETARY-CLERK,ADMIN-ASST,role,secretary-clerk,13110
+T100,Tariff Clk,ACCT-CLERK,role,tariff clerk,14200
+T101,electric trk oper,HANDLER,role,electric truck operator,75101
+T102,Freight Checker,SHIPPER,role,freight checker,14400
+T103,LINE-HAUL DRVR,DRIVER,role,line-haul driver,73300
+T104,PRODUCTION ACCOUNTANT,ACCOUNTANT,role,production accountant,11100
+T105,Bookkeeping Clk,BOOKKEEPER,role,bookkeeping clerk,12200
+T106,Jr. purch contracts anlst,BUYER,role,purchasing contracts analyst,12102
+T107,"Cribber, Grain Elevator",HANDLER,role,cribber - grain elevator,75101
+T108,Sr. parts shipping mgr,SC-SUPV,role,parts shipping manager,12013
+T109,Jr. Hand Bundler,HANDLER,role,hand bundler,75101
+T110,Jr. acctg dept mgr,FIN-MGR,role,accounting department manager,10010
+T111,production expediter (FT),LOGISTICS,role,production expediter,13201
+T112,Sr. Janitorial Services Sls Rep,SALES-REP,role,janitorial services sales representative,64101
+T113,Asst,,generic word,assistant,
+T114,Delivery Services Sales Rep,SALES-REP,role,delivery services sales representative,64101
+T115,Records Support Clk,OFFICE-CLERK,role,records support clerk,14100
+T116,Jr. Technical Supp Agt,IT-SUPPORT,role,technical support agent,22221
+T117,Jr. Dist Ofcr,SC-SUPV,role,distribution officer,12013
+T118,Teleplay Writer - Screenwriter,,other occupation,teleplay writer - screenwriter,51111
+T119,COMM CONSTRUCTION PAINTER I,,nearby occupation,commercial construction painter,73112
+T120,aviation partsperson III,STOREKEEPER,role,aviation partsperson,14401
+T121,dietetics ofc clk - hospital,OFFICE-CLERK,role,dietetics office clerk - hospital,14100
+T122,BUDGET OFFICER,BOOKKEEPER,role,budget officer,12200
+T123,Claims Adjudicator - Employment Insurance (PT),,nearby occupation,claims adjudicator - employment insurance,12104
+T124,PURCH CONTRACTS OFCR,BUYER,role,purchasing contracts officer,12102
+T125,Lunch Asst,,other occupation,lunch assistant,45100
+T126,machine shop keeper,STOREKEEPER,role,machine shop keeper,14401
+T127,Finance Secretary,ADMIN-ASST,role,finance secretary,13110
+T128,GEOMATICS TECHNICIAN-GEOGRAPHICAL INFORMATION SYSTEMS (GIS) II,,nearby occupation,geomatics technician - geographical information systems (GIS),22214
+T129,Sls Coord/Whsl (Non-Technical),SALES-REP,role,sales coordinator - wholesale (non-technical),64101
+T130,Accts Pay And Rec Clerk III,ACCT-CLERK,role,accounts payable and receivable clerk,14200
+T131,Human Resources Tech,HR-OFFICER,role,human resources technician,12101
+T132,TAX EVALUATOR,ACCOUNTANT,role,tax evaluator,11100
+T133,anlst II,,generic word,analyst,
+T134,Manufacturer's Rep-Whsl (Non-Technical),SALES-REP,role,manufacturer's representative - wholesale (non-technical),64101
+T135,Logistician,LOGISTICS,role,logistician,13201
+T136,CHANNEL SLS MGR,SALES-MGR,role,channel sales manager,60010
+T137,PURCHASER I,BUYER,role,purchaser,12102
+T138,Small Engine Mechanic,,other occupation,small engine mechanic,72429
+T139,Long Haul Transport Drvr,DRIVER,role,long haul transport driver,73300
+T140,Ofcr,,generic word,officer,
+T141,SORTER,,generic word,sorter,
+T142,Sr FISHING MASTER,,other occupation,fishing master,83120

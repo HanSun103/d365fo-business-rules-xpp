@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMKey</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Builds the keys used to compare legacy values in memory.
+/// </summary>
+/// <remarks>
+/// D365 compares codes without regard to case. Keys of an in-memory map are normalized here
+/// so that the rules give the same answer as the database would.
+/// </remarks>
+public final class OBMKey
+{
+    // A tab cannot be part of a code loaded from a delimited file, so composed keys cannot collide.
+    private const str Separator = '\t';
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>normalize</Name>
+				<Source><![CDATA[
+    public static str normalize(str _value)
+    {
+        return strLwr(_value);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>compose</Name>
+				<Source><![CDATA[
+    public static str compose(str _first, str _second, str _third = '')
+    {
+        return OBMKey::normalize(_first) + Separator + OBMKey::normalize(_second) + Separator + OBMKey::normalize(_third);
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

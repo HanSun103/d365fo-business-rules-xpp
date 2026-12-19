@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLRuleMatcherTest</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Tests how the rule for a role, level, department and date is found: dates, blanks, the most
+/// specific rule, and ties.
+/// </summary>
+[SysTestTarget(classStr(PRLRuleMatcher), UtilElementType::Class)]
+public final class PRLRuleMatcherTest extends SysTestCase
+{
+    private PRLRuleMatcher matcher;
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>setUp</Name>
+				<Source><![CDATA[
+    public void setUp()
+    {
+        super();
+
+        matcher = PRLRuleMatcher::construct();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testNoRuleForTheRole</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testNoRuleForTheRole()
+    {
+        this.addRule('R1', 'PICKER', '', '', 20.0, mkDate(1, 1, 2027), dateNull());
+
+        this.assertEquals(0, this.bestCount('LEAD', '', '', mkDate(31, 1, 2027)), 'A rule for another role does not fit.');
+        this.assertEquals(0, this.bestCount('', '', '', mkDate(31, 1, 2027)), 'A blank role has no rule.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testValidFromAndValidToAreInclusive</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testValidFromAndValidToAreInclusive()
+    {
+        this.addRule('R1', 'PICKER', '', '', 20.0, mkDate(10, 1, 2027), mkDate(20, 1, 2027));
+
+        this.assertEquals(0, this.bestCount('PICKER', '', '', mkDate(9, 1, 2027)), 'The day before valid from does not fit.');
+        this.assertEquals('R1', this.bestRuleId('PICKER', '', '', mkDate(10, 1, 2027)), 'Valid from is inclusive.');
+        this.assertEquals('R1', this.bestRuleId('PICKER', '', '', mkDate(20, 1, 2027)), 'Valid to is inclusive.');
+        this.assertEquals(0, this.bestCount('PICKER', '', '', mkDate(21, 1, 2027)), 'The day after valid to does not fit.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testBlankValidToHasNoEnd</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testBlankValidToHasNoEnd()
+    {
+        this.addRule('R1', 'PICKER', '', '', 20.0, mkDate(1, 1, 2027), dateNull());
+        this.addRule('R2', 'LEAD', '', '', 30.0, mkDate(1, 1, 2027), dateMax());
+
+        this.assertEquals('R1', this.bestRuleId('PICKER', '', '', mkDate(31, 12, 2099)), 'A blank valid to means no end.');
+        this.assertEquals('R2', this.bestRuleId('LEAD', '', '', mkDate(31, 12, 2099)), 'The stored form of no end, the maximum date, means the same.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testBlankOnARuleMeansAny</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testBlankOnARuleMeansAny()
+    {
+        this.addRule('R1', 'PICKER', '', '', 20.0, mkDate(1, 1, 2027), dateNull());
+
+        this.assertEquals('R1', this.bestRuleId('PICKER', 'L2', 'WHSE', mkDate(31, 1, 2027)), 'A rule without level and department fits every level and department.');
+        this.assertEquals('R1', this.bestRuleId('PICKER', '', '', mkDate(31, 1, 2027)), 'It also fits an employee without level and department.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testBlankOnALineIsAValue</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testBlankOnALineIsAValue()
+    {
+        this.addRule('R1', 'PICKER', 'L2', '', 22.0, mkDate(1, 1, 2027), dateNull());
+        this.addRule('R2', 'PICKER', '', 'WHSE', 21.0, mkDate(1, 1, 2027), dateNull());
+
+        this.assertEquals(0, this.bestCount('PICKER', '', '', mkDate(31, 1, 2027)), 'An employee without level and department fits neither rule.');
+        this.assertEquals('R2', this.bestRuleId('PICKER', '', 'WHSE', mkDate(31, 1, 2027)), 'A blank level fits only a rule for any level.');
+        this.assertEquals('R1', this.bestRuleId('PICKER', 'L2', '', mkDate(31, 1, 2027)), 'A blank department fits only a rule for any department.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testMostSpecificRuleWins</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testMostSpecificRuleWins()
+    {
+        this.addRule('R1', 'PICKER', '', '', 20.0, mkDate(1, 1, 2027), dateNull());
+        this.addRule('R2', 'PICKER', 'L2', '', 22.0, mkDate(1, 1, 2027), dateNull());
+        this.addRule('R3', 'PICKER', 'L2', 'WHSE', 23.0, mkDate(1, 1, 2027), dateNull());
+
+        this.assertEquals('R3', this.bestRuleId('PICKER', 'L2', 'WHSE', mkDate(31, 1, 2027)), 'Level and department beat level alone.');
+        this.assertEquals('R2', this.bestRuleId('PICKER', 'L2', 'YARD', mkDate(31, 1, 2027)), 'Level alone beats no level.');
+        this.assertEquals('R1', this.bestRuleId('PICKER', 'L1', 'YARD', mkDate(31, 1, 2027)), 'The general rule is left for everyone else.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testLevelRuleAndDepartmentRuleTie</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testLevelRuleAndDepartmentRuleTie()
+    {
+        // Same rate on purpose: a tie is a tie even when both rules would pay the same.
+        this.addRule('R1', 'PICKER', 'L2', '', 22.0, mkDate(1, 1, 2027), dateNull());
+        this.addRule('R2', 'PICKER', '', 'WHSE', 22.0, mkDate(1, 1, 2027), dateNull());
+
+        this.assertEquals(2, this.bestCount('PICKER', 'L2', 'WHSE', mkDate(31, 1, 2027)), 'Nothing says whether level or department matters more.');
+        this.assertEquals('', this.bestRuleId('PICKER', 'L2', 'WHSE', mkDate(31, 1, 2027)), 'A tie has no single rule.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testRuleOutsideItsDatesDoesNotCount</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testRuleOutsideItsDatesDoesNotCount()
+    {
+        this.addRule('R1', 'PICKER', '', '', 20.0, mkDate(1, 1, 2027), dateNull());
+        this.addRule('R2', 'PICKER', 'L2', '', 22.0, mkDate(1, 1, 2027), mkDate(15, 1, 2027));
+        this.addRule('R3', 'PICKER', '', 'WHSE', 21.0, mkDate(16, 1, 2027), dateNull());
+
+        this.assertEquals('R2', this.bestRuleId('PICKER', 'L2', 'WHSE', mkDate(15, 1, 2027)), 'On the 15th only the level rule is specific.');
+        this.assertEquals('R3', this.bestRuleId('PICKER', 'L2', 'WHSE', mkDate(16, 1, 2027)), 'An ended rule neither wins nor ties.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testCodesAreComparedWithoutCase</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testCodesAreComparedWithoutCase()
+    {
+        this.addRule('R1', 'Picker', 'l2', 'Whse', 23.0, mkDate(1, 1, 2027), dateNull());
+
+        this.assertEquals('R1', this.bestRuleId('PICKER', 'L2', 'WHSE', mkDate(31, 1, 2027)), 'Role, level and department are compared without regard to case.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testOnlyRuleNeedsExactlyOne</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testOnlyRuleNeedsExactlyOne()
+    {
+        this.assertEquals('', PRLRuleMatcher::onlyRule(new List(Types::Record)).RuleId, 'No rule gives an empty record.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>addRule</Name>
+				<Source><![CDATA[
+    private void addRule(PRLRuleId _ruleId, PRLRole _role, PRLLevel _level, DimensionValue _department, PRLHourlyRate _rate, date _validFrom, date _validTo)
+    {
+        PRLPayRule rule;
+
+        rule.RuleId     = _ruleId;
+        rule.Role       = _role;
+        rule.Level      = _level;
+        rule.Department = _department;
+        rule.HourlyRate = _rate;
+        rule.ValidFrom  = _validFrom;
+        rule.ValidTo    = _validTo;
+
+        matcher.add(rule);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>bestCount</Name>
+				<Source><![CDATA[
+    private int bestCount(PRLRole _role, PRLLevel _level, DimensionValue _department, date _date)
+    {
+        return matcher.bestRules(_role, _level, _department, _date).elements();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>bestRuleId</Name>
+				<Source><![CDATA[
+    private PRLRuleId bestRuleId(PRLRole _role, PRLLevel _level, DimensionValue _department, date _date)
+    {
+        return PRLRuleMatcher::onlyRule(matcher.bestRules(_role, _level, _department, _date)).RuleId;
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

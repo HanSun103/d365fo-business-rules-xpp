@@ -1,0 +1,22 @@
+line_number,employee,code,change
+6,E-1006,P01,raw_title 'Territory Rep' -> 'Sls Support - Temp'
+24,E-1024,P01,raw_title 'Parts Clk' -> ''
+33,E-1033,P01,raw_title 'Parts Supv' -> 'Lead Hand - Parts'
+31,E-1031,P01,raw_title 'Service Admin' -> 'Svc Coord'
+31,E-1031,P07,approved file: row of 2211.00 removed
+41,E-1018,P02,copy of line 18
+18,E-1018,P02,unchanged; line 41 is the same employee
+40,E-1040,P03,rule R18: valid_to '' -> '2026-12-31'
+28,E-1028,P04,new rule R26 for HANDLER LEAD at 23.50 from 2027-01-01; level '' -> 'LEAD'
+39,E-1039,P05,rule R06: valid_to '' -> '2027-01-10'; new rule R06-B for BUYER at 38.50 from 2027-01-11; approved file: amount '3085.50' -> '3176.25'
+37,E-1037,P05,rule R02: valid_to '' -> '2027-01-08'; new rule R02-B for ACCOUNTANT at 43.25 from 2027-01-09
+37,E-1037,P08,rule R02: valid_to '' -> '2027-01-08'; new rule R02-B for ACCOUNTANT at 43.25 from 2027-01-09
+12,E-1012,P06,hours '88.00' -> '0.00'
+22,E-1022,P06,hours '40.75' -> '-8.00'
+22,E-1022,P07,approved file: row of 1175.64 removed
+38,E-1038,P07,approved file: row of 3031.88 removed
+3,E-1003,P08,approved file: amount '3102.00' -> '3120.00'
+20,E-1020,P08,approved file: amount '2538.80' -> '2583.80'
+35,E-1035,P08,approved file: amount '2536.88' -> '2563.88'
+16,E-1016,P08,hours '88.00' -> '80.00'
+,E-0987,P09,approved file: 1942.50 added for someone who is not in the run

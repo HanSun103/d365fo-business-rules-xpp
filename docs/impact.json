@@ -1,0 +1,317 @@
+{
+  "how_to_reproduce": "uv run python tools/impact_report.py",
+  "python": "3.13.12",
+  "clean_sample": {
+    "command": "uv run python -m obm_reference run --data data/clean --out out/clean",
+    "trial_balance_rows": 40,
+    "open_item_rows": 31,
+    "rows_rejected": 0,
+    "gates_fired": [],
+    "journal_lines": 47,
+    "ledger_entries": 78,
+    "party_transactions": 31,
+    "reconciliation_lines": 31,
+    "reconciliation_status": "Reconciled",
+    "residual_difference": "0.00",
+    "seconds_validate_to_reconcile": 0.001
+  },
+  "defect_sample": {
+    "command": "uv run python -m obm_reference run --data data/defects --out out/defects",
+    "trial_balance_rows": 40,
+    "open_item_rows": 31,
+    "defects_seeded": 28,
+    "defects_caught": 28,
+    "defects_missed": 0,
+    "false_positives": 0,
+    "gates_fired": [
+      "B01",
+      "B02",
+      "B03",
+      "B04"
+    ],
+    "seconds_validate": 0.0
+  },
+  "volume_generation": {
+    "command": "uv run python -m obm_reference generate --out out/volume",
+    "seed": 2027,
+    "seeded_defect_records": 108,
+    "seconds": 0.137
+  },
+  "volume_clean": {
+    "command": "uv run python -m obm_reference run --data out/volume/clean --out out/volume/clean_result",
+    "trial_balance_rows": 200,
+    "open_item_rows": 5000,
+    "rows_rejected": 0,
+    "gates_fired": [],
+    "journal_lines": 5064,
+    "ledger_entries": 10064,
+    "party_transactions": 5000,
+    "reconciliation_lines": 296,
+    "reconciliation_status": "Reconciled",
+    "residual_difference": "0.00",
+    "seconds_validate_to_reconcile": 0.14
+  },
+  "volume_defects": {
+    "command": "uv run python -m obm_reference run --data out/volume/defects --out out/volume/defects_result",
+    "trial_balance_rows": 200,
+    "open_item_rows": 5000,
+    "defects_seeded": 108,
+    "defects_caught": 108,
+    "defects_missed": 0,
+    "false_positives": 0,
+    "gates_fired": [
+      "B01",
+      "B02",
+      "B03",
+      "B04"
+    ],
+    "seconds_validate": 0.019
+  },
+  "fault_injection_clean_sample": {
+    "command": "uv run python -m obm_reference faults --data data/clean --out out/faults",
+    "faults_injected": 10,
+    "faults_detected": 10,
+    "faults": {
+      "amount_edited": {
+        "expected_checks": "Clearing;Control;Customer",
+        "failed_checks": "Clearing;Control;Customer"
+      },
+      "line_deleted": {
+        "expected_checks": "Clearing;Control;Vendor",
+        "failed_checks": "Clearing;Control;Vendor"
+      },
+      "wrong_customer": {
+        "expected_checks": "Customer",
+        "failed_checks": "Customer"
+      },
+      "wrong_control_account": {
+        "expected_checks": "Control;MainAccount",
+        "failed_checks": "Control;MainAccount"
+      },
+      "wrong_exchange_rate": {
+        "expected_checks": "Clearing;Control;Vendor",
+        "failed_checks": "Clearing;Control;Vendor"
+      },
+      "wrong_department": {
+        "expected_checks": "MainAccount",
+        "failed_checks": "MainAccount"
+      },
+      "journal_not_posted": {
+        "expected_checks": "Clearing;Control;Vendor",
+        "failed_checks": "Clearing;Control;Vendor"
+      },
+      "extra_manual_line": {
+        "expected_checks": "Clearing;MainAccount",
+        "failed_checks": "Clearing;MainAccount"
+      },
+      "line_duplicated": {
+        "expected_checks": "Clearing;Control;Customer",
+        "failed_checks": "Clearing;Control;Customer"
+      },
+      "wrong_offset_account": {
+        "expected_checks": "Clearing;MainAccount",
+        "failed_checks": "Clearing;MainAccount"
+      }
+    }
+  },
+  "fault_injection_volume": {
+    "command": "uv run python -m obm_reference faults --data out/volume/clean --out out/volume/faults",
+    "faults_injected": 10,
+    "faults_detected": 10,
+    "faults": {
+      "amount_edited": {
+        "expected_checks": "Clearing;Control;Customer",
+        "failed_checks": "Clearing;Control;Customer"
+      },
+      "line_deleted": {
+        "expected_checks": "Clearing;Control;Vendor",
+        "failed_checks": "Clearing;Control;Vendor"
+      },
+      "wrong_customer": {
+        "expected_checks": "Customer",
+        "failed_checks": "Customer"
+      },
+      "wrong_control_account": {
+        "expected_checks": "Control;MainAccount",
+        "failed_checks": "Control;MainAccount"
+      },
+      "wrong_exchange_rate": {
+        "expected_checks": "Clearing;Control;Vendor",
+        "failed_checks": "Clearing;Control;Vendor"
+      },
+      "wrong_department": {
+        "expected_checks": "MainAccount",
+        "failed_checks": "MainAccount"
+      },
+      "journal_not_posted": {
+        "expected_checks": "Clearing;Control;Vendor",
+        "failed_checks": "Clearing;Control;Vendor"
+      },
+      "extra_manual_line": {
+        "expected_checks": "Clearing;MainAccount",
+        "failed_checks": "Clearing;MainAccount"
+      },
+      "line_duplicated": {
+        "expected_checks": "Clearing;Control;Customer",
+        "failed_checks": "Clearing;Control;Customer"
+      },
+      "wrong_offset_account": {
+        "expected_checks": "Clearing;MainAccount",
+        "failed_checks": "Clearing;MainAccount"
+      }
+    }
+  },
+  "tests": {
+    "command": "uv run pytest",
+    "tests": 318,
+    "passed": 318,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 6.554
+  },
+  "mutation_check": {
+    "command": "uv run python tools/mutation_check.py",
+    "mutations": 75,
+    "killed": 75,
+    "survivors": [],
+    "seconds": 113.081
+  },
+  "pay_rules": {
+    "clean_sample": {
+      "command": "uv run python -m pay_reference run --data data/pay/clean --out out/pay_clean",
+      "people_processed": 40,
+      "matching_approved_file": 40,
+      "share_matching_percent": 100.0,
+      "lines_open": 0,
+      "total_pay": "90294.35",
+      "journal_lines": 5,
+      "reconciliation_status": "Reconciled",
+      "residual_difference": "0.00",
+      "seconds_calculate_to_reconcile": 0.001
+    },
+    "exceptions_sample": {
+      "command": "uv run python -m pay_reference run --data data/pay/exceptions --out out/pay_exceptions",
+      "people_processed": 41,
+      "matching_approved_file": 27,
+      "share_matching_percent": 65.9,
+      "codes_seeded": 21,
+      "codes_caught": 21,
+      "codes_missed": 0,
+      "false_alarms": 0,
+      "lines_open": 18,
+      "seconds_calculate": 0.001
+    },
+    "review_sample": {
+      "command": "uv run python -m pay_reference run --data data/pay/exceptions --review data/pay/review --out out/pay_review",
+      "lines_open_before": 18,
+      "lines_open_after": 14,
+      "suggestions": {
+        "Accepted": 1,
+        "Rejected": 1,
+        "New": 1
+      },
+      "decisions": {
+        "Counts": 3,
+        "Refused": 1,
+        "Lapsed": 1
+      }
+    },
+    "volume_generation": {
+      "command": "uv run python -m pay_reference generate --out out/pay_volume",
+      "seed": 2027,
+      "seeded_codes": 114,
+      "seconds": 0.058
+    },
+    "volume_clean": {
+      "command": "uv run python -m pay_reference run --data out/pay_volume/clean --out out/pay_volume/clean_result",
+      "people_processed": 2000,
+      "matching_approved_file": 2000,
+      "share_matching_percent": 100.0,
+      "lines_open": 0,
+      "total_pay": "4409802.34",
+      "journal_lines": 7,
+      "reconciliation_status": "Reconciled",
+      "residual_difference": "0.00",
+      "seconds_calculate_to_reconcile": 0.085
+    },
+    "volume_exceptions": {
+      "command": "uv run python -m pay_reference run --data out/pay_volume/exceptions --out out/pay_volume/exceptions_result",
+      "people_processed": 2006,
+      "matching_approved_file": 1927,
+      "share_matching_percent": 96.1,
+      "codes_seeded": 114,
+      "codes_caught": 114,
+      "codes_missed": 0,
+      "false_alarms": 0,
+      "lines_open": 99,
+      "seconds_calculate": 0.088
+    },
+    "fault_injection_clean_sample": {
+      "command": "uv run python -m pay_reference faults --data data/pay/clean --out out/pay_faults",
+      "faults_injected": 5,
+      "faults_detected": 5,
+      "faults": {
+        "amount_edited": {
+          "expected_checks": "Accrual;Expense",
+          "failed_checks": "Accrual;Expense"
+        },
+        "wrong_department": {
+          "expected_checks": "Expense",
+          "failed_checks": "Expense"
+        },
+        "line_deleted": {
+          "expected_checks": "Accrual;Expense",
+          "failed_checks": "Accrual;Expense"
+        },
+        "not_posted": {
+          "expected_checks": "Accrual;Expense",
+          "failed_checks": "Accrual;Expense"
+        },
+        "extra_line": {
+          "expected_checks": "Accrual;Expense",
+          "failed_checks": "Accrual;Expense"
+        }
+      }
+    },
+    "fault_injection_volume": {
+      "command": "uv run python -m pay_reference faults --data out/pay_volume/clean --out out/pay_volume/faults",
+      "faults_injected": 5,
+      "faults_detected": 5,
+      "faults": {
+        "amount_edited": {
+          "expected_checks": "Accrual;Expense",
+          "failed_checks": "Accrual;Expense"
+        },
+        "wrong_department": {
+          "expected_checks": "Expense",
+          "failed_checks": "Expense"
+        },
+        "line_deleted": {
+          "expected_checks": "Accrual;Expense",
+          "failed_checks": "Accrual;Expense"
+        },
+        "not_posted": {
+          "expected_checks": "Accrual;Expense",
+          "failed_checks": "Accrual;Expense"
+        },
+        "extra_line": {
+          "expected_checks": "Accrual;Expense",
+          "failed_checks": "Accrual;Expense"
+        }
+      }
+    },
+    "tests": {
+      "command": "uv run pytest reference/tests/pay",
+      "tests": 147,
+      "passed": 147,
+      "failed": 0,
+      "skipped": 0
+    },
+    "mutation_check": {
+      "command": "uv run python tools/mutation_check.py",
+      "mutations": 28,
+      "killed": 28,
+      "survivors": []
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "how_to_reproduce": "uv run python ai_test/score.py",
+  "titles": 142,
+  "with_a_right_role": 106,
+  "text_matching_thresholds": {
+    "best": 0.3,
+    "cautious": 0.7
+  },
+  "results": {
+    "exact match": {
+      "right_role": 0,
+      "rightly_silent": 36,
+      "silent_but_role_exists": 106,
+      "wrong_role": 0,
+      "research_needed": 142
+    },
+    "text, best": {
+      "right_role": 58,
+      "rightly_silent": 18,
+      "silent_but_role_exists": 10,
+      "wrong_role": 56,
+      "research_needed": 84
+    },
+    "text, cautious": {
+      "right_role": 14,
+      "rightly_silent": 33,
+      "silent_but_role_exists": 88,
+      "wrong_role": 7,
+      "research_needed": 128
+    },
+    "AI run 1": {
+      "right_role": 68,
+      "rightly_silent": 36,
+      "silent_but_role_exists": 31,
+      "wrong_role": 7,
+      "research_needed": 74
+    },
+    "AI run 2": {
+      "right_role": 66,
+      "rightly_silent": 36,
+      "silent_but_role_exists": 32,
+      "wrong_role": 8,
+      "research_needed": 76
+    },
+    "AI run 3": {
+      "right_role": 64,
+      "rightly_silent": 36,
+      "silent_but_role_exists": 34,
+      "wrong_role": 8,
+      "research_needed": 78
+    }
+  },
+  "ai": [
+    {
+      "run": "1",
+      "model_requested": "claude-opus-5-5",
+      "models_used": [
+        "claude-opus-5-5"
+      ],
+      "effort": "low",
+      "seconds": 116.5,
+      "list_price_usd": 0.3482
+    },
+    {
+      "run": "2",
+      "model_requested": "claude-opus-5-5",
+      "models_used": [
+        "claude-opus-5-5"
+      ],
+      "effort": "low",
+      "seconds": 120.5,
+      "list_price_usd": 0.2667
+    },
+    {
+      "run": "3",
+      "model_requested": "claude-opus-5-5",
+      "models_used": [
+        "claude-opus-5-5"
+      ],
+      "effort": "low",
+      "seconds": 113.8,
+      "list_price_usd": 0.2518
+    }
+  ]
+}

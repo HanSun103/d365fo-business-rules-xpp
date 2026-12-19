@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PRLRunController</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Base controller of the pay run operations. Each operation runs now or in batch.
+/// </summary>
+public abstract class PRLRunController extends SysOperationServiceController
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>new</Name>
+				<Source><![CDATA[
+    protected void new(IdentifierName _className, IdentifierName _methodName)
+    {
+        super(_className, _methodName, SysOperationExecutionMode::Synchronous);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>runFromArgs</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Starts the operation. When the caller is a pay run record, the dialog opens on that run.
+    /// </summary>
+    /// <param name = "_args">The arguments of the menu item.</param>
+    public void runFromArgs(Args _args)
+    {
+        this.parmArgs(_args);
+
+        if (_args && _args.dataset() == tableNum(PRLRun))
+        {
+            PRLRun          callerRun = _args.record();
+            PRLRunContract  contract  = this.getDataContractObject();
+
+            contract.parmRunId(callerRun.RunId);
+        }
+
+        this.startOperation();
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>
