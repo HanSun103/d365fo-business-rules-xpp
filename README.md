@@ -1,108 +1,127 @@
 # Business rules to X++ for Dynamics 365 F&O
 
-Two worked examples of turning written business rules into X++ for Dynamics 365 Finance &
-Operations, each with a separate check of the result.
+Business rules for opening balances and pay, turned into X++, with a check that shows whether the result
+is right. Anything unclear goes to a person.
 
-1. **Opening balances:** move a trial balance and open invoices into D365 and reconcile what was
-   posted against the old system.
-2. **Pay rules:** turn an approved pay spreadsheet into rules by role, level and department. Any
-   unclear case stops and waits for a person.
+**[Open the live results page](https://hansun103.github.io/d365fo-business-rules-xpp/)** · [How it works](#how-it-works) · [Gallery](#gallery) · [Technology](#technology) · [Limits](#known-limits)
 
-> **Status: the X++ has not been compiled or run in D365.** I built this as a personal
-> project to learn X++, with AI agents writing most of the code and text, and have no D365
-> developer environment. What does run is a
-> separate Python implementation of the same rules, and it produced every result below.
-> The X++ is checked for structure and for references to real D365 fields, which is
-> not the same as compiling it. All people, companies and amounts are synthetic.
+> **Status: the X++ has not been compiled or run in D365.** This is a personal project to learn X++, with AI agents
+> writing most of the code and text. I have no D365 developer environment. A separate Python version of the same rules
+> does run and produced the results below. The AI results come from recorded runs. All people, companies and amounts
+> are invented.
 
-**See it work:** open the [results page](https://hansun103.github.io/d365fo-business-rules-xpp/). Choose a mistake and watch
-which check finds it, or open a pay line to see how its amount was reached.
+[![Python tests and static checks](https://github.com/HanSun103/d365fo-business-rules-xpp/actions/workflows/checks.yml/badge.svg)](https://github.com/HanSun103/d365fo-business-rules-xpp/actions/workflows/checks.yml) Python tests and static checks, not a D365 build.
 
-## Example 1: opening balances
+## Objective
 
-At go-live the ledger, customer balances and vendor balances must agree with the old system to
-the cent. The hard mistakes are the ones that leave the totals correct.
+When a company moves to a new ERP, two things are easy to get wrong:
 
-```
-CSV files > Data management > validate rows and batch > 3 unposted journals
-          > finance reviews and posts > reconcile posted against source, line by line
-```
+| Problem | What this project does |
+|---|---|
+| The totals match, but an invoice sits on the wrong customer | Compares every account, customer and vendor with the data taken from the old system, to the cent |
+| Pay rules are spread over spreadsheets, job titles and people's heads | Turns them into written rules, applies exactly one to each line, and stops when none or two fit |
 
-- 13 row rules and 8 batch rules, each with a code, so every rejected row says why.
-- One bad row stops the whole batch.
-- A clearing account ends at zero only if the ledger and the invoices agree.
-- Reconciliation goes down to each customer and vendor, and looks for what is missing and for what
-  nobody expected.
+## Mission
 
-## Example 2: pay rules
+**Let software and AI take the routine work. Keep the decisions with the people who know the business.**
 
-```
-raw title > approved role > most specific rule > hours x rate > compare with approved file
-                                              \ unclear: wait for a person
-```
+- No guessing: an unclear line waits for a person.
+- No hidden differences: there is no tolerance, and every difference is shown.
+- AI only suggests. It never approves and never posts.
 
-- Exactly one rule applies, or the line waits. A gap, a tie or a rate change inside the period is
-  never guessed.
-- A person can approve an amount once, with a reason. If anything about the case changes later, the
-  approval no longer counts.
-- The person who created the run cannot approve its exceptions.
-- No pay journal is created while a line is open.
+## Impact
 
-## Where AI helps, and where it does not
-
-Old systems hold titles such as `Sr Acctg Clk - A/P`. AI suggests which standard role is meant, and
-a person approves it. AI never sees names or pay, never sets an amount, and everything works
-without it.
-
-I tested it on 142 titles: 130 from Statistics Canada's official list, roughened by a script, and 12
-single words such as `Supervisor`. 36 have no right role on purpose, so some should go to a person.
-
-| Method | Right role | Wrong role | Still need a person |
-|---|---|---|---|
-| Text matching, best setting | 58 | 56 | 84 |
-| Text matching, cautious setting | 14 | 7 | 128 |
-| AI, three runs | 64 to 68 | 7 or 8 | 74 to 78 |
-
-At the same number of wrong suggestions (7 or 8), AI settled 64 to 68 titles and text matching 14.
-About half of the titles still need a person. The method and all results are in
-[docs/AI_TEST.md](docs/AI_TEST.md).
-
-### Can AI learn the pay rules by itself?
-
-I also tested AI on weekly pay at a made-up company with overtime, acting pay, call-ins and premiums.
-AI proposes the hours and rates, a program does the arithmetic, and payroll reviews. Each version ran five
-times on new lines that were kept back for the final runs.
-
-| What AI got | Past lines clean, simpler rules (37 lines) | Past lines with mistakes and changed rules (41 lines) |
+| Question | Test | Result |
 |---|---|---|
-| Past pay lines only | 5 of 5 runs all right | 0 of 5 |
-| Past lines with earning codes | not tested | 0 of 5 |
-| Past lines and the written rules | not tested | 5 of 5 |
+| Are bad rows stopped? | 5,200 opening balance rows and 2,006 pay lines with planted errors | 222 of 222 expected findings, 0 false alarms |
+| Are mistakes found after the journals exist? | 15 planted mistakes (10 in balances, 5 in pay), in simulated posting | 15 of 15 found |
+| Would a wrong rule be noticed? | 83 small changes to the rule code, one at a time | 83 of 83 noticed by a test |
+| Can AI sort out old job titles? | 142 titles, compared with matching by spelling. Both had 7 or 8 wrong | AI named the right role for 64 to 68, spelling for 14 |
+| Can AI work out pay from messy past lines? | 41 new lines, five runs | 0 of 5 runs all right |
+| And when it also gets the written rules? | The same 41 lines, five runs | **5 of 5 runs all right** |
 
-With clean data and simpler rules, AI worked out the rules alone. With messy data it was right in 159 of 170 answers
-on weeks like the past ones. It paid wrongly mostly where a case had never come up or a rule had changed. I designed
-the messy case so that the past lines are not enough. The method, every run and the limits are in [docs/POLICY_TEST.md](docs/POLICY_TEST.md).
+**What this could mean in a real project:** mistakes show up before go-live instead of after it, and people spend their
+time on the few lines that need a decision. That is the aim, not a measured result.
 
-## Measured results
+The errors were designed for these tests, so this is not a detection rate for real data. Time and money saved were not
+measured. The two pay tests with AI use a separate, harder set of pay rules than Example 2 below.
 
-These come from the Python reference on synthetic data, with simulated D365 posting. The errors were
-designed for the test, one rule at a time, so the table shows that the rules work as written. It is not
-a detection rate for real data. [docs/impact.json](docs/impact.json) holds
-every figure with the command that reproduces it.
+Every figure can be recalculated from the files here: [impact.json](docs/impact.json), [title test](docs/AI_TEST.md),
+[pay test](docs/POLICY_TEST.md).
 
-| What was tested | Opening balances | Pay rules |
+## How it works
+
+```mermaid
+flowchart TD
+    A["Data from the old system"] --> B{{"Do the rules clearly apply?"}}
+    B -- "No" --> P["A person corrects or decides"]
+    P --> B
+    AI["AI suggests what an old job title means"] -.-> P
+    B -- "Yes" --> J["Create journals, not posted yet"]
+    J --> F["Finance reviews and posts"]
+    F --> R{{"Does every balance match?"}}
+    R -- "Yes" --> D["Reconciled"]
+    R -- "No" --> X["Show where it differs and by how much. A person investigates"]
+    style P stroke-width:4px
+    style F stroke-width:4px
+    style X stroke-width:4px
+```
+
+The thick boxes are steps that need a person.
+
+| | Example 1: opening balances | Example 2: pay rules |
 |---|---|---|
-| Size of the large run | 5,200 rows | 2,006 pay lines |
-| Expected findings from planted errors, reported | 108 of 108 | 114 of 114 |
-| False alarms | 0 | 0 |
-| Kinds of mistakes made after the journals were created, found | 10 of 10 | 5 of 5 |
-| Difference left on correct data | 0.00 | 0.00 |
-| Single changes to the rule code, noticed by a test | 50 of 50 | 33 of 33 |
+| Input | Trial balance and open invoices | Job titles, hours, rates and an approved pay file |
+| Main rule | One bad row stops the whole batch | The most specific rule applies, or the line waits |
+| Control | A clearing account must end at zero | The person who created the run cannot approve its exceptions |
+| Final check | Posted balances against the data taken from the old system | Posted pay against the expected amounts, by account and department |
+| Full rules | [RULES.md](docs/RULES.md) | [PAY_RULES.md](docs/PAY_RULES.md) |
 
-## Where to look in the X++
+[WALKTHROUGH.md](docs/WALKTHROUGH.md) follows one vendor invoice and one pay line from start to end.
 
-The D365 source is the XML under `Metadata/`. The folder `xpp/` holds the same code as
-plain text, which is easier to read here.
+## Gallery
+
+Click a picture to open the live page.
+
+| Find the hidden mistake | See why a pay line waits |
+|---|---|
+| [![Five checks. Only the check of each customer shows a difference.](docs/images/opening-balances.png)](https://hansun103.github.io/d365fo-business-rules-xpp/) | [![A pay line that waits because two rules fit equally well.](docs/images/pay-lines.png)](https://hansun103.github.io/d365fo-business-rules-xpp/) |
+| All totals match, but two customers are wrong. | Two rules fit equally well, so nobody guesses. |
+
+| AI and old job titles | AI and weekly pay |
+|---|---|
+| [![Bars for two text matching settings and three AI runs.](docs/images/job-titles.png)](https://hansun103.github.io/d365fo-business-rules-xpp/#aititle) | [![Bars for past lines, earning codes and written rules.](docs/images/pay-test.png)](https://hansun103.github.io/d365fo-business-rules-xpp/#policy) |
+| With about the same number of wrong answers, AI names the right role more often. | With the rules written down, every line was right. |
+
+## Where AI helps, and where it needs people
+
+| Task | What worked | Where people were needed |
+|---|---|---|
+| [Old job titles](docs/AI_TEST.md) | The right role for 64 to 68 of 142 titles | 74 to 78 titles, about half of them |
+| [Pay from clean past lines](docs/POLICY_TEST.md#clean-past-lines-37-sealed-lines-simpler-rules) | 5 of 5 runs all right, with no written rules | Review |
+| [Pay from messy past lines](docs/POLICY_TEST.md#messy-past-lines-41-sealed-lines-five-runs-per-version) | Right in 159 of 170 answers on weeks like the past ones | New cases and changed rules |
+
+In the messy case, most wrong payments came from cases that the past lines never showed. I designed that case so that
+the past lines are not enough. What was missing is what experienced people know. Once it was written down, AI could
+apply it.
+
+## Technology
+
+| Area | Used here | Details |
+|---|---|---|
+| X++ | Date-effective tables, batch jobs with SysOperation, Chain of Command, unit tests | [Design](docs/DESIGN.md), [code as text](xpp/) |
+| D365 Finance | General journals, financial dimensions, customer and vendor balances, clearing account | [Journals](docs/RULES.md#5-journals), [reconciliation](docs/RULES.md#6-reconciliation-after-posting) |
+| Data migration | Data management with staging tables, row and batch checks, reconciliation | [Inputs](docs/RULES.md#2-inputs), [checks](docs/RULES.md#3-row-validation) |
+| Human approval | Reasons, separate duties, approvals that end when the case changes | [A person decides](docs/PAY_RULES.md#5-a-person-decides) |
+| Python | The same rules written separately, planted errors, rule changes that a test must notice | [reference](reference/), [tools](tools/) |
+| AI | Fixed answer format, cases kept back until the end, every run recorded | [Title test](docs/AI_TEST.md), [pay test](docs/POLICY_TEST.md) |
+| Power BI | Data files, DAX measures and a page plan. The report itself is not built yet | [powerbi](powerbi/README.md) |
+| GitHub Actions | Tests and consistency checks on every push | [checks.yml](.github/workflows/checks.yml) |
+
+<details>
+<summary><b>Where to look in the X++</b></summary>
+
+The D365 source is the XML under `Metadata/`. The folder `xpp/` holds the same code as plain text.
 
 | To see | Open |
 |---|---|
@@ -116,20 +135,21 @@ plain text, which is easier to read here.
 | Chain of Command | [OBMLedgerJournalTrans_Extension](xpp/OBMLedgerJournalTrans_Extension.xpp) |
 | Unit tests | [PRLLineCalculatorTest](xpp/PRLLineCalculatorTest.xpp), [OBMSampleScenarioTest](xpp/OBMSampleScenarioTest.xpp) |
 
-The rules are in [docs/RULES.md](docs/RULES.md) and [docs/PAY_RULES.md](docs/PAY_RULES.md), the
-objects in [docs/DESIGN.md](docs/DESIGN.md). [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) follows one
-vendor invoice and one pay line through the code.
+The code reads or writes these standard tables: `LedgerJournalTable`, `LedgerJournalTrans`, `LedgerJournalName`,
+`GeneralJournalEntry`, `GeneralJournalAccountEntry`, `CustTrans`, `VendTrans`, `MainAccount` and the dimension tables. Field
+names were checked against Microsoft's Common Data Model. It was not written for, or tested on, one D365 version.
 
-## How the two versions will check each other
+</details>
 
-The X++ and the Python were written from the same rules pages, each without sight of the other. A
-script then turns the sample data and the Python results into X++ test classes. Once the X++ can
-run, its end-to-end tests have to reach the same codes, amounts and journal lines.
+## How the result is checked
 
-A third check is done already: a separate agent worked out the sample results from the rules pages
-alone, and all 224 lines match the Python ([reviews/blind_solver](reviews/blind_solver)).
+1. The X++ and the Python were written from the same rules pages, each without sight of the other.
+2. A separate agent worked out the sample results from the rules pages alone. All 224 lines match the Python
+   ([blind solver](reviews/blind_solver)).
+3. The sample data and the Python results are turned into X++ test classes. Once the X++ can run, its tests must reach
+   the same codes, amounts and journal lines.
 
-## Run the checks
+## Run it yourself
 
 You need [uv](https://docs.astral.sh/uv/). No D365 is required.
 
@@ -143,7 +163,7 @@ uv run python ai_test/score.py               # score the recorded AI answers
 uv run python policy_test/score.py sealed hard   # score the recorded pay answers
 ```
 
-## Try the X++
+### Try the X++
 
 With a D365 development environment: copy the folders in `Metadata/` to the metadata folder, open
 the solutions in `Projects/`, build, and synchronize the database. Expect to fix compile errors on
@@ -157,15 +177,14 @@ the first build. [docs/FIRST_BUILD.md](docs/FIRST_BUILD.md) lists what to check 
 - Opening balances: one legal entity per batch, ledger balances in accounting currency only, no
   fixed assets or inventory.
 - Pay rules: gross pay from hours and a rate. No tax, deductions, overtime or payroll law.
-- The AI test on titles used public job titles that a model may have seen before. Time saved was not measured.
-- The pay test uses one invented company and one model. It is separate from the X++ pay rules.
+- The AI test on titles used public job titles that a model may have seen before.
+- The pay test uses one invented company and one AI model, named on the [test page](docs/POLICY_TEST.md). It is separate from the X++ pay rules.
 
 ## Built with AI assistance
 
-I decided what to build, how unclear cases are handled and what to show. AI agents wrote most
-of the code and text. The rules were written first, two versions were built separately, and separate
-AI reviewers checked the result. [docs/AI_WORKFLOW.md](docs/AI_WORKFLOW.md) shows
-what the reviews found and what changed.
+I decided what to build, how unclear cases are handled and what to show. AI agents wrote most of the code and text.
+The rules came first, two versions were built separately, and separate AI reviewers checked the result.
+[AI_WORKFLOW.md](docs/AI_WORKFLOW.md) shows what the reviews found and what changed.
 
 ## Credits
 
