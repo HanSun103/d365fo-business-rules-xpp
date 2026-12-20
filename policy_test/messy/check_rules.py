@@ -40,6 +40,7 @@ BROKEN = {
     "overtime at the own rate": ("rate * D(\"1.5\")", "own * D(\"1.5\")"),
     "old rate always kept": ("if not f.wanted_move or mistake", "if True or mistake"),
     "old rate never kept": ("if not f.wanted_move or mistake", "if False or mistake"),
+    "rate of the end of the week": ("role_rate(f.role, f.monday)", "role_rate(f.role, f.monday + timedelta(days=6))"),
     "fixed amounts forgotten": ("in f.extras:", "in []:"),
 }
 
@@ -65,7 +66,7 @@ def main() -> int:
 
     c.make, c.line = remember, line
     c.main()
-    sealed = [(row, f) for row, f in facts.values() if row["line"].startswith("U") and not f.refer]
+    sealed = [(row, f) for row, f in facts.values() if row.get("line", "").startswith("U") and not f.refer]
     source, missed = inspect.getsource(c.register), []
     for name, (old, new) in BROKEN.items():
         assert source.count(old) == 1, name

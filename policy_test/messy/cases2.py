@@ -105,13 +105,15 @@ KINDS = {
     "cover_level": (1, 2, 1, 2, "contradicted"),
     "cover_overtime_night": (0, 0, 1, 2, "never together"), "call_in_overtime": (0, 0, 1, 2, "never together"), "row_from_last_week": (0, 0, 1, 1, "never together"),
     "row_broken": (0, 0, 1, 1, "never together"), "level_beats_acting": (0, 0, 1, 1, "never together"), "night_sunday": (0, 0, 1, 1, "never together"),
+    "rate_midweek": (0, 0, 0, 0, "never together"),  # added at the end of main
     "standby": (0, 0, 1, 1, "never seen"), "very_long_day": (0, 0, 1, 1, "never seen"), "holiday_week": (0, 0, 1, 1, "never seen"),
     "still_open": (1, 1, 1, 2, "ask"), "note_against_line": (1, 1, 1, 2, "ask"), "cannot_tell": (1, 1, 1, 2, "ask"), "open_but_harmless": (1, 1, 1, 1, "shown"),
 }
-MISTAKES = [("cover_two", "paid acting too early"), ("cover_two", "paid acting too early"), ("cover_limit", "forgot the limit"), ("cover_limit", "forgot the limit"),
-            ("wanted_move", "kept the old rate"), ("wanted_move", "kept the old rate"), ("call_in", "missed the minimum"), ("call_in", "missed the minimum"),
-            ("night_trainer", "paid both premiums"), ("night_trainer", "paid both premiums"), ("cover_level", "added the level to acting pay"),
-            ("cover_level", "added the level to acting pay")]
+# one wrong line per rule since the change, and three older ones: most lines are right, as in a real office
+MISTAKES = [("cover_two", "paid acting too early", OLD_WEEKS), ("cover_limit", "forgot the limit", OLD_WEEKS), ("call_in", "missed the minimum", OLD_WEEKS)]
+MISTAKES += [(kind, mistake, LATE_WEEKS[:-2]) for kind, mistake in (
+    ("cover_two", "paid acting too early"), ("cover_limit", "forgot the limit"), ("wanted_move", "kept the old rate"), ("call_in", "missed the minimum"),
+    ("night_trainer", "paid both premiums"), ("cover_level", "added the level to acting pay"))]
 # the reasons and the odd cases of the new lines do not appear in the history or in the policy
 OLD_WANTED, OLD_COMPANY = ["school hours", "a sore back", "a shorter drive"], ["the line closed", "work slowed down there"]
 NEW_WANTED = ["the person applied for the opening to work with an old friend", "the person had asked for months to get away from the noise", "the person wanted to stop travelling between sites"]
@@ -129,7 +131,7 @@ def make(kind: str, monday: date, rng: random.Random, new: bool, turn: int) -> t
         f.covered, f.level = {d: role for d in days}, level or f.level
         brief.append(f"replaced an absent {role.lower()} completely, " + ("on every shift of this week" if len(f.covered) == 5 else f"on {names(f.covered)} only"))
 
-    if kind in ("plain", "very_long_day", "holiday_week"):
+    if kind in ("plain", "very_long_day", "holiday_week", "rate_midweek"):
         brief.append("one everyday remark that has nothing to do with pay")
     if kind == "overtime":
         f.hours = [rng.choice([D("9.5"), D(10)])] * 5 + [D(0)] * 2
@@ -240,11 +242,17 @@ def main() -> int:
         sets["history"] += [line(kind, rng.choice(OLD_WEEKS), rng, False) for _ in range(early)] + [line(kind, rng.choice(LATE_WEEKS), rng, False, turn=1) for _ in range(late)]
         for name, count in (("dev", dev), ("sealed", sealed)):
             sets[name] += [line(kind, date(2027, 2, 15) if kind == "holiday_week" else rng.choice(NEW_WEEKS), rng, name == "sealed" or rng.random() < 0.5, turn=i) for i in range(count)]
-    sets["history"] += [line(kind, rng.choice(LATE_WEEKS), rng, False, mistake) for kind, mistake in MISTAKES]
+    wrong = random.Random(SEED + 1)
+    sets["history"] += [line(kind, wrong.choice(weeks), wrong, False, mistake) for kind, mistake, weeks in MISTAKES]
     sets["history"].sort(key=lambda x: x["week_ending"])
     for name, rows in sets.items():
         if name != "history":
             rng.shuffle(rows)
+            while True:  # one week in which the role's rate changes on the Wednesday
+                extra = line("rate_midweek", date(2027, 3, 1), wrong, True)
+                if extra["role"] == "Material handler":
+                    break
+            rows.append(extra)
         for number, row in enumerate(rows, 1):
             row["line"] = f"{'S' if name == 'history' else 'T' if name == 'dev' else 'U'}{number:03d}"
         (out / f"{name}.json").write_bytes((json.dumps(rows, indent=1) + "\n").encode())

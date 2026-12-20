@@ -56,9 +56,11 @@ if HARD:  # round two: title levels, and neutral words about past lines and abou
          """Some lines must go to a person: facts can be missing, still open or contradictory, or nothing you were given may
 show how such a case is paid. For such a line set send_to_person to true, leave the lists empty and say in the
 reason what the person must decide. Asking is then the right answer, and paying a wrong amount is the worst one.
-Lines that you can settle should be settled.
+Sending back a line that can be settled is a mistake too, but a smaller one.
 
 """),
+        (" The notes are written by different supervisors in\ntheir own words, so new notes will not be worded like the old ones.", " Different supervisors\nwrite the notes in their own words."),
+        ("parts with hours and an amount per hour, if something is paid on top.", "parts with a quantity (hours, or a count) and an amount for each, if something is paid on top."),
     ):
         assert TASK.count(old) == 1
         TASK = TASK.replace(old, new)

@@ -25,7 +25,7 @@ the older ones follow the older rules. If an old line and this guide disagree, f
 
 ## The week
 
-A line is one person for one week, Monday to Sunday. The hours are hours actually worked, taken from
+A line is one person for one week, Monday to Sunday. It shows the date of the Sunday; the Monday is six days earlier. The hours are hours actually worked, taken from
 the clock. They are right unless the note contradicts them. A supervisor's note explains what happened.
 Many remarks in notes have no effect on pay: weather, praise, holidays planned, equipment trouble.
 
@@ -66,9 +66,9 @@ Someone who does a higher-paid role in place of another person is **acting**.
 - A row can be completed next week. Payroll then corrects the earlier shifts. Do not pay for it in advance.
 - Once there are three, acting pay goes **back to the first shift**. Every covered shift of the week is paid at
   the acting rate.
-- With one or two shifts there is no acting pay at all.
+- A row of only one or two shifts earns no acting pay.
 - The acting rate is the covered role's rate on the Monday of the week, but **at most 15% above the person's
-  rate from section 1 before the level is added**. Round that limit to the cent.
+  rate from section 1 before the level is added**. Round that limit to the nearest cent, half a cent up.
 - The level belongs to the own role and is **not** paid on acting shifts. If the acting rate would be lower than the own rate with the level, the person keeps the own rate.
 - Covering a role with the same or a lower rate changes nothing.
 - Shifts in two different higher-paid roles, one directly after the other, count as one row. Each shift is paid at
@@ -151,7 +151,8 @@ that approval is missing.
 
 ## Order of work
 
-Look at the date first: is it before November 2026, and does the week contain a public holiday?
+Look at the date first. Did the week start before 2 November 2026, so that the older rules apply? Does it contain a
+public holiday?
 
 1. Read the note and list the facts that matter. Check them against the hours.
 2. Decide whether a person must look at the line. If so, stop.

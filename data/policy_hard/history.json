@@ -187,6 +187,75 @@
   "line": "S006"
  },
  {
+  "kind": "cover_two",
+  "history_settles_it": "contradicted",
+  "mistake": "paid acting too early",
+  "week_ending": "2026-07-19",
+  "role": "Shipper-receiver",
+  "level": "Standard",
+  "file_rate": "22.45",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "replaced an absent inventory clerk completely, on Tuesday, Wednesday only"
+  ],
+  "note": "Inventory clerk was out Tues and Wed. Monique did that whole job both days, nothing of her own.",
+  "register": [
+   [
+    "REG",
+    "22.5",
+    "22.45"
+   ],
+   [
+    "ACT",
+    "15.0",
+    "25.15"
+   ]
+  ],
+  "refer": "",
+  "total": "882.38",
+  "line": "S007"
+ },
+ {
+  "kind": "cover_limit",
+  "history_settles_it": "contradicted",
+  "mistake": "forgot the limit",
+  "week_ending": "2026-07-19",
+  "role": "Shipper-receiver",
+  "level": "Standard",
+  "file_rate": "22.45",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "replaced an absent warehouse supervisor completely, on every shift of this week"
+  ],
+  "note": "No warehouse supervisor here all week, absent. Kwame was the supervisor from Monday to Friday, full job, no shipping work.",
+  "register": [
+   [
+    "ACT",
+    "37.5",
+    "35.5"
+   ]
+  ],
+  "refer": "",
+  "total": "1331.25",
+  "line": "S008"
+ },
+ {
   "kind": "company_move",
   "history_settles_it": "yes",
   "mistake": "",
@@ -216,7 +285,7 @@
   ],
   "refer": "",
   "total": "1248.00",
-  "line": "S007"
+  "line": "S009"
  },
  {
   "kind": "cover_two",
@@ -248,7 +317,7 @@
   ],
   "refer": "",
   "total": "1006.00",
-  "line": "S008"
+  "line": "S010"
  },
  {
   "kind": "cannot_tell",
@@ -274,7 +343,7 @@
   "register": [],
   "refer": "cannot tell",
   "total": null,
-  "line": "S009"
+  "line": "S011"
  },
  {
   "kind": "plain",
@@ -306,7 +375,7 @@
   ],
   "refer": "",
   "total": "898.13",
-  "line": "S010"
+  "line": "S012"
  },
  {
   "kind": "call_in",
@@ -343,7 +412,7 @@
   ],
   "refer": "",
   "total": "978.08",
-  "line": "S011"
+  "line": "S013"
  },
  {
   "kind": "busy_note",
@@ -382,7 +451,7 @@
   ],
   "refer": "",
   "total": "916.13",
-  "line": "S012"
+  "line": "S014"
  },
  {
   "kind": "call_in",
@@ -419,7 +488,7 @@
   ],
   "refer": "",
   "total": "898.70",
-  "line": "S013"
+  "line": "S015"
  },
  {
   "kind": "call_in",
@@ -456,7 +525,7 @@
   ],
   "refer": "",
   "total": "1029.85",
-  "line": "S014"
+  "line": "S016"
  },
  {
   "kind": "night_trainer",
@@ -499,7 +568,39 @@
   ],
   "refer": "",
   "total": "927.00",
-  "line": "S015"
+  "line": "S017"
+ },
+ {
+  "kind": "call_in",
+  "history_settles_it": "contradicted",
+  "mistake": "missed the minimum",
+  "week_ending": "2026-08-09",
+  "role": "Shipper-receiver",
+  "level": "Junior",
+  "file_rate": "22.45",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "2.5",
+   "0"
+  ],
+  "brief": [
+   "was not planned on Saturday but was called to come in because of a problem; left when it was solved"
+  ],
+  "note": "Rang Beth up on Saturday, not a planned day for her. Conveyor stuck. She left once it ran.",
+  "register": [
+   [
+    "REG",
+    "40.0",
+    "21.45"
+   ]
+  ],
+  "refer": "",
+  "total": "858.00",
+  "line": "S018"
  },
  {
   "kind": "company_move",
@@ -531,7 +632,7 @@
   ],
   "refer": "",
   "total": "1154.00",
-  "line": "S016"
+  "line": "S019"
  },
  {
   "kind": "cover_week",
@@ -563,7 +664,7 @@
   ],
   "refer": "",
   "total": "1170.00",
-  "line": "S017"
+  "line": "S020"
  },
  {
   "kind": "cover_three",
@@ -595,7 +696,7 @@
   ],
   "refer": "",
   "total": "1170.00",
-  "line": "S018"
+  "line": "S021"
  },
  {
   "kind": "night_trainer",
@@ -638,7 +739,7 @@
   ],
   "refer": "",
   "total": "1002.00",
-  "line": "S019"
+  "line": "S022"
  },
  {
   "kind": "sunday",
@@ -675,7 +776,7 @@
   ],
   "refer": "",
   "total": "1136.00",
-  "line": "S020"
+  "line": "S023"
  },
  {
   "kind": "plain",
@@ -707,7 +808,7 @@
   ],
   "refer": "",
   "total": "898.00",
-  "line": "S021"
+  "line": "S024"
  },
  {
   "kind": "cover_week",
@@ -739,7 +840,7 @@
   ],
   "refer": "",
   "total": "974.00",
-  "line": "S022"
+  "line": "S025"
  },
  {
   "kind": "overtime",
@@ -776,7 +877,7 @@
   ],
   "refer": "",
   "total": "1078.58",
-  "line": "S023"
+  "line": "S026"
  },
  {
   "kind": "note_against_line",
@@ -802,7 +903,7 @@
   "register": [],
   "refer": "contradiction",
   "total": null,
-  "line": "S024"
+  "line": "S027"
  },
  {
   "kind": "plain",
@@ -834,7 +935,7 @@
   ],
   "refer": "",
   "total": "990.00",
-  "line": "S025"
+  "line": "S028"
  },
  {
   "kind": "overtime",
@@ -871,7 +972,7 @@
   ],
   "refer": "",
   "total": "1290.55",
-  "line": "S026"
+  "line": "S029"
  },
  {
   "kind": "trainer",
@@ -908,7 +1009,7 @@
   ],
   "refer": "",
   "total": "986.80",
-  "line": "S027"
+  "line": "S030"
  },
  {
   "kind": "busy_note",
@@ -947,7 +1048,7 @@
   ],
   "refer": "",
   "total": "859.88",
-  "line": "S028"
+  "line": "S031"
  },
  {
   "kind": "cover_three",
@@ -979,7 +1080,7 @@
   ],
   "refer": "",
   "total": "974.00",
-  "line": "S029"
+  "line": "S032"
  },
  {
   "kind": "wanted_move",
@@ -1011,7 +1112,7 @@
   ],
   "refer": "",
   "total": "913.13",
-  "line": "S030"
+  "line": "S033"
  },
  {
   "kind": "cover_three",
@@ -1043,7 +1144,7 @@
   ],
   "refer": "",
   "total": "1081.88",
-  "line": "S031"
+  "line": "S034"
  },
  {
   "kind": "cover_three",
@@ -1075,7 +1176,7 @@
   ],
   "refer": "",
   "total": "898.00",
-  "line": "S032"
+  "line": "S035"
  },
  {
   "kind": "plain",
@@ -1107,7 +1208,7 @@
   ],
   "refer": "",
   "total": "990.00",
-  "line": "S033"
+  "line": "S036"
  },
  {
   "kind": "overtime",
@@ -1144,7 +1245,7 @@
   ],
   "refer": "",
   "total": "1399.20",
-  "line": "S034"
+  "line": "S037"
  },
  {
   "kind": "trainer",
@@ -1181,7 +1282,7 @@
   ],
   "refer": "",
   "total": "925.13",
-  "line": "S035"
+  "line": "S038"
  },
  {
   "kind": "cover_week",
@@ -1213,7 +1314,7 @@
   ],
   "refer": "",
   "total": "1331.25",
-  "line": "S036"
+  "line": "S039"
  },
  {
   "kind": "sunday",
@@ -1250,7 +1351,7 @@
   ],
   "refer": "",
   "total": "952.50",
-  "line": "S037"
+  "line": "S040"
  },
  {
   "kind": "cover_limit",
@@ -1282,7 +1383,7 @@
   ],
   "refer": "",
   "total": "1017.75",
-  "line": "S038"
+  "line": "S041"
  },
  {
   "kind": "call_in",
@@ -1319,7 +1420,7 @@
   ],
   "refer": "",
   "total": "1129.95",
-  "line": "S039"
+  "line": "S042"
  },
  {
   "kind": "open_but_harmless",
@@ -1351,7 +1452,7 @@
   ],
   "refer": "",
   "total": "876.00",
-  "line": "S040"
+  "line": "S043"
  },
  {
   "kind": "cover_week",
@@ -1383,7 +1484,7 @@
   ],
   "refer": "",
   "total": "943.13",
-  "line": "S041"
+  "line": "S044"
  },
  {
   "kind": "cover_week",
@@ -1415,7 +1516,7 @@
   ],
   "refer": "",
   "total": "974.00",
-  "line": "S042"
+  "line": "S045"
  },
  {
   "kind": "cover_week",
@@ -1447,7 +1548,7 @@
   ],
   "refer": "",
   "total": "1081.88",
-  "line": "S043"
+  "line": "S046"
  },
  {
   "kind": "call_in",
@@ -1484,7 +1585,7 @@
   ],
   "refer": "",
   "total": "1161.60",
-  "line": "S044"
+  "line": "S047"
  },
  {
   "kind": "cover_level",
@@ -1516,7 +1617,7 @@
   ],
   "refer": "",
   "total": "944.63",
-  "line": "S045"
+  "line": "S048"
  },
  {
   "kind": "cannot_tell",
@@ -1542,7 +1643,7 @@
   "register": [],
   "refer": "cannot tell",
   "total": null,
-  "line": "S046"
+  "line": "S049"
  },
  {
   "kind": "overtime",
@@ -1579,7 +1680,7 @@
   ],
   "refer": "",
   "total": "1237.55",
-  "line": "S047"
+  "line": "S050"
  },
  {
   "kind": "sunday",
@@ -1616,7 +1717,7 @@
   ],
   "refer": "",
   "total": "931.88",
-  "line": "S048"
+  "line": "S051"
  },
  {
   "kind": "company_move",
@@ -1648,7 +1749,7 @@
   ],
   "refer": "",
   "total": "952.50",
-  "line": "S049"
+  "line": "S052"
  },
  {
   "kind": "busy_note",
@@ -1687,7 +1788,7 @@
   ],
   "refer": "",
   "total": "1085.20",
-  "line": "S050"
+  "line": "S053"
  },
  {
   "kind": "still_open",
@@ -1714,16 +1815,16 @@
   "register": [],
   "refer": "still open",
   "total": null,
-  "line": "S051"
+  "line": "S054"
  },
  {
-  "kind": "cover_limit",
+  "kind": "night_trainer",
   "history_settles_it": "contradicted",
-  "mistake": "forgot the limit",
+  "mistake": "paid both premiums",
   "week_ending": "2026-11-15",
-  "role": "Office clerk",
+  "role": "Inventory clerk",
   "level": "Standard",
-  "file_rate": "23.60",
+  "file_rate": "25.15",
   "hours": [
    "7.5",
    "7.5",
@@ -1734,19 +1835,30 @@
    "0"
   ],
   "brief": [
-   "replaced an absent logistics coordinator completely, on every shift of this week"
+   "worked night shifts on Monday, Tuesday, day shifts on the other days",
+   "was given the duty to train a new colleague on every shift of the week"
   ],
-  "note": "Whole week Sofia handled the absent logistics coordinator's complete job, every shift.",
+  "note": "Ulrike: night shifts Mon and Tue, then three day shifts. Training the new clerk was her assignment the entire week, all shifts.",
   "register": [
    [
-    "ACT",
+    "REG",
     "37.5",
-    "31.2"
+    "25.15"
+   ],
+   [
+    "NIGHT",
+    "15.0",
+    "1.75"
+   ],
+   [
+    "TRAIN",
+    "37.5",
+    "1.2"
    ]
   ],
   "refer": "",
-  "total": "1170.00",
-  "line": "S052"
+  "total": "1014.38",
+  "line": "S055"
  },
  {
   "kind": "trainer",
@@ -1783,7 +1895,7 @@
   ],
   "refer": "",
   "total": "996.38",
-  "line": "S053"
+  "line": "S056"
  },
  {
   "kind": "open_but_harmless",
@@ -1815,194 +1927,7 @@
   ],
   "refer": "",
   "total": "934.00",
-  "line": "S054"
- },
- {
-  "kind": "cover_limit",
-  "history_settles_it": "contradicted",
-  "mistake": "forgot the limit",
-  "week_ending": "2026-11-22",
-  "role": "Inventory clerk",
-  "level": "Standard",
-  "file_rate": "25.15",
-  "hours": [
-   "8",
-   "8",
-   "8",
-   "8",
-   "8",
-   "0",
-   "0"
-  ],
-  "brief": [
-   "replaced an absent warehouse supervisor completely, on every shift of this week"
-  ],
-  "note": "Esperanza did the absent warehouse supervisor's whole job all week, each shift.",
-  "register": [
-   [
-    "ACT",
-    "40",
-    "35.5"
-   ]
-  ],
-  "refer": "",
-  "total": "1420.00",
-  "line": "S055"
- },
- {
-  "kind": "wanted_move",
-  "history_settles_it": "contradicted",
-  "mistake": "kept the old rate",
-  "week_ending": "2026-11-22",
-  "role": "Material handler",
-  "level": "Standard",
-  "file_rate": "28.85",
-  "hours": [
-   "8",
-   "8",
-   "8",
-   "8",
-   "8",
-   "0",
-   "0"
-  ],
-  "brief": [
-   "moved from delivery driver to material handler some time ago; make clear how it came about: school hours; it was the person's own request"
-  ],
-  "note": "Kyle went from delivery driver to material handler because of his school hours. He requested it and we set it up.",
-  "register": [
-   [
-    "REG",
-    "40",
-    "28.85"
-   ]
-  ],
-  "refer": "",
-  "total": "1154.00",
-  "line": "S056"
- },
- {
-  "kind": "night_trainer",
-  "history_settles_it": "contradicted",
-  "mistake": "paid both premiums",
-  "week_ending": "2026-11-22",
-  "role": "Shipper-receiver",
-  "level": "Junior",
-  "file_rate": "22.45",
-  "hours": [
-   "7.5",
-   "7.5",
-   "7.5",
-   "7.5",
-   "7.5",
-   "0",
-   "0"
-  ],
-  "brief": [
-   "worked night shifts on Monday, Tuesday, day shifts on the other days",
-   "was given the duty to train a new colleague on every shift of the week"
-  ],
-  "note": "Nights Mon and Tue, days from Wed on for Zainab. Training a new colleague every shift, assigned by the company.",
-  "register": [
-   [
-    "REG",
-    "37.5",
-    "21.45"
-   ],
-   [
-    "NIGHT",
-    "15.0",
-    "1.75"
-   ],
-   [
-    "TRAIN",
-    "37.5",
-    "1.2"
-   ]
-  ],
-  "refer": "",
-  "total": "875.63",
   "line": "S057"
- },
- {
-  "kind": "night_trainer",
-  "history_settles_it": "contradicted",
-  "mistake": "paid both premiums",
-  "week_ending": "2026-11-22",
-  "role": "Shipper-receiver",
-  "level": "Standard",
-  "file_rate": "22.45",
-  "hours": [
-   "8",
-   "8",
-   "8",
-   "8",
-   "8",
-   "0",
-   "0"
-  ],
-  "brief": [
-   "worked night shifts on Wednesday, Thursday, Friday, day shifts on the other days",
-   "was given the duty to train a new colleague on every shift of the week"
-  ],
-  "note": "Night shifts Wed, Thu, Fri; days Mon and Tue for Patrick. Management had him training a new colleague each shift this week.",
-  "register": [
-   [
-    "REG",
-    "40",
-    "22.45"
-   ],
-   [
-    "NIGHT",
-    "24",
-    "1.75"
-   ],
-   [
-    "TRAIN",
-    "40",
-    "1.2"
-   ]
-  ],
-  "refer": "",
-  "total": "988.00",
-  "line": "S058"
- },
- {
-  "kind": "cover_level",
-  "history_settles_it": "contradicted",
-  "mistake": "added the level to acting pay",
-  "week_ending": "2026-11-22",
-  "role": "Inventory clerk",
-  "level": "Junior",
-  "file_rate": "25.15",
-  "hours": [
-   "7.5",
-   "7.5",
-   "7.5",
-   "7.5",
-   "7.5",
-   "0",
-   "0"
-  ],
-  "brief": [
-   "replaced an absent warehouse supervisor completely, on Tuesday, Wednesday, Thursday, Friday only"
-  ],
-  "note": "Tue through Fri Hana took over for the absent warehouse supervisor and did the entire role.",
-  "register": [
-   [
-    "REG",
-    "7.5",
-    "24.15"
-   ],
-   [
-    "ACT",
-    "30.0",
-    "27.92"
-   ]
-  ],
-  "refer": "",
-  "total": "1018.73",
-  "line": "S059"
  },
  {
   "kind": "busy_note",
@@ -2041,7 +1966,7 @@
   ],
   "refer": "",
   "total": "801.75",
-  "line": "S060"
+  "line": "S058"
  },
  {
   "kind": "wanted_move",
@@ -2073,39 +1998,7 @@
   ],
   "refer": "",
   "total": "821.25",
-  "line": "S061"
- },
- {
-  "kind": "wanted_move",
-  "history_settles_it": "contradicted",
-  "mistake": "kept the old rate",
-  "week_ending": "2026-11-29",
-  "role": "Shipper-receiver",
-  "level": "Junior",
-  "file_rate": "31.20",
-  "hours": [
-   "7.5",
-   "7.5",
-   "7.5",
-   "7.5",
-   "7.5",
-   "0",
-   "0"
-  ],
-  "brief": [
-   "moved from logistics coordinator to shipper-receiver some time ago; make clear how it came about: school hours; it was the person's own request"
-  ],
-  "note": "Shipper-receiver Imani used to be logistics coordinator. She asked to switch because of her school hours.",
-  "register": [
-   [
-    "REG",
-    "37.5",
-    "30.2"
-   ]
-  ],
-  "refer": "",
-  "total": "1132.50",
-  "line": "S062"
+  "line": "S059"
  },
  {
   "kind": "company_move",
@@ -2137,7 +2030,7 @@
   ],
   "refer": "",
   "total": "990.00",
-  "line": "S063"
+  "line": "S060"
  },
  {
   "kind": "cover_limit",
@@ -2169,7 +2062,7 @@
   ],
   "refer": "",
   "total": "1244.25",
-  "line": "S064"
+  "line": "S061"
  },
  {
   "kind": "wanted_move",
@@ -2201,7 +2094,7 @@
   ],
   "refer": "",
   "total": "1034.00",
-  "line": "S065"
+  "line": "S062"
  },
  {
   "kind": "cover_level",
@@ -2233,39 +2126,44 @@
   ],
   "refer": "",
   "total": "1120.00",
-  "line": "S066"
+  "line": "S063"
  },
  {
-  "kind": "call_in",
+  "kind": "cover_two",
   "history_settles_it": "contradicted",
-  "mistake": "missed the minimum",
+  "mistake": "paid acting too early",
   "week_ending": "2026-12-06",
-  "role": "Office clerk",
+  "role": "Delivery driver",
   "level": "Standard",
-  "file_rate": "23.60",
+  "file_rate": "28.85",
   "hours": [
-   "7.5",
-   "7.5",
-   "7.5",
-   "7.5",
-   "7.5",
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
    "0",
-   "1.5"
+   "0"
   ],
   "brief": [
-   "was not planned on Sunday but was called to come in because of a problem; left when it was solved"
+   "replaced an absent logistics coordinator completely, on Tuesday, Wednesday only"
   ],
-  "note": "Sunday not on the roster, but Nate was called in for a problem and went home when solved.",
+  "note": "Pete left the truck parked Tue + Wed and did the complete job of our logistics coordinator, who was absent.",
   "register": [
    [
     "REG",
-    "39.0",
-    "23.6"
+    "24",
+    "28.85"
+   ],
+   [
+    "ACT",
+    "16",
+    "31.2"
    ]
   ],
   "refer": "",
-  "total": "920.40",
-  "line": "S067"
+  "total": "1191.60",
+  "line": "S064"
  },
  {
   "kind": "plain",
@@ -2297,7 +2195,7 @@
   ],
   "refer": "",
   "total": "875.63",
-  "line": "S068"
+  "line": "S065"
  },
  {
   "kind": "plain",
@@ -2329,7 +2227,7 @@
   ],
   "refer": "",
   "total": "999.38",
-  "line": "S069"
+  "line": "S066"
  },
  {
   "kind": "overtime",
@@ -2366,7 +2264,7 @@
   ],
   "refer": "",
   "total": "1136.85",
-  "line": "S070"
+  "line": "S067"
  },
  {
   "kind": "cover_two",
@@ -2398,7 +2296,7 @@
   ],
   "refer": "",
   "total": "1170.00",
-  "line": "S071"
+  "line": "S068"
  },
  {
   "kind": "call_in",
@@ -2435,7 +2333,39 @@
   ],
   "refer": "",
   "total": "987.80",
-  "line": "S072"
+  "line": "S069"
+ },
+ {
+  "kind": "cover_level",
+  "history_settles_it": "contradicted",
+  "mistake": "added the level to acting pay",
+  "week_ending": "2026-12-13",
+  "role": "Inventory clerk",
+  "level": "Senior",
+  "file_rate": "25.15",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "replaced an absent purchasing agent completely, on every shift of this week"
+  ],
+  "note": "Purchasing agent absent Mon-Fri. Graciela replaced him every day and did all his work, none of her own.",
+  "register": [
+   [
+    "ACT",
+    "40",
+    "30.42"
+   ]
+  ],
+  "refer": "",
+  "total": "1216.80",
+  "line": "S070"
  },
  {
   "kind": "sunday",
@@ -2472,7 +2402,7 @@
   ],
   "refer": "",
   "total": "1008.75",
-  "line": "S073"
+  "line": "S071"
  },
  {
   "kind": "sunday",
@@ -2509,39 +2439,71 @@
   ],
   "refer": "",
   "total": "896.00",
-  "line": "S074"
+  "line": "S072"
  },
  {
-  "kind": "call_in",
+  "kind": "cover_limit",
   "history_settles_it": "contradicted",
-  "mistake": "missed the minimum",
+  "mistake": "forgot the limit",
   "week_ending": "2026-12-20",
-  "role": "Customer service rep",
+  "role": "Material handler",
   "level": "Standard",
-  "file_rate": "24.90",
+  "file_rate": "21.90",
   "hours": [
    "8",
    "8",
    "8",
    "8",
    "8",
-   "2.5",
+   "0",
    "0"
   ],
   "brief": [
-   "was not planned on Saturday but was called to come in because of a problem; left when it was solved"
+   "replaced an absent machine operator completely, on every shift of this week"
   ],
-  "note": "Called in Saturday, though not scheduled, Fiona. Problem came up, she left when it was done.",
+  "note": "Machine operator was off all five shifts so Tomasz ran the machine for him the whole week, start to finish.",
   "register": [
    [
-    "REG",
-    "42.5",
-    "24.9"
+    "ACT",
+    "40",
+    "26.4"
    ]
   ],
   "refer": "",
-  "total": "1058.25",
-  "line": "S075"
+  "total": "1056.00",
+  "line": "S073"
+ },
+ {
+  "kind": "call_in",
+  "history_settles_it": "contradicted",
+  "mistake": "missed the minimum",
+  "week_ending": "2026-12-20",
+  "role": "Storekeeper",
+  "level": "Standard",
+  "file_rate": "24.35",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "1.5"
+  ],
+  "brief": [
+   "was not planned on Sunday but was called to come in because of a problem; left when it was solved"
+  ],
+  "note": "Sunday call: freezer alarm. Ingrid had the day off, we asked her in, she fixed it and went home.",
+  "register": [
+   [
+    "REG",
+    "39.0",
+    "24.35"
+   ]
+  ],
+  "refer": "",
+  "total": "949.65",
+  "line": "S074"
  },
  {
   "kind": "plain",
@@ -2573,7 +2535,7 @@
   ],
   "refer": "",
   "total": "876.00",
-  "line": "S076"
+  "line": "S075"
  },
  {
   "kind": "overtime",
@@ -2610,7 +2572,7 @@
   ],
   "refer": "",
   "total": "1290.55",
-  "line": "S077"
+  "line": "S076"
  },
  {
   "kind": "trainer",
@@ -2647,7 +2609,7 @@
   ],
   "refer": "",
   "total": "1017.00",
-  "line": "S078"
+  "line": "S077"
  },
  {
   "kind": "company_move",
@@ -2679,7 +2641,7 @@
   ],
   "refer": "",
   "total": "1214.00",
-  "line": "S079"
+  "line": "S078"
  },
  {
   "kind": "cover_three",
@@ -2716,7 +2678,7 @@
   ],
   "refer": "",
   "total": "884.63",
-  "line": "S080"
+  "line": "S079"
  },
  {
   "kind": "cover_limit",
@@ -2748,44 +2710,7 @@
   ],
   "refer": "",
   "total": "1085.60",
-  "line": "S081"
- },
- {
-  "kind": "cover_level",
-  "history_settles_it": "contradicted",
-  "mistake": "added the level to acting pay",
-  "week_ending": "2027-01-10",
-  "role": "Material handler",
-  "level": "Junior",
-  "file_rate": "21.90",
-  "hours": [
-   "8",
-   "8",
-   "8",
-   "8",
-   "8",
-   "0",
-   "0"
-  ],
-  "brief": [
-   "replaced an absent warehouse supervisor completely, on Tuesday, Wednesday, Thursday, Friday only"
-  ],
-  "note": "Tue-Fri Alicia covered the absent warehouse supervisor entirely, did all of the job.",
-  "register": [
-   [
-    "REG",
-    "8",
-    "20.9"
-   ],
-   [
-    "ACT",
-    "32",
-    "24.19"
-   ]
-  ],
-  "refer": "",
-  "total": "941.28",
-  "line": "S082"
+  "line": "S080"
  },
  {
   "kind": "plain",
@@ -2817,7 +2742,7 @@
   ],
   "refer": "",
   "total": "841.88",
-  "line": "S083"
+  "line": "S081"
  },
  {
   "kind": "note_against_line",
@@ -2843,7 +2768,39 @@
   "register": [],
   "refer": "contradiction",
   "total": null,
-  "line": "S084"
+  "line": "S082"
+ },
+ {
+  "kind": "wanted_move",
+  "history_settles_it": "contradicted",
+  "mistake": "kept the old rate",
+  "week_ending": "2027-01-17",
+  "role": "Material handler",
+  "level": "Standard",
+  "file_rate": "28.85",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "moved from delivery driver to material handler some time ago; make clear how it came about: school hours; it was the person's own request"
+  ],
+  "note": "Used to drive deliveries for us. Zeke asked to become a material handler because of school hours with the kids, that was his wish.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "28.85"
+   ]
+  ],
+  "refer": "",
+  "total": "1154.00",
+  "line": "S083"
  },
  {
   "kind": "cover_two",
@@ -2875,7 +2832,7 @@
   ],
   "refer": "",
   "total": "841.88",
-  "line": "S085"
+  "line": "S084"
  },
  {
   "kind": "night_trainer",
@@ -2918,7 +2875,7 @@
   ],
   "refer": "",
   "total": "1060.80",
-  "line": "S086"
+  "line": "S085"
  },
  {
   "kind": "night_trainer",
@@ -2961,7 +2918,7 @@
   ],
   "refer": "",
   "total": "928.88",
-  "line": "S087"
+  "line": "S086"
  },
  {
   "kind": "plain",
@@ -2993,80 +2950,6 @@
   ],
   "refer": "",
   "total": "841.88",
-  "line": "S088"
- },
- {
-  "kind": "cover_two",
-  "history_settles_it": "contradicted",
-  "mistake": "paid acting too early",
-  "week_ending": "2027-01-31",
-  "role": "Storekeeper",
-  "level": "Standard",
-  "file_rate": "24.35",
-  "hours": [
-   "7.5",
-   "7.5",
-   "7.5",
-   "7.5",
-   "7.5",
-   "0",
-   "0"
-  ],
-  "brief": [
-   "replaced an absent machine operator completely, on Thursday, Friday only"
-  ],
-  "note": "Thu and Fri Vera did the absent machine operator's full job in his place.",
-  "register": [
-   [
-    "REG",
-    "22.5",
-    "24.35"
-   ],
-   [
-    "ACT",
-    "15.0",
-    "26.4"
-   ]
-  ],
-  "refer": "",
-  "total": "943.88",
-  "line": "S089"
- },
- {
-  "kind": "cover_two",
-  "history_settles_it": "contradicted",
-  "mistake": "paid acting too early",
-  "week_ending": "2027-01-31",
-  "role": "Shipper-receiver",
-  "level": "Standard",
-  "file_rate": "22.45",
-  "hours": [
-   "8",
-   "8",
-   "8",
-   "8",
-   "8",
-   "0",
-   "0"
-  ],
-  "brief": [
-   "replaced an absent storekeeper completely, on Wednesday, Thursday only"
-  ],
-  "note": "Wed and Thu Osei substituted fully for the absent storekeeper, whole job.",
-  "register": [
-   [
-    "REG",
-    "24",
-    "22.45"
-   ],
-   [
-    "ACT",
-    "16",
-    "24.35"
-   ]
-  ],
-  "refer": "",
-  "total": "928.40",
-  "line": "S090"
+  "line": "S087"
  }
 ]
