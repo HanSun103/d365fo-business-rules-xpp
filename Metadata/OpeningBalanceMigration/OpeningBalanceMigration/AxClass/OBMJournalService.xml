@@ -33,14 +33,13 @@ public class OBMJournalService extends SysOperationServiceBase
 
         ttsbegin;
 
-        batch = OBMBatch::findLocked(_contract.parmBatchId());
+        otherBatchId = OBMBatch::lockCutoverDate(_contract.parmBatchId());
+        batch        = OBMBatch::findLocked(_contract.parmBatchId());
 
         if (batch.hasJournals())
         {
             throw error(strFmt("@OBM:JournalsAlreadyCreated", batch.BatchId));
         }
-
-        otherBatchId = OBMBatch::otherBatchWithJournals(batch.BatchId, batch.CutoverDate);
 
         // A second set of opening journals for the same date would double every balance.
         if (otherBatchId)

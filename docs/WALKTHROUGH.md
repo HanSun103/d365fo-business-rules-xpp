@@ -70,7 +70,7 @@ lines.
 `OBMPostedBalances` reads what D365 posted, and `OBMReconciler` compares it with the source
 rows:
 
-| Check | Expected | Posted | Difference |
+| Check | Expected | Posted (Python simulation) | Difference |
 |---|---|---|---|
 | Control `200000` | -109,129.96 | -109,129.96 | 0.00 |
 | Clearing `999000` | 0.00 | 0.00 | 0.00 |

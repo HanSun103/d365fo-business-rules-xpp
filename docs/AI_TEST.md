@@ -1,6 +1,7 @@
 # Does AI help with unclear job titles?
 
-This plan was written before the first scored AI run. The results are added below the plan.
+The plan below was written before the first scored AI run, and the results were added afterwards. The
+repository was published in one step, so its history cannot show that order.
 
 ## The job
 
@@ -37,8 +38,8 @@ separate and is not looked at while doing so.
 2. **Text matching:** closest known title by spelling, with a threshold below which it gives no
    suggestion. It gets the very list of abbreviations that was used to roughen the titles,
    which is more help than it would have in real life. Two thresholds are set on the
-   development set: *best* gives the most right answers, *cautious* is the lowest one that
-   makes no wrong suggestion there.
+   development set: *best* gives the most right answers, counting correct silence, and *cautious* is the lowest one that
+   makes no wrong suggestion there. On that small set it makes no suggestion at all.
 3. **AI:** a language model with the same role list and examples. It may answer "none".
 
 ## What is counted
@@ -58,6 +59,8 @@ separate and is not looked at while doing so.
 
 ## Known limits
 
+- The 12 generic words are words that several roles share, so matching by spelling is bound to
+  struggle with them.
 - NOC is public, so a model may have seen it in training. Company-specific titles could be
   harder.
 - The roughening is done by a script. Real data is messier in ways a script does not imitate.
@@ -65,7 +68,7 @@ separate and is not looked at while doing so.
 
 ## Results
 
-142 test titles, 106 with a right role and 36 without. Scored once, after the plan, prompt and
+142 test cases: 130 roughened NOC titles and 12 generic words. 106 have a right role and 36 do not. Scored once, after the plan, prompt and
 thresholds were fixed. Reproduce with `uv run python ai_test/score.py`; the model's recorded
 answers are in [data/titles/runs](../data/titles/runs).
 
@@ -78,13 +81,17 @@ answers are in [data/titles/runs](../data/titles/runs).
 | AI, run 2 | 66 | 8 | 68 | 76 |
 | AI, run 3 | 64 | 8 | 70 | 78 |
 
-**What AI is good for here.** It is much easier to trust. When it names a role, it is right
-about 9 times in 10; text matching is right about half the time. With about the same number of mistakes
-(7 or 8), AI settles 64 to 68 titles and text matching settles 14.
+Exact match finds nothing by design: titles the company already knows were left out of the test.
+
+**What AI is good for here.** With about the same number of mistakes (7 or 8), AI settles 64 to 68
+titles and text matching settles 14. No threshold brings text matching near AI on both counts: its
+most right answers are 62, with 79 wrong ones. When AI names a role, it is right about 9 times in 10.
+Text matching is right about half the time at its best setting and two times in three at its cautious
+one.
 
 **What it does not do.** It does not remove the work. About half of the titles still need a person
-to look them up. Compared with text matching at its best setting, that is only 6 to 10 fewer. The
-gain is in the errors: 7 or 8 wrong suggestions instead of 56.
+to look them up. Compared with text matching at its best setting, that is only 6 to 10 fewer. That
+setting also makes 56 wrong suggestions, which someone would have to catch.
 
 **Its mistakes are believable ones.** It matched `INVOICE CONTROL CLK` to accounting clerks,
 while NOC lists it under inventory control. That is why a person approves every suggestion.

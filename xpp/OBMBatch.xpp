@@ -68,6 +68,8 @@ public class OBMBatch extends common
     /// </summary>
     public void delete()
     {
+        this.releaseIfJournalsDiscarded();
+
         if (this.hasJournals())
         {
             throw error(strFmt("@OBM:BatchDeleteRefused", this.BatchId));
@@ -140,23 +142,34 @@ public class OBMBatch extends common
     }
 
     /// <summary>
-    /// Finds another batch that already created journals for a cutover date.
+    /// Locks every batch with the cutover date of a batch, and finds another one that has journals.
     /// </summary>
-    /// <param name = "_batchId">The batch to leave out.</param>
-    /// <param name = "_cutoverDate">The cutover date.</param>
-    /// <returns>The other batch, or blank.</returns>
-    public static OBMBatchId otherBatchWithJournals(OBMBatchId _batchId, TransDate _cutoverDate)
+    /// <param name = "_batchId">The batch that is about to be journalized.</param>
+    /// <returns>The other batch, or blank when no other batch has journals for the date.</returns>
+    /// <remarks>
+    /// Must be called inside a transaction, before the batch itself is locked. Locking only the
+    /// own batch would let two batches for the same date check at the same moment, find nothing,
+    /// and both load the opening balances. The fixed order keeps two runs from blocking each other.
+    /// </remarks>
+    public static OBMBatchId lockCutoverDate(OBMBatchId _batchId)
     {
-        OBMBatch batch;
+        TransDate   cutoverDate = OBMBatch::find(_batchId).CutoverDate;
+        OBMBatch    batch;
+        OBMBatchId  otherBatchId;
 
-        select firstonly BatchId from batch
-            where batch.BatchId     != _batchId
-               && batch.CutoverDate == _cutoverDate
-               && (batch.LedgerJournalNum != ''
-                   || batch.CustJournalNum != ''
-                   || batch.VendJournalNum != '');
+        while select pessimisticlock batch
+            order by batch.BatchId
+            where batch.CutoverDate == cutoverDate
+        {
+            batch.releaseIfJournalsDiscarded();
 
-        return batch.BatchId;
+            if (batch.BatchId != _batchId && batch.hasJournals())
+            {
+                otherBatchId = batch.BatchId;
+            }
+        }
+
+        return otherBatchId;
     }
 
     private boolean lockedFieldsChanged()

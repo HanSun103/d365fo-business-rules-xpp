@@ -38,6 +38,11 @@
       <Name>OBMAmountTest</Name>
       <Link>Classes\OBMAmountTest</Link>
     </Content>
+    <Content Include="AxClass\OBMBatchTest">
+      <SubType>Content</SubType>
+      <Name>OBMBatchTest</Name>
+      <Link>Classes\OBMBatchTest</Link>
+    </Content>
     <Content Include="AxClass\OBMBatchValidatorTest">
       <SubType>Content</SubType>
       <Name>OBMBatchValidatorTest</Name>

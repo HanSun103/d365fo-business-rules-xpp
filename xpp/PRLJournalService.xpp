@@ -23,6 +23,7 @@ public class PRLJournalService extends SysOperationServiceBase
         ttsbegin;
 
         run = PRLRun::findLocked(_contract.parmRunId());
+        run.releaseIfJournalDiscarded();
 
         if (run.hasJournal())
         {

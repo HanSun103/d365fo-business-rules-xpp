@@ -1,5 +1,7 @@
 # Design
 
+This describes X++ that has not been compiled yet. See [FIRST_BUILD.md](FIRST_BUILD.md).
+
 Read [RULES.md](RULES.md) first. This page says how the rules become X++ objects.
 
 ## Flow

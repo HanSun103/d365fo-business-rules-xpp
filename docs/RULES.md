@@ -31,7 +31,7 @@ The migration loads closing balances as of the cutover date:
 | Trial balance | line number, legacy account, department (may be blank), debit, credit |
 | Open items | line number, party type, party account, invoice, invoice date, due date, currency, amount in currency, amount in accounting currency |
 
-The import refuses rows that no rule could judge: a missing invoice or due date, or an amount with
+The import refuses rows that no rule could judge: a missing invoice date or due date, or an amount with
 more than two decimals.
 
 **Open item amounts** are what is still open, after part payments. The legacy system must have
@@ -116,7 +116,9 @@ two possible accounts, reconciliation could not tell what to expect in each.
 currency. A control balance is the sum of all trial balance rows whose legacy
 account has that control treatment. There is no tolerance: one cent fires the gate.
 
-`B08` is checked before anything is posted, because the fix afterwards is to reverse every
+`B08` looks at every setup line of the posting profile. A profile that also posts some customer or
+vendor groups elsewhere does not pass, so the migration needs a profile of its own. The rule is
+checked before anything is posted, because the fix afterwards is to reverse every
 customer or vendor voucher.
 
 Nothing is journalized unless the whole batch passes. A partial load would leave a
@@ -165,11 +167,12 @@ ledger agree**.
 
 ### Re-runs
 
-Creating journals twice for a batch is refused. So is creating them while another batch with the
-same cutover date already has journals, because the opening balances would double.
+Creating journals twice for a batch is refused. So is a journal name with a continuous voucher
+sequence, which would block other users while thousands of vouchers are taken. So is creating them
+while another batch with the same cutover date already has journals, because the opening balances would double.
 
-If finance deletes all journals of a batch without posting them, the next validation frees the
-batch, and it can be corrected and run again. A journal that was ever posted keeps the batch tied
+If finance deletes all journals of a batch without posting them, the batch is freed the next time it
+is validated, journalized or deleted, and can be corrected and run again. A journal that was ever posted keeps the batch tied
 to it, even if the journal record is cleaned up later. Validation runs again in the same
 transaction that creates the journals, so a row changed after validation cannot slip
 through.
@@ -226,3 +229,6 @@ per department on it.
 
 **Separate duties** need role setup. The model offers separate privileges and records who created and
 changed each batch, but D365 roles and journal approval decide who may do what.
+
+**Partly posted.** If one journal of a batch is posted and another is deleted, the batch stays tied to
+its journals and the missing entry must be made by hand.

@@ -35,7 +35,7 @@
     "command": "uv run python -m obm_reference generate --out out/volume",
     "seed": 2027,
     "seeded_defect_records": 108,
-    "seconds": 0.137
+    "seconds": 0.164
   },
   "volume_clean": {
     "command": "uv run python -m obm_reference run --data out/volume/clean --out out/volume/clean_result",
@@ -49,7 +49,7 @@
     "reconciliation_lines": 296,
     "reconciliation_status": "Reconciled",
     "residual_difference": "0.00",
-    "seconds_validate_to_reconcile": 0.14
+    "seconds_validate_to_reconcile": 0.132
   },
   "volume_defects": {
     "command": "uv run python -m obm_reference run --data out/volume/defects --out out/volume/defects_result",
@@ -65,7 +65,7 @@
       "B03",
       "B04"
     ],
-    "seconds_validate": 0.019
+    "seconds_validate": 0.026
   },
   "fault_injection_clean_sample": {
     "command": "uv run python -m obm_reference faults --data data/clean --out out/faults",
@@ -167,14 +167,14 @@
     "passed": 318,
     "failed": 0,
     "skipped": 0,
-    "seconds": 6.554
+    "seconds": 9.556
   },
   "mutation_check": {
     "command": "uv run python tools/mutation_check.py",
-    "mutations": 75,
-    "killed": 75,
+    "mutations": 83,
+    "killed": 83,
     "survivors": [],
-    "seconds": 113.081
+    "seconds": 158.227
   },
   "pay_rules": {
     "clean_sample": {
@@ -187,7 +187,7 @@
       "journal_lines": 5,
       "reconciliation_status": "Reconciled",
       "residual_difference": "0.00",
-      "seconds_calculate_to_reconcile": 0.001
+      "seconds_calculate_to_reconcile": 0.002
     },
     "exceptions_sample": {
       "command": "uv run python -m pay_reference run --data data/pay/exceptions --out out/pay_exceptions",
@@ -220,7 +220,7 @@
       "command": "uv run python -m pay_reference generate --out out/pay_volume",
       "seed": 2027,
       "seeded_codes": 114,
-      "seconds": 0.058
+      "seconds": 0.072
     },
     "volume_clean": {
       "command": "uv run python -m pay_reference run --data out/pay_volume/clean --out out/pay_volume/clean_result",
@@ -232,7 +232,7 @@
       "journal_lines": 7,
       "reconciliation_status": "Reconciled",
       "residual_difference": "0.00",
-      "seconds_calculate_to_reconcile": 0.085
+      "seconds_calculate_to_reconcile": 0.104
     },
     "volume_exceptions": {
       "command": "uv run python -m pay_reference run --data out/pay_volume/exceptions --out out/pay_volume/exceptions_result",
@@ -244,7 +244,7 @@
       "codes_missed": 0,
       "false_alarms": 0,
       "lines_open": 99,
-      "seconds_calculate": 0.088
+      "seconds_calculate": 0.109
     },
     "fault_injection_clean_sample": {
       "command": "uv run python -m pay_reference faults --data data/pay/clean --out out/pay_faults",
@@ -309,8 +309,8 @@
     },
     "mutation_check": {
       "command": "uv run python tools/mutation_check.py",
-      "mutations": 28,
-      "killed": 28,
+      "mutations": 33,
+      "killed": 33,
       "survivors": []
     }
   }

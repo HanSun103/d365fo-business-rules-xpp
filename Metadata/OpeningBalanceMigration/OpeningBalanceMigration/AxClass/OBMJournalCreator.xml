@@ -242,10 +242,30 @@ public final class OBMJournalCreator
         if (!isCustomer)
         {
             journalTrans.Approved = NoYes::Yes;
-            journalTrans.Approver = HcmWorker::userId2Worker(curUserId());
+            journalTrans.Approver = this.approver();
         }
 
         return journalTrans;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>approver</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Gets the worker of the current user, who stands as approver on the vendor lines.
+    /// </summary>
+    private RecId approver()
+    {
+        RecId worker = HcmWorker::userId2Worker(curUserId());
+
+        if (!worker)
+        {
+            throw error(strFmt("@OBM:ApproverWorkerMissing", curUserId()));
+        }
+
+        return worker;
     }
 
 ]]></Source>

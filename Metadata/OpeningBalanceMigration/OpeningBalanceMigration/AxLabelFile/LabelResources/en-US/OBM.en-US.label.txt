@@ -1,6 +1,7 @@
 ActualAmount=Posted
 AmountAccounting=Amount in accounting currency
 AmountDecimals=Migration batch %1, line %2: amounts can have at most two decimals.
+ApproverWorkerMissing=User %1 is not linked to a worker. Vendor lines need a worker as approver.
 BatchDeleteRefused=Migration batch %1 has journals and cannot be deleted.
 BatchFailedGates=Migration batch %1 did not pass validation. Gates: %2. See the rule codes on the rows.
 BatchId=Migration batch

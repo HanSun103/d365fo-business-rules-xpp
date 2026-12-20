@@ -266,6 +266,22 @@ public final class OBMBatchValidatorTest extends SysTestCase
 ]]></Source>
 			</Method>
 			<Method>
+				<Name>testProfileIsNotNeededWithoutOpenItems</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testProfileIsNotNeededWithoutOpenItems()
+    {
+        OBMBatchValidator validator = OBMBatchValidator::construct(accountMapping, targetLookup, ClearingAccount, '', '');
+
+        validator.addTrialBalanceRow(this.trialBalance('1000', 100.0, 0.0), OBMRowStatus::Valid);
+        validator.addTrialBalanceRow(this.trialBalance('1000', 0.0, 100.0), OBMRowStatus::Valid);
+
+        this.assertEquals('', validator.gates(), 'A batch with ledger balances only needs no posting profile.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
 				<Name>testSameControlAccountTwiceIsNotB07</Name>
 				<Source><![CDATA[
     [SysTestMethod]

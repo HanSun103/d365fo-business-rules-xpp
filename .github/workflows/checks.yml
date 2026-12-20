@@ -20,6 +20,8 @@ jobs:
           uv run python tools/build_sample_class.py --check
           uv run python tools/build_pay_sample_class.py --check
           uv run python tools/build_page.py --check
+      - name: Compare with the blind solver
+        run: uv run python reviews/blind_solver/compare.py
       - name: Static checks on the X++ model (not a compile)
         run: uv run python tools/check_model.py
       - name: Do the tests notice a broken rule?

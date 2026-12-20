@@ -8,7 +8,7 @@ All companies, accounts and amounts are synthetic.
 | `defects/` | The same batch with the defects listed in `defects/seeded_defects.csv`. Rebuilt from `clean/` by `tools/build_defects.py`; do not edit by hand. |
 
 The volume scenario (200 trial balance rows, 5,000 open items) is not stored. It is
-written to `out/volume` by `python -m obm_reference generate --out out/volume` and is
+written to `out/volume` by `uv run python -m obm_reference generate --out out/volume` and is
 the same on every run for the same seed.
 
 | File | Columns |
@@ -33,7 +33,7 @@ The second example, for [docs/PAY_RULES.md](../docs/PAY_RULES.md). Employees are
 | `pay/review/` | What people answered to those exceptions: suggestions for unknown titles, and amounts approved once. One decision is refused and one has lapsed. |
 
 The volume scenario (2,000 employees) is written to `out/pay_volume` by
-`python -m pay_reference generate --out out/pay_volume`.
+`uv run python -m pay_reference generate --out out/pay_volume`.
 
 | File | Columns |
 |---|---|
@@ -45,3 +45,15 @@ The volume scenario (2,000 employees) is written to `out/pay_volume` by
 | `approved_pay.csv` | `employee`, `amount` |
 | `suggestions.csv` | `raw_title`, `role`, `reason`, `answer` (accept, reject or blank), `user`, `time` |
 | `decisions.csv` | `line_number`, `amount`, `reason`, `user`, `time`, and the case the person saw: `seen_employee`, `seen_raw_title`, `seen_level`, `seen_department`, `seen_hours`, `seen_codes`, `seen_calculated`, `seen_approved` |
+
+# Job titles
+
+`titles/` holds the AI test: `roles.csv` (the standard roles with known titles), `dev.csv` and
+`test.csv` (the cases with their right answers) and `runs/` (the recorded AI answers). The cases are
+written by `ai_test/build_cases.py`.
+
+Adapted from Statistics Canada, National Occupational Classification (NOC) 2021 Version 1.0, accessed
+19 December 2026. This does not constitute an endorsement by Statistics Canada of this product. Titles
+shown unchanged (`known_titles`, `noc_title`): Source: Statistics Canada, National Occupational
+Classification (NOC) 2021 Version 1.0. Reproduced and distributed on an "as is" basis with the permission
+of Statistics Canada.

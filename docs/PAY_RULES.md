@@ -132,8 +132,8 @@ Creating the journal calculates the run again in the same transaction. If that o
 no journal is created. A department that does not exist as a dimension value stops the journal too.
 
 A run gets one journal only, and nothing in the run changes afterwards. If finance deletes the journal
-without posting it, the next calculation frees the run. The lines of a pay journal cannot be edited by
-hand.
+without posting it, the next calculation frees the run. The accounts, amounts
+and date of its lines cannot be changed by hand. A line added by hand shows up in reconciliation.
 
 Reconciliation compares posted with expected amounts for each expense account and department,
 and for accrued wages payable, in both directions. The run is `Reconciled` only when the journal

@@ -1,0 +1,17 @@
+party_type,party,expected
+Control,120000,232155.75
+Control,200000,-109129.96
+Clearing,999000,0.00
+Customer,C-1001,24512.75
+Customer,C-1002,55584.55
+Customer,C-1003,13565.50
+Customer,C-1004,31542.42
+Customer,C-1005,44125.90
+Customer,C-1006,27024.63
+Customer,C-1007,35800.00
+Vendor,V-2001,-36605.60
+Vendor,V-2002,-6295.15
+Vendor,V-2003,-37836.05
+Vendor,V-2004,-16348.26
+Vendor,V-2005,-1284.33
+Vendor,V-2006,-10760.57

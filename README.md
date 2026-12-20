@@ -1,7 +1,7 @@
 # Business rules to X++ for Dynamics 365 F&O
 
 Two worked examples of turning written business rules into X++ for Dynamics 365 Finance &
-Operations, each with a check that proves the result.
+Operations, each with a separate check of the result.
 
 1. **Opening balances:** move a trial balance and open invoices into D365 and reconcile what was
    posted against the old system.
@@ -9,12 +9,13 @@ Operations, each with a check that proves the result.
    unclear case stops and waits for a person.
 
 > **Status: the X++ has not been compiled or run in D365.** I built this as a personal
-> project to learn X++ and have no D365 developer environment. What does run is a
+> project to learn X++, with AI agents writing most of the code and text, and have no D365
+> developer environment. What does run is a
 > separate Python implementation of the same rules, and it produced every result below.
 > The X++ is checked for structure and for references to real D365 fields, which is
 > not the same as compiling it. All people, companies and amounts are synthetic.
 
-**See it work:** open [docs/index.html](docs/index.html) in a browser. Choose a mistake and watch
+**See it work:** open the [results page](https://hansun103.github.io/d365fo-business-rules-xpp/). Choose a mistake and watch
 which check finds it, or open a pay line to see how its amount was reached.
 
 ## Example 1: opening balances
@@ -53,7 +54,8 @@ Old systems hold titles such as `Sr Acctg Clk - A/P`. AI suggests which standard
 a person approves it. AI never sees names or pay, never sets an amount, and everything works
 without it.
 
-I tested it on 142 job titles with official answers from Statistics Canada:
+I tested it on 142 titles: 130 from Statistics Canada's official list, roughened by a script, and 12
+single words such as `Supervisor`. 36 have no right role on purpose, so some should go to a person.
 
 | Method | Right role | Wrong role | Still need a person |
 |---|---|---|---|
@@ -61,22 +63,25 @@ I tested it on 142 job titles with official answers from Statistics Canada:
 | Text matching, cautious setting | 14 | 7 | 128 |
 | AI, three runs | 64 to 68 | 7 or 8 | 74 to 78 |
 
-The gain is far fewer wrong suggestions. About half of the titles still need a person. The plan,
-which was written before the test, and all results are in [docs/AI_TEST.md](docs/AI_TEST.md).
+At the same number of wrong suggestions (7 or 8), AI settled 64 to 68 titles and text matching 14.
+About half of the titles still need a person. The method and all results are in
+[docs/AI_TEST.md](docs/AI_TEST.md).
 
 ## Measured results
 
-These come from the Python reference on synthetic data. [docs/impact.json](docs/impact.json) holds
+These come from the Python reference on synthetic data, with simulated D365 posting. The errors were
+designed for the test, one rule at a time, so the table shows that the rules work as written. It is not
+a detection rate for real data. [docs/impact.json](docs/impact.json) holds
 every figure with the command that reproduces it.
 
 | What was tested | Opening balances | Pay rules |
 |---|---|---|
-| Size of the large run | 5,200 rows | 2,006 people |
-| Planted data errors caught | 108 of 108 | 114 of 114 |
+| Size of the large run | 5,200 rows | 2,006 pay lines |
+| Expected findings from planted errors, reported | 108 of 108 | 114 of 114 |
 | False alarms | 0 | 0 |
-| Mistakes made after the journals were created, found | 10 of 10 | 5 of 5 |
+| Kinds of mistakes made after the journals were created, found | 10 of 10 | 5 of 5 |
 | Difference left on correct data | 0.00 | 0.00 |
-| Rules broken on purpose, noticed by a test | 47 of 47 | 28 of 28 |
+| Single changes to the rule code, noticed by a test | 50 of 50 | 33 of 33 |
 
 ## Where to look in the X++
 
@@ -99,11 +104,14 @@ The rules are in [docs/RULES.md](docs/RULES.md) and [docs/PAY_RULES.md](docs/PAY
 objects in [docs/DESIGN.md](docs/DESIGN.md). [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) follows one
 vendor invoice and one pay line through the code.
 
-## How the two versions check each other
+## How the two versions will check each other
 
 The X++ and the Python were written from the same rules pages, each without sight of the other. A
 script then turns the sample data and the Python results into X++ test classes. Once the X++ can
 run, its end-to-end tests have to reach the same codes, amounts and journal lines.
+
+A third check is done already: a separate agent worked out the sample results from the rules pages
+alone, and all 224 lines match the Python ([reviews/blind_solver](reviews/blind_solver)).
 
 ## Run the checks
 
@@ -112,7 +120,8 @@ You need [uv](https://docs.astral.sh/uv/). No D365 is required.
 ```
 uv run pytest                                # every rule, journal and reconciliation
 uv run python tools/check_model.py           # static checks on the X++ models
-uv run python tools/mutation_check.py        # break each rule, confirm a test fails
+uv run python tools/mutation_check.py        # change the rule code, confirm a test fails
+uv run python reviews/blind_solver/compare.py   # compare with the blind solver
 uv run python tools/impact_report.py         # measure everything again
 uv run python ai_test/score.py               # score the recorded AI answers
 ```
@@ -135,8 +144,9 @@ the first build. [docs/FIRST_BUILD.md](docs/FIRST_BUILD.md) lists what to check 
 
 ## Built with AI assistance
 
-I used AI agents to write and review the code. The rules were written first, two versions were built
-separately, and four independent reviews followed. [docs/AI_WORKFLOW.md](docs/AI_WORKFLOW.md) shows
+I decided what to build, how unclear cases are handled and what to show. AI agents (Claude) wrote most
+of the code and text. The rules were written first, two versions were built separately, and separate
+AI reviewers checked the result. [docs/AI_WORKFLOW.md](docs/AI_WORKFLOW.md) shows
 what the reviews found and what changed.
 
 ## Credits
@@ -144,7 +154,8 @@ what the reviews found and what changed.
 - Standard table field names: Microsoft [Common Data Model](https://github.com/microsoft/CDM), CC BY 4.0.
 - Job titles: adapted from Statistics Canada, National Occupational Classification (NOC) 2021
   Version 1.0, accessed 19 December 2026, under the
-  [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence). This does not
-  constitute an endorsement by Statistics Canada of this product.
+  [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/terms-conditions/open-licence). This
+  does not constitute an endorsement by Statistics Canada of this product. Titles shown unchanged are
+  reproduced and distributed on an "as is" basis with the permission of Statistics Canada.
 
 Everything else is under the [MIT licence](LICENSE).

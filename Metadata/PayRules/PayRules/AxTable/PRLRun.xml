@@ -92,6 +92,8 @@ public class PRLRun extends common
     /// </summary>
     public void delete()
     {
+        this.releaseIfJournalDiscarded();
+
         if (this.hasJournal())
         {
             throw error(strFmt("@PRL:RunDeleteRefused", this.RunId));

@@ -87,14 +87,14 @@ ol{margin:0 0 18px;padding:0;list-style:none}ol li{display:grid;grid-template-co
 
 <section class="alt"><div class="in">
 <h2>Tested by breaking it on purpose</h2>
-<p>Errors were planted in the data, and mistakes were made after the journals were created. Then the rules themselves were broken one at a time, to see whether a test would notice.</p>
+<p>Errors were planted in the data, and mistakes were made after the journals were created. Then the rule code was changed, one small step at a time, to see whether a test would notice. The errors were designed for this test, so this is not a detection rate for real data.</p>
 <div class="nums" id="nums"></div>
 </div></section>
 
 <footer><div class="in">
 <h2>What this does not show</h2>
 <p>The X++ has had static checks only, not a compile. Standard D365 posting is imitated in Python. Tax, deductions and payroll law are left out. Time saved has not been measured.</p>
-<p class="note">Job titles and their official occupations: Statistics Canada, National Occupational Classification 2021 V1.0, adapted under the Statistics Canada Open Licence. This does not constitute an endorsement by Statistics Canada of this product.</p>
+<p class="note">Job titles and their official occupations: Adapted from Statistics Canada, National Occupational Classification 2021 Version 1.0, accessed 19 December 2026. This does not constitute an endorsement by Statistics Canada of this product.</p>
 </div></footer>
 
 <script>
@@ -119,8 +119,8 @@ choose('filter',[`Waiting for a person (${open.length})`,`Calculated (${done.len
 
 const R=D.ai.results,runs=Object.keys(R).filter(k=>k.startsWith('AI')).map(k=>R[k]),T=R['text, best'],C=R['text, cautious'];
 const range=k=>{const v=runs.map(r=>r[k]),a=Math.min(...v),b=Math.max(...v);return a===b?`${a}`:b-a===1?`${a} or ${b}`:`${a} to ${b}`};
-$('aititle').textContent=`With AI, wrong suggestions fell from ${T.wrong_role} to ${range('wrong_role')}`;
-$('aitext').innerHTML=`Tested on ${D.ai.titles} titles with official answers from Statistics Canada. When AI named a role, it was right about 9 times in 10. Text matching was right about half the time. <b>AI did not remove the work:</b> ${range('research_needed')} titles still needed a person, against ${T.research_needed} with text matching.`;
+$('aititle').textContent=`At the same number of mistakes, AI settled ${range('right_role')} titles instead of ${C.right_role}`;
+$('aitext').innerHTML=`Tested on ${D.ai.titles} titles, most of them from Statistics Canada’s official list and roughened by a script. With ${range('wrong_role')} wrong suggestions, AI settled ${range('right_role')}. Text matching settled ${C.right_role} with ${C.wrong_role} wrong, or ${T.right_role} with ${T.wrong_role} wrong. <b>AI did not remove the work:</b> ${range('research_needed')} titles still needed a person, against ${T.research_needed} to ${C.research_needed} with text matching.`;
 $('ainote').textContent=`The AI was run ${runs.length} times and every run is shown. ${D.ai.titles-D.ai.with_a_right_role} titles had no right role on purpose, so some silence is correct. Cost: about $0.18 to $0.25 per 100 titles at list price.`;
 $('bars').innerHTML=[['Text matching, best setting',T],['Text matching, cautious setting',C],...runs.map((r,i)=>[`AI suggestions, run ${i+1}`,r])].map(([n,r])=>{
  const silent=D.ai.titles-r.right_role-r.wrong_role;
@@ -131,7 +131,7 @@ choose('kinds',[`Wrong (${wrong.length})`,`Right (${right.length})`,`No suggesti
  $('cases').innerHTML=[wrong,right,none][i].map(s=>`<div class="case"><b>${esc(s.title)}</b><br>${s.suggested?'AI: '+esc(s.suggested):'AI made no suggestion'}<br>Official answer: ${esc(s.right||'not one of the roles')}<br><span class="note">AI’s reason: ${esc(s.reason)}</span></div>`).join('')});
 
 const N=D.numbers,f=n=>n.toLocaleString('en-CA');
-$('nums').innerHTML=[[`${N.caught} of ${N.seeded}`,`planted data errors caught, in ${f(N.rows)} migration rows and ${f(N.people)} pay lines`],[f(N.false_alarms),'false alarms on correct rows'],[`${N.faults_found} of ${N.faults}`,'posting mistakes found'],[`${N.killed} of ${N.mutations}`,'deliberately broken rules noticed by a test']].map(([a,b])=>`<div><strong class="n">${a}</strong>${b}</div>`).join('');
+$('nums').innerHTML=[[`${N.caught} of ${N.seeded}`,`expected findings from planted errors, in ${f(N.rows)} migration rows and ${f(N.people)} pay lines`],[f(N.false_alarms),'false alarms on correct rows'],[`${N.faults_found} of ${N.faults}`,'kinds of posting mistakes found, in simulated posting'],[`${N.killed} of ${N.mutations}`,'single changes to the rule code noticed by a test']].map(([a,b])=>`<div><strong class="n">${a}</strong>${b}</div>`).join('');
 }
 </script>
 </body>

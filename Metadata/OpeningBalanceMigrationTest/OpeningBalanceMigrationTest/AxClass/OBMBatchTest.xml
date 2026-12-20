@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>OBMBatchTest</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Tests when a batch is tied to its journals, when it is freed, and which rows it refuses.
+/// </summary>
+[SysTestTarget(tableStr(OBMBatch), UtilElementType::Table)]
+public final class OBMBatchTest extends SysTestCase
+{
+    private const str FirstBatch  = 'OBM-TEST-1';
+    private const str SecondBatch = 'OBM-TEST-2';
+    private const str JournalNum  = 'OBM-TEST-J1';
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>testBatchIsFreedWhenItsJournalIsGone</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testBatchIsFreedWhenItsJournalIsGone()
+    {
+        OBMBatch batch = this.createBatch(FirstBatch, JournalNum);
+
+        batch.releaseIfJournalsDiscarded();
+
+        this.assertFalse(OBMBatch::find(FirstBatch).hasJournals(), 'A batch is freed when finance deleted its only journal.');
+        this.assertEquals(OBMBatchStatus::Draft, OBMBatch::find(FirstBatch).Status, 'A freed batch starts again.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testBatchStaysTiedWhileItsJournalExists</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testBatchStaysTiedWhileItsJournalExists()
+    {
+        OBMBatch batch = this.createBatch(FirstBatch, JournalNum);
+
+        this.createJournal();
+        batch.releaseIfJournalsDiscarded();
+
+        this.assertTrue(OBMBatch::find(FirstBatch).hasJournals(), 'A batch keeps a journal that still exists.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testOtherBatchForTheSameDateIsFound</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testOtherBatchForTheSameDateIsFound()
+    {
+        this.createBatch(FirstBatch, JournalNum);
+        this.createJournal();
+        this.createBatch(SecondBatch, '');
+
+        this.assertEquals(FirstBatch, OBMBatch::lockCutoverDate(SecondBatch), 'A second batch for the date would double the balances.');
+        this.assertEquals('', OBMBatch::lockCutoverDate(FirstBatch), 'A batch does not stand in its own way.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testOtherBatchWithDiscardedJournalDoesNotCount</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testOtherBatchWithDiscardedJournalDoesNotCount()
+    {
+        this.createBatch(FirstBatch, JournalNum);
+        this.createBatch(SecondBatch, '');
+
+        this.assertEquals('', OBMBatch::lockCutoverDate(SecondBatch), 'A batch whose journal was deleted does not block another one.');
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testAmountWithThreeDecimalsIsRefused</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testAmountWithThreeDecimalsIsRefused()
+    {
+        OBMTrialBalance trialBalance;
+
+        this.createBatch(FirstBatch, '');
+        this.parmExceptionExpected(true);
+
+        trialBalance.BatchId       = FirstBatch;
+        trialBalance.LineNum       = 1;
+        trialBalance.LegacyAccount = '1000';
+        trialBalance.DebitAmount   = 1.005;
+        trialBalance.insert();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>testOpenItemWithoutDueDateIsRefused</Name>
+				<Source><![CDATA[
+    [SysTestMethod]
+    public void testOpenItemWithoutDueDateIsRefused()
+    {
+        OBMOpenItem openItem;
+
+        this.createBatch(FirstBatch, '');
+        this.parmExceptionExpected(true);
+
+        openItem.BatchId      = FirstBatch;
+        openItem.LineNum      = 1;
+        openItem.PartyAccount = 'C001';
+        openItem.InvoiceId    = 'INV-1';
+        openItem.InvoiceDate  = mkDate(1, 12, 2026);
+        openItem.insert();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>createBatch</Name>
+				<Source><![CDATA[
+    private OBMBatch createBatch(OBMBatchId _batchId, LedgerJournalId _journalNum)
+    {
+        OBMBatch batch;
+
+        batch.initValue();
+        batch.BatchId          = _batchId;
+        batch.CutoverDate      = mkDate(31, 12, 2026);
+        batch.LedgerJournalNum = _journalNum;
+        batch.Status           = _journalNum ? OBMBatchStatus::JournalsCreated : OBMBatchStatus::Draft;
+        batch.insert();
+
+        return OBMBatch::find(_batchId, true);
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>createJournal</Name>
+				<Source><![CDATA[
+    private void createJournal()
+    {
+        LedgerJournalTable journalTable;
+
+        // Only the number matters here, so the record skips the journal setup.
+        journalTable.JournalNum = JournalNum;
+        journalTable.doInsert();
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

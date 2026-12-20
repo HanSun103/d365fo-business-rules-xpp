@@ -24,9 +24,12 @@ Use one customer, one vendor, one foreign-currency item and one ledger line firs
    transactions through the voucher and date of the journal lines. Check that both return rows, and
    that the journal lines are still there after posting.
 
+8. A batch recognizes its journals by journal number. Check that the journal number sequence does not
+   reuse the number of a deleted journal.
+
 ## With thousands of rows
 
-8. Measure how long the batch lock and the voucher number sequence are held.
+9. Measure how long the batch lock and the voucher number sequence are held.
 
 ## Missing for daily use
 
