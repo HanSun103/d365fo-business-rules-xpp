@@ -1,0 +1,549 @@
+{
+ "set": "sealed",
+ "arm": "A",
+ "run": 1,
+ "model_requested": "claude-opus-5-5",
+ "effort": "medium",
+ "status": "answered",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "list_price_usd": 0.5827,
+ "seconds": 152,
+ "lines": [
+  {
+   "line": "Q001",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 23.6,
+     "multiplier": 1
+    },
+    {
+     "hours": 2,
+     "rate": 23.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Sunday call-in paid as hours worked at straight time, as in M070."
+  },
+  {
+   "line": "Q002",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 16,
+     "rate": 28.85,
+     "multiplier": 1
+    },
+    {
+     "hours": 24,
+     "rate": 31.2,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Covered logistics coordinator's full job Tue-Thu at 31.20, which is below the 15% cap."
+  },
+  {
+   "line": "Q003",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 41.5,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "41.5h total, under the 44h weekly overtime threshold; no daily overtime seen in past lines."
+  },
+  {
+   "line": "Q004",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Standby only, no hours worked Saturday; normal week."
+  },
+  {
+   "line": "Q005",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 40,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Assigned trainer every shift: 1.20/h training premium."
+  },
+  {
+   "line": "Q006",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Open item is next month's schedule; this week's pay is unaffected."
+  },
+  {
+   "line": "Q007",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Covered storekeeper's full job all week at 24.35, below the 15% cap."
+  },
+  {
+   "line": "Q008",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Covering days ('part of the week') not given, so acting hours unknown."
+  },
+  {
+   "line": "Q009",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 41,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "41h total, under the 44h weekly overtime threshold."
+  },
+  {
+   "line": "Q010",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Standby only, did not work Saturday; normal week."
+  },
+  {
+   "line": "Q011",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 37.5,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "All five shifts were nights: 1.75/h night premium."
+  },
+  {
+   "line": "Q012",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 22.5,
+     "rate": 25.15,
+     "multiplier": 1
+    },
+    {
+     "hours": 15,
+     "rate": 28.92,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Driver job Tue-Wed; driver rate 29.70 capped at 115% of 25.15, which is 28.92."
+  },
+  {
+   "line": "Q013",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 30,
+     "rate": 28,
+     "multiplier": 1
+    },
+    {
+     "hours": 7.5,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting as driver (Mon-Tue) and supervisor (Wed-Thu), both capped at 115% of 24.35, which is 28.00."
+  },
+  {
+   "line": "Q014",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Moved at his own request, so paid the material handler rate, not the old rate."
+  },
+  {
+   "line": "Q015",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 32,
+     "rate": 28,
+     "multiplier": 1
+    },
+    {
+     "hours": 8,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting as driver (Mon-Tue) and supervisor (Wed-Thu), capped at 28.00; Friday at her own rate."
+  },
+  {
+   "line": "Q016",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 31.2,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Moved by the company, so he keeps his old rate of 31.20."
+  },
+  {
+   "line": "Q017",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 24.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 15,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "Mon-Tue nights: 15h at 1.75/h night premium."
+  },
+  {
+   "line": "Q018",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 30,
+     "rate": 24.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Normal week, 30h worked."
+  },
+  {
+   "line": "Q019",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Only helped the supervisor and did not replace anyone, so no acting pay."
+  },
+  {
+   "line": "Q020",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 30,
+     "rate": 26.4,
+     "multiplier": 1
+    },
+    {
+     "hours": 7.5,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Machine operator's full job Mon-Thu at 26.40; Friday at his own rate."
+  },
+  {
+   "line": "Q021",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Moved at her own request, so paid the material handler rate."
+  },
+  {
+   "line": "Q022",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 22.5,
+     "rate": 24.35,
+     "multiplier": 1
+    },
+    {
+     "hours": 15,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Storekeeper's full job Wed-Fri at 24.35; Mon-Tue at his own rate."
+  },
+  {
+   "line": "Q023",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 25.15,
+     "multiplier": 1
+    },
+    {
+     "hours": 6,
+     "rate": 25.15,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [],
+   "reason": "50h: hours over 44 paid at 1.5."
+  },
+  {
+   "line": "Q024",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 32,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Normal week, 32h worked."
+  },
+  {
+   "line": "Q025",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 23.6,
+     "multiplier": 1
+    },
+    {
+     "hours": 2.5,
+     "rate": 23.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Saturday call-in paid as hours worked at straight time; 42.5h is under 44."
+  },
+  {
+   "line": "Q026",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 15,
+     "rate": 24.35,
+     "multiplier": 1
+    },
+    {
+     "hours": 22.5,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Storekeeper's full job Thu-Fri at 24.35; other days at her own rate."
+  },
+  {
+   "line": "Q027",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Approval of acting pay is still undecided."
+  },
+  {
+   "line": "Q028",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 24.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Training was voluntary, not assigned, so no training premium."
+  },
+  {
+   "line": "Q029",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Normal week."
+  },
+  {
+   "line": "Q030",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 25.82,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Supervisor's job all week; capped at 115% of 22.45, which is 25.82."
+  },
+  {
+   "line": "Q031",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 15,
+     "per_hour": 1.75
+    },
+    {
+     "hours": 22.5,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Premiums not stacked: night 1.75 on night hours, training 1.20 on day hours."
+  },
+  {
+   "line": "Q032",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 24.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 37.5,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "All nights with training; premiums not stacked, so only the higher night premium applies."
+  },
+  {
+   "line": "Q033",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 32,
+     "rate": 25.15,
+     "multiplier": 1
+    },
+    {
+     "hours": 8,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Inventory clerk's full job Tue-Fri at 25.15; Monday at his own rate."
+  },
+  {
+   "line": "Q034",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Both weekend call-ins paid as hours worked; total 44h, so no overtime."
+  },
+  {
+   "line": "Q035",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Called in Sunday but no hours recorded; same as M044 and M079."
+  },
+  {
+   "line": "Q036",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 23.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Normal week."
+  }
+ ]
+}

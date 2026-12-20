@@ -1,0 +1,549 @@
+{
+ "set": "sealed",
+ "arm": "B",
+ "run": 4,
+ "model_requested": "claude-opus-5-5",
+ "effort": "medium",
+ "status": "answered",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "list_price_usd": 0.451,
+ "seconds": 140,
+ "lines": [
+  {
+   "line": "Q001",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 39.5,
+     "rate": 23.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Sunday call-in paid hours worked only, as in M070; no minimum top-up applied recently."
+  },
+  {
+   "line": "Q002",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 16,
+     "rate": 28.85,
+     "multiplier": 1
+    },
+    {
+     "hours": 24,
+     "rate": 31.2,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting logistics coordinator Tue-Thu at 31.20 (below 115% cap); Mon, Fri own rate."
+  },
+  {
+   "line": "Q003",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 41.5,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "41.5h total, under 44h weekly overtime threshold; no daily overtime."
+  },
+  {
+   "line": "Q004",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Standby Saturday, no work done; no standby pay in practice. Regular 40h."
+  },
+  {
+   "line": "Q005",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 40,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Assigned trainer all five day shifts: training premium 1.20/h on 40h."
+  },
+  {
+   "line": "Q006",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Note about future schedule only; regular 40h at machine operator rate."
+  },
+  {
+   "line": "Q007",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Full-week acting storekeeper at 24.35, below 115% cap 25.82."
+  },
+  {
+   "line": "Q008",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Acting supervisor part of week; days not stated, so acting hours unknown."
+  },
+  {
+   "line": "Q009",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 41,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "41h total, under 44h weekly overtime threshold; no daily overtime."
+  },
+  {
+   "line": "Q010",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Standby Saturday, did not work; no standby pay. Regular 40h."
+  },
+  {
+   "line": "Q011",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 37.5,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "All five shifts nights: night premium 1.75/h on 37.5h."
+  },
+  {
+   "line": "Q012",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 22.5,
+     "rate": 25.15,
+     "multiplier": 1
+    },
+    {
+     "hours": 15,
+     "rate": 28.92,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting driver Tue-Wed; driver 29.70 capped at 115% of 25.15 = 28.92."
+  },
+  {
+   "line": "Q013",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 7.5,
+     "rate": 24.35,
+     "multiplier": 1
+    },
+    {
+     "hours": 15,
+     "rate": 28,
+     "multiplier": 1
+    },
+    {
+     "hours": 15,
+     "rate": 28,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting driver Mon-Tue, supervisor Wed-Thu; both capped at 115% of 24.35 = 28.00."
+  },
+  {
+   "line": "Q014",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Moved at own request: paid material handler table rate 21.90, not 31.20."
+  },
+  {
+   "line": "Q015",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 8,
+     "rate": 24.35,
+     "multiplier": 1
+    },
+    {
+     "hours": 16,
+     "rate": 28,
+     "multiplier": 1
+    },
+    {
+     "hours": 16,
+     "rate": 28,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting driver Mon-Tue, supervisor Wed-Thu; both capped at 28.00. Friday own rate."
+  },
+  {
+   "line": "Q016",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 31.2,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Company-initiated move: keeps former rate 31.20 on file."
+  },
+  {
+   "line": "Q017",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 24.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 15,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "Nights Mon-Tue: night premium 1.75/h on 15h."
+  },
+  {
+   "line": "Q018",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 30,
+     "rate": 24.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Paid 30h worked; Monday 15 Feb blank, check if holiday pay applies."
+  },
+  {
+   "line": "Q019",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Only helped supervisor alongside own job, no replacement: no acting pay."
+  },
+  {
+   "line": "Q020",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 7.5,
+     "rate": 24.35,
+     "multiplier": 1
+    },
+    {
+     "hours": 30,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting machine operator Mon-Thu at 26.40 (under cap); Friday own rate."
+  },
+  {
+   "line": "Q021",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Moved at own request: paid material handler table rate 21.90."
+  },
+  {
+   "line": "Q022",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 15,
+     "rate": 22.45,
+     "multiplier": 1
+    },
+    {
+     "hours": 22.5,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting storekeeper Wed-Fri at 24.35; Mon-Tue own rate."
+  },
+  {
+   "line": "Q023",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 25.15,
+     "multiplier": 1
+    },
+    {
+     "hours": 6,
+     "rate": 25.15,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [],
+   "reason": "50h: 44 regular, 6h overtime at 1.5."
+  },
+  {
+   "line": "Q024",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 32,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Paid 32h worked; Monday 15 Feb blank, check if holiday pay applies."
+  },
+  {
+   "line": "Q025",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 42.5,
+     "rate": 23.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Saturday call-in paid hours worked only, as in M070; 42.5h under OT threshold."
+  },
+  {
+   "line": "Q026",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 22.5,
+     "rate": 21.9,
+     "multiplier": 1
+    },
+    {
+     "hours": 15,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting storekeeper Thu-Fri at 24.35 (cap 25.19); Mon-Wed own rate."
+  },
+  {
+   "line": "Q027",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Acting pay approval still undecided."
+  },
+  {
+   "line": "Q028",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 24.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Informal help, not assigned training: no training premium."
+  },
+  {
+   "line": "Q029",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Ordinary week, regular 40h."
+  },
+  {
+   "line": "Q030",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 25.82,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Full-week acting supervisor, capped at 115% of 22.45 = 25.82."
+  },
+  {
+   "line": "Q031",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 15,
+     "per_hour": 1.75
+    },
+    {
+     "hours": 22.5,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Night premium Mon-Tue 15h; training premium day shifts only 22.5h, per M063."
+  },
+  {
+   "line": "Q032",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 24.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 37.5,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "All nights: night premium 37.5h; training premium not paid on nights, per M063."
+  },
+  {
+   "line": "Q033",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 8,
+     "rate": 22.45,
+     "multiplier": 1
+    },
+    {
+     "hours": 32,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting inventory clerk Tue-Fri at 25.15 (cap 25.82); Monday own rate."
+  },
+  {
+   "line": "Q034",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Weekend call-ins paid hours worked; 44h total, no overtime."
+  },
+  {
+   "line": "Q035",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Note says called in Sunday but no Sunday hours recorded: contradiction."
+  },
+  {
+   "line": "Q036",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 23.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Ordinary week, regular 40h."
+  }
+ ]
+}
