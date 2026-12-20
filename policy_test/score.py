@@ -1,0 +1,66 @@
+"""Score the recorded runs line by line.
+
+    uv run python policy_test/score.py <dev|sealed> [-v]
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from decimal import Decimal
+
+from engine import cents
+from run import DATA, lines
+
+RIGHT, WRONG, NEEDLESS, MISSED = "right", "wrong_amount", "sent_back_needlessly", "should_have_gone_to_a_person"
+
+
+def proposed_total(answer: dict) -> Decimal:
+    parts = [Decimal(str(p["hours"])) * Decimal(str(p["rate"])) * Decimal(str(p["multiplier"])) for p in answer["pay"]]
+    extras = [Decimal(str(e["hours"])) * Decimal(str(e["per_hour"])) for e in answer["extras"]]
+    return cents(sum(parts + extras, Decimal(0)))
+
+
+def judge(line: dict, answer: dict | None) -> tuple[str, Decimal]:
+    """The result of a line and how many dollars it is off. A missing answer counts as sent back."""
+    back = answer is None or answer["send_to_person"]
+    if line["total"] is None:
+        return (RIGHT, Decimal(0)) if back and answer else (MISSED, Decimal(0)) if answer else (NEEDLESS, Decimal(0))
+    if back:
+        return NEEDLESS, Decimal(0)
+    off = proposed_total(answer) - Decimal(line["total"])
+    return (WRONG, off) if off else (RIGHT, off)
+
+
+def score(run: dict, cases: list[dict]) -> dict:
+    answers = {a["line"]: a for a in run["lines"]}
+    results = {c["line"]: judge(c, answers.get(c["line"])) for c in cases}
+    count = {kind: sum(r == kind for r, _ in results.values()) for kind in (RIGHT, WRONG, NEEDLESS, MISSED)}
+    return {"run": run["run"], "status": run["status"], "lines": len(cases), **count,
+            "dollars_paid_wrongly": str(sum((abs(off) for _, off in results.values()), Decimal(0))),
+            "full_pass": count[RIGHT] == len(cases), "seconds": run["seconds"], "list_price_usd": run.get("list_price_usd"),
+            "failed": {c["line"]: [c["kind"], *map(str, results[c["line"]])] for c in cases if results[c["line"]][0] != RIGHT}}
+
+
+def runs(name: str) -> dict[str, list[dict]]:
+    found: dict[str, list[dict]] = {}
+    for path in sorted((DATA / "runs").glob(f"{name}-*.json")):
+        run = json.loads(path.read_text("utf-8"))
+        found.setdefault(run["arm"], []).append(score(run, lines(name)))
+    return found
+
+
+def main() -> int:
+    for arm, results in runs(sys.argv[1]).items():
+        print(f"Arm {arm}: full passes {sum(r['full_pass'] for r in results)} of {len(results)}")
+        for r in results:
+            print(f"  run {r['run']}: {r['right']} of {r['lines']} right, {r['wrong_amount']} wrong amounts ({r['dollars_paid_wrongly']}), "
+                  f"{r['sent_back_needlessly']} sent back needlessly, {r['should_have_gone_to_a_person']} missed, {r['seconds']} s, ${r['list_price_usd']}")
+            if "-v" in sys.argv:
+                for line, why in r["failed"].items():
+                    print("     ", line, *why)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

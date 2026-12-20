@@ -1,0 +1,437 @@
+{
+ "set": "dev",
+ "arm": "A",
+ "run": 1,
+ "model_requested": "claude-opus-5-5",
+ "effort": "medium",
+ "status": "answered",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "list_price_usd": 0.2865,
+ "seconds": 77,
+ "lines": [
+  {
+   "line": "D001",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Acting supervisor for 'part of the week', days not given; can't tell if 3 days in a row."
+  },
+  {
+   "line": "D002",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 37.5,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Assigned trainer on all 37.5 day-shift hours: $1.20/h premium."
+  },
+  {
+   "line": "D003",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 22.5,
+     "per_hour": 1.75
+    },
+    {
+     "hours": 15,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Night premium Wed-Fri 22.5h; training premium only on 15 day-shift hours, premiums don't stack."
+  },
+  {
+   "line": "D004",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Company-initiated move: keeps old machine operator rate 26.40."
+  },
+  {
+   "line": "D005",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Covered Paloma's job; her role and rate are unknown."
+  },
+  {
+   "line": "D006",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 42.5,
+     "rate": 22.45,
+     "multiplier": 1
+    },
+    {
+     "hours": 1.5,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Sat call-in of 2.5h topped up to 4h minimum; 42.5 worked hours, no overtime."
+  },
+  {
+   "line": "D007",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 25.15,
+     "multiplier": 1
+    },
+    {
+     "hours": 3.5,
+     "rate": 25.15,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [],
+   "reason": "47.5h: hours over 44 paid at 1.5x."
+  },
+  {
+   "line": "D008",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 23.6,
+     "multiplier": 1
+    },
+    {
+     "hours": 6,
+     "rate": 23.6,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [
+    {
+     "hours": 20,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "50h, 6h overtime at 1.5x; night premium on Mon/Tue 20h."
+  },
+  {
+   "line": "D009",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "44h, no overtime until hours go over 44."
+  },
+  {
+   "line": "D010",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 9.5,
+     "rate": 21.9,
+     "multiplier": 1
+    },
+    {
+     "hours": 34.5,
+     "rate": 24.35,
+     "multiplier": 1
+    },
+    {
+     "hours": 3.5,
+     "rate": 24.35,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [],
+   "reason": "Acting storekeeper Tue-Fri (4 days in a row) at 24.35; Friday overtime paid at acting rate."
+  },
+  {
+   "line": "D011",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Move at own request: paid shipper-receiver rate 22.45, not old 28.85."
+  },
+  {
+   "line": "D012",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 35.5,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting supervisor all week: 35.50, below the 115% cap of 35.88."
+  },
+  {
+   "line": "D013",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Acting pay approval still undecided."
+  },
+  {
+   "line": "D014",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 24.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Normal week; the note has no effect on pay."
+  },
+  {
+   "line": "D015",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 41.5,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "41.5h, under 44, all straight time."
+  },
+  {
+   "line": "D016",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 24.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Normal week."
+  },
+  {
+   "line": "D017",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 24,
+     "rate": 22.45,
+     "multiplier": 1
+    },
+    {
+     "hours": 16,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting storekeeper Mon-Tue; run of 5 days with last week, so acting rate 24.35 applies."
+  },
+  {
+   "line": "D018",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 34.2,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "New 35.10 rate starts mid-week (Feb 11); this week stays at old rate 34.20."
+  },
+  {
+   "line": "D019",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 24.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 24,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "Night premium Wed-Fri, 24h."
+  },
+  {
+   "line": "D020",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Only helped, replaced no one: no acting pay."
+  },
+  {
+   "line": "D021",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting days Mon, Tue, Thu are not 3 in a row: no acting pay."
+  },
+  {
+   "line": "D022",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 16,
+     "rate": 25.15,
+     "multiplier": 1
+    },
+    {
+     "hours": 24,
+     "rate": 28.85,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting driver Wed-Fri (3 days in a row) at driver rate 28.85."
+  },
+  {
+   "line": "D023",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 26.4,
+     "multiplier": 1
+    },
+    {
+     "hours": 2.5,
+     "rate": 26.4,
+     "multiplier": 1.5
+    },
+    {
+     "hours": 2.5,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "46.5h worked, 2.5h overtime; Sat call-in topped up 2.5h to 4h minimum at straight time."
+  },
+  {
+   "line": "D024",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Normal week."
+  },
+  {
+   "line": "D025",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting only 2 days: under the 3-day minimum, so no acting pay."
+  },
+  {
+   "line": "D026",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Not assigned to train: no training premium."
+  },
+  {
+   "line": "D027",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 35.1,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "New 35.10 rate applies from the first full week after Feb 11."
+  },
+  {
+   "line": "D028",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Saturday call-in has no hours or details."
+  },
+  {
+   "line": "D029",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 28,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting supervisor all week; capped at 115% of 24.35 = 28.00."
+  }
+ ]
+}
