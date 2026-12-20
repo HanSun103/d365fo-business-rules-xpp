@@ -87,7 +87,7 @@ def numbers() -> dict:
 
 def build() -> bytes:
     data = {"migration": migration(), "pay": pay_lines(), "ai": read_json("docs/ai_results.json"),
-            "suggestions": suggestions(), "numbers": numbers()}
+            "suggestions": suggestions(), "policy": read_json("docs/policy_results.json"), "numbers": numbers()}
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return TEMPLATE.read_text("utf-8").replace("/*DATA*/null", text).encode("utf-8")
 

@@ -67,6 +67,22 @@ At the same number of wrong suggestions (7 or 8), AI settled 64 to 68 titles and
 About half of the titles still need a person. The method and all results are in
 [docs/AI_TEST.md](docs/AI_TEST.md).
 
+### Can AI learn the pay rules by itself?
+
+I also tested AI on weekly pay at a made-up company with overtime, acting pay, call-ins and premiums.
+AI proposes the hours and rates, a program does the arithmetic, and payroll reviews. Each version ran five
+times on new lines that were kept back for the final runs.
+
+| What AI got | Past lines clean, simpler rules (37 lines) | Past lines with mistakes and changed rules (41 lines) |
+|---|---|---|
+| Past pay lines only | 5 of 5 runs all right | 0 of 5 |
+| Past lines with earning codes | not tested | 0 of 5 |
+| Past lines and the written rules | not tested | 5 of 5 |
+
+With clean data and simpler rules, AI worked out the rules alone. With messy data it was right in 159 of 170 answers
+on weeks like the past ones. It paid wrongly mostly where a case had never come up or a rule had changed. I designed
+the messy case so that the past lines are not enough. The method, every run and the limits are in [docs/POLICY_TEST.md](docs/POLICY_TEST.md).
+
 ## Measured results
 
 These come from the Python reference on synthetic data, with simulated D365 posting. The errors were
@@ -124,6 +140,7 @@ uv run python tools/mutation_check.py        # change the rule code, confirm a t
 uv run python reviews/blind_solver/compare.py   # compare with the blind solver
 uv run python tools/impact_report.py         # measure everything again
 uv run python ai_test/score.py               # score the recorded AI answers
+uv run python policy_test/score.py sealed hard   # score the recorded pay answers
 ```
 
 ## Try the X++
@@ -140,7 +157,8 @@ the first build. [docs/FIRST_BUILD.md](docs/FIRST_BUILD.md) lists what to check 
 - Opening balances: one legal entity per batch, ledger balances in accounting currency only, no
   fixed assets or inventory.
 - Pay rules: gross pay from hours and a rate. No tax, deductions, overtime or payroll law.
-- The AI test used public job titles that a model may have seen before. Time saved was not measured.
+- The AI test on titles used public job titles that a model may have seen before. Time saved was not measured.
+- The pay test uses one invented company and one model. It is separate from the X++ pay rules.
 
 ## Built with AI assistance
 

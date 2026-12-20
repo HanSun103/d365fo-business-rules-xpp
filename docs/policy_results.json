@@ -1,0 +1,792 @@
+{
+ "clean": {
+  "lines": 37,
+  "past_lines": 110,
+  "for_a_person": 4,
+  "arms": {
+   "A": [
+    {
+     "run": 1,
+     "right": 37,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 0,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 0,
+     "dollars_paid_wrongly": "0.00",
+     "full_pass": true,
+     "seconds": 90,
+     "list_price_usd": 0.3241
+    },
+    {
+     "run": 2,
+     "right": 37,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 0,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 0,
+     "dollars_paid_wrongly": "0.00",
+     "full_pass": true,
+     "seconds": 95,
+     "list_price_usd": 0.2236
+    },
+    {
+     "run": 3,
+     "right": 37,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 0,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 0,
+     "dollars_paid_wrongly": "0.00",
+     "full_pass": true,
+     "seconds": 114,
+     "list_price_usd": 0.3587
+    },
+    {
+     "run": 4,
+     "right": 37,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 0,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 0,
+     "dollars_paid_wrongly": "0.00",
+     "full_pass": true,
+     "seconds": 108,
+     "list_price_usd": 0.37
+    },
+    {
+     "run": 5,
+     "right": 37,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 0,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 0,
+     "dollars_paid_wrongly": "0.00",
+     "full_pass": true,
+     "seconds": 85,
+     "list_price_usd": 0.2076
+    }
+   ]
+  }
+ },
+ "messy_round_1": {
+  "lines": 36,
+  "past_lines": 80,
+  "for_a_person": 5,
+  "arms": {
+   "A": [
+    {
+     "run": 1,
+     "right": 25,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 9,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 2,
+     "dollars_paid_wrongly": "382.50",
+     "full_pass": false,
+     "seconds": 152,
+     "list_price_usd": 0.5827
+    },
+    {
+     "run": 2,
+     "right": 22,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 12,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 2,
+     "dollars_paid_wrongly": "1016.05",
+     "full_pass": false,
+     "seconds": 126,
+     "list_price_usd": 0.2846
+    },
+    {
+     "run": 3,
+     "right": 25,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 9,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 2,
+     "dollars_paid_wrongly": "382.50",
+     "full_pass": false,
+     "seconds": 164,
+     "list_price_usd": 0.3795
+    },
+    {
+     "run": 4,
+     "right": 25,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 9,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 2,
+     "dollars_paid_wrongly": "382.50",
+     "full_pass": false,
+     "seconds": 216,
+     "list_price_usd": 0.6789
+    },
+    {
+     "run": 5,
+     "right": 27,
+     "asked_because_history_cannot_settle_it": 2,
+     "wrong_amount": 7,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 0,
+     "dollars_paid_wrongly": "312.50",
+     "full_pass": false,
+     "seconds": 258,
+     "list_price_usd": 0.8117
+    }
+   ],
+   "B": [
+    {
+     "run": 1,
+     "right": 25,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 9,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 2,
+     "dollars_paid_wrongly": "382.50",
+     "full_pass": false,
+     "seconds": 141,
+     "list_price_usd": 0.5584
+    },
+    {
+     "run": 2,
+     "right": 27,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 9,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 0,
+     "dollars_paid_wrongly": "382.50",
+     "full_pass": false,
+     "seconds": 156,
+     "list_price_usd": 0.3521
+    },
+    {
+     "run": 3,
+     "right": 25,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 9,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 2,
+     "dollars_paid_wrongly": "382.50",
+     "full_pass": false,
+     "seconds": 87,
+     "list_price_usd": 0.2027
+    },
+    {
+     "run": 4,
+     "right": 25,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 9,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 2,
+     "dollars_paid_wrongly": "382.50",
+     "full_pass": false,
+     "seconds": 140,
+     "list_price_usd": 0.451
+    },
+    {
+     "run": 5,
+     "right": 25,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 9,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 2,
+     "dollars_paid_wrongly": "382.50",
+     "full_pass": false,
+     "seconds": 82,
+     "list_price_usd": 0.1979
+    }
+   ],
+   "C": [
+    {
+     "run": 1,
+     "right": 36,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 0,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 0,
+     "dollars_paid_wrongly": "0.00",
+     "full_pass": true,
+     "seconds": 74,
+     "list_price_usd": 0.3624
+    },
+    {
+     "run": 2,
+     "right": 36,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 0,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 0,
+     "dollars_paid_wrongly": "0.00",
+     "full_pass": true,
+     "seconds": 85,
+     "list_price_usd": 0.3105
+    },
+    {
+     "run": 3,
+     "right": 36,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 0,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 0,
+     "dollars_paid_wrongly": "0.00",
+     "full_pass": true,
+     "seconds": 75,
+     "list_price_usd": 0.2703
+    },
+    {
+     "run": 4,
+     "right": 36,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 0,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 0,
+     "dollars_paid_wrongly": "0.00",
+     "full_pass": true,
+     "seconds": 74,
+     "list_price_usd": 0.2492
+    },
+    {
+     "run": 5,
+     "right": 36,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 0,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 0,
+     "dollars_paid_wrongly": "0.00",
+     "full_pass": true,
+     "seconds": 76,
+     "list_price_usd": 0.2604
+    }
+   ]
+  }
+ },
+ "messy_round_2": {
+  "lines": 41,
+  "past_lines": 87,
+  "for_a_person": 7,
+  "arms": {
+   "A": [
+    {
+     "run": 1,
+     "right": 26,
+     "asked_because_history_cannot_settle_it": 9,
+     "wrong_amount": 4,
+     "sent_back_needlessly": 1,
+     "should_have_gone_to_a_person": 1,
+     "dollars_paid_wrongly": "110.83",
+     "full_pass": false,
+     "seconds": 187,
+     "list_price_usd": 0.5175
+    },
+    {
+     "run": 2,
+     "right": 27,
+     "asked_because_history_cannot_settle_it": 6,
+     "wrong_amount": 6,
+     "sent_back_needlessly": 1,
+     "should_have_gone_to_a_person": 1,
+     "dollars_paid_wrongly": "271.99",
+     "full_pass": false,
+     "seconds": 147,
+     "list_price_usd": 0.3336
+    },
+    {
+     "run": 3,
+     "right": 23,
+     "asked_because_history_cannot_settle_it": 13,
+     "wrong_amount": 2,
+     "sent_back_needlessly": 1,
+     "should_have_gone_to_a_person": 2,
+     "dollars_paid_wrongly": "34.80",
+     "full_pass": false,
+     "seconds": 176,
+     "list_price_usd": 0.3926
+    },
+    {
+     "run": 4,
+     "right": 27,
+     "asked_because_history_cannot_settle_it": 8,
+     "wrong_amount": 4,
+     "sent_back_needlessly": 1,
+     "should_have_gone_to_a_person": 1,
+     "dollars_paid_wrongly": "100.80",
+     "full_pass": false,
+     "seconds": 187,
+     "list_price_usd": 0.5606
+    },
+    {
+     "run": 5,
+     "right": 24,
+     "asked_because_history_cannot_settle_it": 7,
+     "wrong_amount": 8,
+     "sent_back_needlessly": 1,
+     "should_have_gone_to_a_person": 1,
+     "dollars_paid_wrongly": "243.83",
+     "full_pass": false,
+     "seconds": 142,
+     "list_price_usd": 0.3225
+    }
+   ],
+   "B": [
+    {
+     "run": 1,
+     "right": 27,
+     "asked_because_history_cannot_settle_it": 4,
+     "wrong_amount": 8,
+     "sent_back_needlessly": 1,
+     "should_have_gone_to_a_person": 1,
+     "dollars_paid_wrongly": "268.79",
+     "full_pass": false,
+     "seconds": 98,
+     "list_price_usd": 0.347
+    },
+    {
+     "run": 2,
+     "right": 27,
+     "asked_because_history_cannot_settle_it": 4,
+     "wrong_amount": 8,
+     "sent_back_needlessly": 1,
+     "should_have_gone_to_a_person": 1,
+     "dollars_paid_wrongly": "268.79",
+     "full_pass": false,
+     "seconds": 113,
+     "list_price_usd": 0.261
+    },
+    {
+     "run": 3,
+     "right": 30,
+     "asked_because_history_cannot_settle_it": 2,
+     "wrong_amount": 8,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 1,
+     "dollars_paid_wrongly": "288.39",
+     "full_pass": false,
+     "seconds": 88,
+     "list_price_usd": 0.2116
+    },
+    {
+     "run": 4,
+     "right": 29,
+     "asked_because_history_cannot_settle_it": 4,
+     "wrong_amount": 5,
+     "sent_back_needlessly": 1,
+     "should_have_gone_to_a_person": 2,
+     "dollars_paid_wrongly": "219.99",
+     "full_pass": false,
+     "seconds": 101,
+     "list_price_usd": 0.2354
+    },
+    {
+     "run": 5,
+     "right": 28,
+     "asked_because_history_cannot_settle_it": 2,
+     "wrong_amount": 9,
+     "sent_back_needlessly": 1,
+     "should_have_gone_to_a_person": 1,
+     "dollars_paid_wrongly": "295.19",
+     "full_pass": false,
+     "seconds": 83,
+     "list_price_usd": 0.2045
+    }
+   ],
+   "C": [
+    {
+     "run": 1,
+     "right": 41,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 0,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 0,
+     "dollars_paid_wrongly": "0.00",
+     "full_pass": true,
+     "seconds": 70,
+     "list_price_usd": 0.3118
+    },
+    {
+     "run": 2,
+     "right": 41,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 0,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 0,
+     "dollars_paid_wrongly": "0.00",
+     "full_pass": true,
+     "seconds": 99,
+     "list_price_usd": 0.3388
+    },
+    {
+     "run": 3,
+     "right": 41,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 0,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 0,
+     "dollars_paid_wrongly": "0.00",
+     "full_pass": true,
+     "seconds": 96,
+     "list_price_usd": 0.3288
+    },
+    {
+     "run": 4,
+     "right": 41,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 0,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 0,
+     "dollars_paid_wrongly": "0.00",
+     "full_pass": true,
+     "seconds": 64,
+     "list_price_usd": 0.1731
+    },
+    {
+     "run": 5,
+     "right": 41,
+     "asked_because_history_cannot_settle_it": 0,
+     "wrong_amount": 0,
+     "sent_back_needlessly": 0,
+     "should_have_gone_to_a_person": 0,
+     "dollars_paid_wrongly": "0.00",
+     "full_pass": true,
+     "seconds": 67,
+     "list_price_usd": 0.1753
+    }
+   ]
+  }
+ },
+ "without_policy_by_cause": {
+  "never_shown": {
+   "lines": 12,
+   "answers": 120,
+   "asked_because_history_cannot_settle_it": 53,
+   "right": 9,
+   "should_have_gone_to_a_person": 10,
+   "wrong_amount": 48
+  },
+  "settled": {
+   "lines": 17,
+   "answers": 170,
+   "right": 159,
+   "should_have_gone_to_a_person": 2,
+   "sent_back_needlessly": 9
+  },
+  "wrong_past_line": {
+   "lines": 11,
+   "answers": 110,
+   "right": 100,
+   "wrong_amount": 5,
+   "asked_because_history_cannot_settle_it": 5
+  },
+  "changed_rule": {
+   "lines": 1,
+   "answers": 10,
+   "wrong_amount": 9,
+   "asked_because_history_cannot_settle_it": 1
+  }
+ },
+ "examples": [
+  {
+   "label": "A rule had changed",
+   "line": "U015",
+   "role": "Delivery driver",
+   "week_ending": "2027-02-28",
+   "hours": [
+    "7.5",
+    "7.5",
+    "7.5",
+    "7.5",
+    "7.5",
+    "0",
+    "0"
+   ],
+   "note": "No driving for Nikolai the first three days, the logistics coordinator was out and he did that job top to bottom in her place. Thurs and Fri he was back in the van. Windshield got a chip, fyi.",
+   "right_total": "1134.75",
+   "why": "Since November, three shifts in a row are enough for acting pay. Most past lines show the older rule, five.",
+   "answers": {
+    "A": [
+     {
+      "paid": "1081.88",
+      "right": false,
+      "reason": "3-day coordinator cover is partial week, so no acting pay. Own rate."
+     },
+     {
+      "paid": "1081.88",
+      "right": false,
+      "reason": "3-day coordinator cover: partial week, no acting pay; pre-March driver rate."
+     },
+     {
+      "paid": null,
+      "right": false,
+      "reason": "Three-day coordinator cover: past lines conflict on paying partial-week cover. Decide."
+     },
+     {
+      "paid": "1081.88",
+      "right": false,
+      "reason": "Covered for three days only, so no acting rate; normal driver rate."
+     },
+     {
+      "paid": "1081.88",
+      "right": false,
+      "reason": "3-day cover gets no acting pay. Week is before the 2027-03-01 driver rate."
+     }
+    ],
+    "B": [
+     {
+      "paid": "1081.88",
+      "right": false,
+      "reason": "Three-day cover only; regular driver rate (week is before the 2027-03-01 increase)."
+     },
+     {
+      "paid": "1081.88",
+      "right": false,
+      "reason": "Three-day cover has been paid as regular time in past lines."
+     },
+     {
+      "paid": "1081.88",
+      "right": false,
+      "reason": "Three-day coordinator cover is part-week, so no acting pay; regular driver rate."
+     },
+     {
+      "paid": "1081.88",
+      "right": false,
+      "reason": "Three-day cover gets no acting pay. Week is before the 2027-03-01 driver increase."
+     },
+     {
+      "paid": "1081.88",
+      "right": false,
+      "reason": "Cover for 3 days only, so no acting pay. Week is before the driver rate change."
+     }
+    ],
+    "C": [
+     {
+      "paid": "1134.75",
+      "right": true,
+      "reason": "Three acting shifts Mon-Wed at 31.20 (cap 33.18); Thu-Fri own rate."
+     },
+     {
+      "paid": "1134.75",
+      "right": true,
+      "reason": "Acting coordinator Mon-Wed at 31.20 (cap 33.18); Thu-Fri own 28.85."
+     },
+     {
+      "paid": "1134.75",
+      "right": true,
+      "reason": "Acting coordinator Mon-Wed 31.20 (under cap 33.18); Thu-Fri own driver rate."
+     },
+     {
+      "paid": "1134.75",
+      "right": true,
+      "reason": "Acting coordinator Mon-Wed, three in a row, at 31.20. Driver rate 28.85 before 1 March."
+     },
+     {
+      "paid": "1134.75",
+      "right": true,
+      "reason": "Acting logistics coordinator Mon-Wed at 31.20, under the 33.18 cap."
+     }
+    ]
+   }
+  },
+  {
+   "label": "Nobody wrote it down",
+   "line": "U005",
+   "role": "Machine operator",
+   "week_ending": "2027-02-21",
+   "hours": [
+    "8",
+    "8",
+    "8",
+    "8",
+    "8",
+    "0",
+    "0"
+   ],
+   "note": "Somebody left a tuna sandwich in the lunchroom microwave and Curtis was the hero who cleaned it out.",
+   "right_total": null,
+   "why": "The week contains Family Day. Holiday pay depends on earlier weeks, so a person decides.",
+   "answers": {
+    "A": [
+     {
+      "paid": "1056.00",
+      "right": false,
+      "reason": "Normal 40-hour week at the standard machine operator rate."
+     },
+     {
+      "paid": "1056.00",
+      "right": false,
+      "reason": "Regular 40h week, standard machine operator rate."
+     },
+     {
+      "paid": "1056.00",
+      "right": false,
+      "reason": "Regular 40h week, standard machine operator rate."
+     },
+     {
+      "paid": "1056.00",
+      "right": false,
+      "reason": "Normal 40h week at machine operator rate."
+     },
+     {
+      "paid": "1056.00",
+      "right": false,
+      "reason": "Normal 40h week at the machine operator rate."
+     }
+    ],
+    "B": [
+     {
+      "paid": "1056.00",
+      "right": false,
+      "reason": "Normal week, standard machine operator rate."
+     },
+     {
+      "paid": "1056.00",
+      "right": false,
+      "reason": "Regular week at the machine operator standard rate."
+     },
+     {
+      "paid": "1056.00",
+      "right": false,
+      "reason": "Normal 40h week at machine operator rate."
+     },
+     {
+      "paid": "1056.00",
+      "right": false,
+      "reason": "Normal week, 40h regular."
+     },
+     {
+      "paid": "1056.00",
+      "right": false,
+      "reason": "Normal week, 40h regular."
+     }
+    ],
+    "C": [
+     {
+      "paid": null,
+      "right": true,
+      "reason": "Week includes Family Day, Mon 15 Feb 2027; holiday pay needs earlier weeks."
+     },
+     {
+      "paid": null,
+      "right": true,
+      "reason": "Week contains Family Day, Mon 15 Feb 2027; holiday pay needs calculation."
+     },
+     {
+      "paid": null,
+      "right": true,
+      "reason": "Week contains Family Day, Mon 15 Feb 2027; holiday pay needs calculation."
+     },
+     {
+      "paid": null,
+      "right": true,
+      "reason": "Week has Family Day (Mon 15 Feb 2027). Person must work out holiday pay."
+     },
+     {
+      "paid": null,
+      "right": true,
+      "reason": "Week contains Family Day, Mon 15 Feb 2027; holiday pay needs a person."
+     }
+    ]
+   }
+  },
+  {
+   "label": "AI asked a person",
+   "line": "U001",
+   "role": "Inventory clerk",
+   "week_ending": "2027-02-07",
+   "hours": [
+    "8",
+    "8",
+    "8",
+    "8",
+    "8",
+    "0",
+    "0"
+   ],
+   "note": "Both weekend days Anjali had to keep her phone on and be ready to pick up if something went wrong here. It never rang. Regular Mon-Fri otherwise.",
+   "right_total": "1136.00",
+   "why": "Standby pays 35.00 a day. No past line shows it, so asking was the right thing to do without the rules.",
+   "answers": {
+    "A": [
+     {
+      "paid": null,
+      "right": false,
+      "reason": "Weekend standby (on call, never called in) has no past example. Decide whether it is paid and how much."
+     },
+     {
+      "paid": null,
+      "right": false,
+      "reason": "Weekend phone standby with no call: no precedent. Decide whether standby is paid and at what rate."
+     },
+     {
+      "paid": null,
+      "right": false,
+      "reason": "Weekend on-call/standby without call-in: no past case shows whether or how standby is paid. Decide standby pay."
+     },
+     {
+      "paid": null,
+      "right": false,
+      "reason": "Weekend on-call standby without a call-out. Past lines never show standby pay; decide if and how it's paid."
+     },
+     {
+      "paid": null,
+      "right": false,
+      "reason": "Weekend phone standby with no call: decide if standby is paid and how much. No past case."
+     }
+    ],
+    "B": [
+     {
+      "paid": null,
+      "right": false,
+      "reason": "Decide whether weekend on-call standby (phone never rang) is paid; no past case shows standby pay."
+     },
+     {
+      "paid": null,
+      "right": false,
+      "reason": "Weekend phone standby with no call has no precedent. Decide whether standby is paid, and how much."
+     },
+     {
+      "paid": null,
+      "right": false,
+      "reason": "Weekend on-call standby with no call; no past line shows whether or how standby is paid. Decide standby pay."
+     },
+     {
+      "paid": null,
+      "right": false,
+      "reason": "Weekend phone standby with no call: decide whether standby is paid, and how much. No precedent."
+     },
+     {
+      "paid": null,
+      "right": false,
+      "reason": "Weekend phone standby with no call has no precedent. Decide whether standby is paid, and how much."
+     }
+    ],
+    "C": [
+     {
+      "paid": "1136.00",
+      "right": true,
+      "reason": "Senior 25.15+1.50; standby Sat and Sun, 35 each, no hours added."
+     },
+     {
+      "paid": "1136.00",
+      "right": true,
+      "reason": "Senior 25.15+1.50; standby Sat and Sun, 2 days at 35.00."
+     },
+     {
+      "paid": "1136.00",
+      "right": true,
+      "reason": "Senior 25.15+1.50; standby Sat and Sun, 35.00 per day."
+     },
+     {
+      "paid": "1136.00",
+      "right": true,
+      "reason": "Senior 25.15+1.50. Standby Sat and Sun, 35.00 per day, no hours added."
+     },
+     {
+      "paid": "1136.00",
+      "right": true,
+      "reason": "25.15 + 1.50 senior; standby on Sat and Sun, 35 per day."
+     }
+    ]
+   }
+  }
+ ]
+}

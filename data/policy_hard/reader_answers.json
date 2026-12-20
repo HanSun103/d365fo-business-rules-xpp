@@ -1,0 +1,207 @@
+{
+ "U001": {
+  "total": "1136.00",
+  "breakdown": "40h x 26.65 (25.15+1.50) + 2 standby days x 35",
+  "other_reading": ""
+ },
+ "U002": {
+  "total": null,
+  "breakdown": "Covered role not stated (Devon's role unknown)",
+  "other_reading": "If Devon is also an office clerk, cover changes nothing: 37.5h x 22.60 = 847.50"
+ },
+ "U003": {
+  "total": "1006.00",
+  "breakdown": "40h x 25.15; cover rows of 2+2 broken by own shift Wed, no acting",
+  "other_reading": ""
+ },
+ "U004": {
+  "total": null,
+  "breakdown": "Note calls the person a delivery driver, line says storekeeper: contradiction",
+  "other_reading": "If Marcel is another employee and the remark is noise: 37.5h x 25.85 = 969.38"
+ },
+ "U005": {
+  "total": null,
+  "breakdown": "Week contains Family Day, Mon 15 Feb 2027",
+  "other_reading": ""
+ },
+ "U006": {
+  "total": "974.00",
+  "breakdown": "40h acting storekeeper x 24.35 (cap 25.82)",
+  "other_reading": ""
+ },
+ "U007": {
+  "total": "904.00",
+  "breakdown": "40h x 22.60 (23.60-1.00); locker request has no pay effect",
+  "other_reading": ""
+ },
+ "U008": {
+  "total": "1000.00",
+  "breakdown": "40h x 24.15 + Sat night 8h x 1.75 + Sun 8h x 2.50 (Sunday beats night)",
+  "other_reading": ""
+ },
+ "U009": {
+  "total": "1432.62",
+  "breakdown": "20h x 25.10; 24h acting x 27.14 (cap); 6h OT Fri x 27.14 x 1.5; night 20h x 1.75",
+  "other_reading": ""
+ },
+ "U010": {
+  "total": "1120.00",
+  "breakdown": "40h acting supervisor x 28 (15% cap on 24.35)",
+  "other_reading": ""
+ },
+ "U011": {
+  "total": null,
+  "breakdown": "Head office has not answered whether it counts as replacing: open",
+  "other_reading": ""
+ },
+ "U012": {
+  "total": "931.68",
+  "breakdown": "39.5h x 22.45 + 2 call-in top-up hours x 22.45",
+  "other_reading": ""
+ },
+ "U013": {
+  "total": "1414.43",
+  "breakdown": "19h x 26.65; 25h acting x 28.92 (cap); 3.5h OT Fri x 28.92 x 1.5; night 19h x 1.75",
+  "other_reading": ""
+ },
+ "U014": {
+  "total": "913.13",
+  "breakdown": "37.5h x 24.35; only 2 covered shifts, no acting",
+  "other_reading": ""
+ },
+ "U015": {
+  "total": "1134.75",
+  "breakdown": "22.5h acting coordinator x 31.20 (cap 33.18) + 15h x 28.85",
+  "other_reading": ""
+ },
+ "U016": {
+  "total": "1226.25",
+  "breakdown": "37.5h x 32.70 (file 31.20 protected, business move, +1.50)",
+  "other_reading": ""
+ },
+ "U017": {
+  "total": "954.00",
+  "breakdown": "40h x 23.35 + planned Sunday 8h x 2.50",
+  "other_reading": ""
+ },
+ "U018": {
+  "total": null,
+  "breakdown": "Note says vacation Mon-Wed but the clock shows 7.5h each of those days: contradiction",
+  "other_reading": ""
+ },
+ "U019": {
+  "total": "1023.20",
+  "breakdown": "40h x 25.10 + trainer 16h x 1.20; helping purchasing is not covering",
+  "other_reading": ""
+ },
+ "U020": {
+  "total": "1120.00",
+  "breakdown": "40h acting coordinator x 28 (15% cap on 24.35)",
+  "other_reading": ""
+ },
+ "U021": {
+  "total": "1128.11",
+  "breakdown": "44h x 22.45; 2.5h OT (Sat 1.5 + Fri 1) x 1.5; 2.5 call-in top-up hours x 22.45",
+  "other_reading": ""
+ },
+ "U022": {
+  "total": "1113.60",
+  "breakdown": "41.5h x 26.40 + meal 18 for 13.5h Wednesday",
+  "other_reading": ""
+ },
+ "U023": {
+  "total": "908.85",
+  "breakdown": "39.5h x 21.90 + 2 call-in top-up hours x 21.90",
+  "other_reading": ""
+ },
+ "U024": {
+  "total": "974.00",
+  "breakdown": "40h x 24.35; he applied for the move himself, file rate not protected",
+  "other_reading": ""
+ },
+ "U025": {
+  "total": "949.50",
+  "breakdown": "37.5h x 23.90 + night 15h x 1.75 (beats trainer) + trainer 22.5h x 1.20",
+  "other_reading": ""
+ },
+ "U026": {
+  "total": "1214.00",
+  "breakdown": "40h x 30.35 (file 28.85 protected, contract ended, +1.50)",
+  "other_reading": ""
+ },
+ "U027": {
+  "total": "874.50",
+  "breakdown": "37.5h x 22.60 + trainer Tue-Thu 22.5h x 1.20",
+  "other_reading": ""
+ },
+ "U028": {
+  "total": "860.63",
+  "breakdown": "Mon acting storekeeper 7.5h x 24.35 (3rd shift of row from last week) + 30h x 22.60",
+  "other_reading": ""
+ },
+ "U029": {
+  "total": null,
+  "breakdown": "Plant manager has not decided whether it is paid as cover: open",
+  "other_reading": ""
+ },
+ "U030": {
+  "total": "945.00",
+  "breakdown": "37.5h x 25.20; acting 24.35 is below own rate with lead-hand level, keeps own",
+  "other_reading": ""
+ },
+ "U031": {
+  "total": "839.25",
+  "breakdown": "37.5h x 21.90 + trainer 15h x 1.20",
+  "other_reading": ""
+ },
+ "U032": {
+  "total": "1081.88",
+  "breakdown": "37.5h x 28.85; only 2 covered shifts, no acting",
+  "other_reading": ""
+ },
+ "U033": {
+  "total": "821.25",
+  "breakdown": "37.5h x 21.90; unrequested help not paid",
+  "other_reading": ""
+ },
+ "U034": {
+  "total": "1339.80",
+  "breakdown": "44h x 26.40; 3.5h OT (Sun 2.5 + Fri 1) x 1.5; 1.5 call-in top-up hours; no Sunday premium on call-in",
+  "other_reading": ""
+ },
+ "U035": {
+  "total": "1290.55",
+  "breakdown": "44h x 24.35 + 6h OT x 36.525",
+  "other_reading": ""
+ },
+ "U036": {
+  "total": "1120.00",
+  "breakdown": "40h acting supervisor x 28 (15% cap on 24.35)",
+  "other_reading": ""
+ },
+ "U037": {
+  "total": "904.00",
+  "breakdown": "40h x 22.60 role rate; move was his own wish",
+  "other_reading": ""
+ },
+ "U038": {
+  "total": null,
+  "breakdown": "Covered supervisor on 'some days': which shifts not stated",
+  "other_reading": ""
+ },
+ "U039": {
+  "total": "917.20",
+  "breakdown": "40h x 22.45 + trainer 16h x 1.20",
+  "other_reading": ""
+ },
+ "U040": {
+  "total": "974.63",
+  "breakdown": "37.5h acting supervisor x 25.99 (15% cap on 22.60)",
+  "other_reading": ""
+ },
+ "U041": {
+  "total": "936.00",
+  "breakdown": "40h x 23.40 (21.90 in force Mon 1 Mar, +1.50)",
+  "other_reading": ""
+ }
+}

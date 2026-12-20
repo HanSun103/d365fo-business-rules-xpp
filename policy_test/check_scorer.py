@@ -1,14 +1,17 @@
 """Feed the scorer made-up answer sheets: only the perfect one may be a full pass.
 
+Also compares the key with the answers of the reader who had only the written policy.
+
     uv run python policy_test/check_scorer.py hard
 """
 
 from __future__ import annotations
 
+import json
 import sys
 from decimal import Decimal
 
-from run import lines
+from run import DATA, lines
 from score import score
 
 
@@ -35,6 +38,12 @@ def main() -> int:
                 ok = result["full_pass"] == (label == "perfect")
                 bad += not ok
                 print(f"{name:7}{arm}  {label:26}{result['right']:3} of {result['lines']} right, full pass {result['full_pass']}{'' if ok else '   <-- WRONG'}")
+    reader = DATA / "reader_answers.json"
+    if reader.exists():
+        given, cases = json.loads(reader.read_text("utf-8")), lines("sealed")
+        same = sum(given[c["line"]]["total"] == c["total"] for c in cases)
+        print(f"independent reader agrees with the key on {same} of {len(cases)} sealed lines")
+        bad += same != len(cases)
     return bool(bad)
 
 

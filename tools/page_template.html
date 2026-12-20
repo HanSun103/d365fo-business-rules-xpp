@@ -85,15 +85,33 @@ ol{margin:0 0 18px;padding:0;list-style:none}ol li{display:grid;grid-template-co
 </div>
 </div></section>
 
-<section class="alt"><div class="in">
+<section class="alt" id="policy"><div class="in two">
+<div>
+<h2>On messy pay data, AI needed the rules written down</h2>
+<p>A made-up company pays by rules that nobody wrote down. AI got its <span id="polpast"></span> past pay lines and had to work out <span id="pollines"></span> new weeks. Some rules had changed along the way, and a few past lines were paid wrongly.</p>
+<p>On weeks like the past ones, AI was right in <span id="polroutine"></span> answers. Most mistakes came from cases that the past lines never showed, and from one rule that had changed. <b>With the rules written down, every line was right in every run.</b></p>
+<p>Those rules are what experienced people carry in their heads.</p>
+<p>AI only proposes. A program does the arithmetic, and payroll reviews.</p>
+<p class="note" id="polnote"></p>
+</div>
+<div>
+<div class="key"><span><i class="r"></i>Right</span><span><i class="s"></i>Asked a person instead</span><span><i class="w"></i>Paid wrongly</span></div>
+<div id="polbars"></div>
+<h3 style="margin:28px 0 0;font-size:18px">See what happened on one line</h3>
+<div class="pick" id="polpick"></div>
+<div class="card" id="polcase" aria-live="polite"></div>
+</div>
+</div></section>
+
+<section><div class="in">
 <h2>Tested by breaking it on purpose</h2>
 <p>Errors were planted in the data, and mistakes were made after the journals were created. Then the rule code was changed, one small step at a time, to see whether a test would notice. The errors were designed for this test, so this is not a detection rate for real data.</p>
 <div class="nums" id="nums"></div>
 </div></section>
 
-<footer><div class="in">
+<footer class="alt"><div class="in">
 <h2>What this does not show</h2>
-<p>The X++ has had static checks only, not a compile. Standard D365 posting is imitated in Python. Tax, deductions and payroll law are left out. Time saved has not been measured.</p>
+<p>The X++ has had static checks only, not a compile. Standard D365 posting is imitated in Python. Tax and deductions are left out. Time saved has not been measured. The company in the pay test is invented, and the case was designed so that its past lines are not enough.</p>
 <p class="note">Job titles and their official occupations: Adapted from Statistics Canada, National Occupational Classification 2021 Version 1.0, accessed 19 December 2026. This does not constitute an endorsement by Statistics Canada of this product.</p>
 </div></footer>
 
@@ -129,6 +147,16 @@ $('bars').innerHTML=[['Text matching, best setting',T],['Text matching, cautious
 const S=D.suggestions,wrong=S.filter(s=>s.suggested&&s.suggested!==s.right),right=S.filter(s=>s.suggested&&s.suggested===s.right),none=S.filter(s=>!s.suggested);
 choose('kinds',[`Wrong (${wrong.length})`,`Right (${right.length})`,`No suggestion (${none.length})`],i=>{
  $('cases').innerHTML=[wrong,right,none][i].map(s=>`<div class="case"><b>${esc(s.title)}</b><br>${s.suggested?'AI: '+esc(s.suggested):'AI made no suggestion'}<br>Official answer: ${esc(s.right||'not one of the roles')}<br><span class="note">AI’s reason: ${esc(s.reason)}</span></div>`).join('')});
+
+const P=D.policy,M=P.messy_round_2,sum=(a,...ks)=>M.arms[a].reduce((t,r)=>t+ks.reduce((x,k)=>x+r[k],0),0),passes=a=>a.filter(r=>r.full_pass).length;
+const ARMS={A:'Past pay lines only',B:'Past lines with earning codes',C:'Past lines and written rules'},CL=P.clean.arms.A;
+$('pollines').textContent=M.lines;$('polpast').textContent=M.past_lines;$('polroutine').textContent=P.without_policy_by_cause.settled.right+' of '+P.without_policy_by_cause.settled.answers;
+$('polbars').innerHTML=Object.entries(ARMS).map(([a,n])=>{const v=[['r',sum(a,'right'),'right'],['s',sum(a,'asked_because_history_cannot_settle_it','sent_back_needlessly'),'asked a person instead'],['w',sum(a,'wrong_amount','should_have_gone_to_a_person'),'paid wrongly']].filter(x=>x[1]);
+ return `<div class="bar"><h3>${n}: <b>${passes(M.arms[a])} of ${M.arms[a].length}</b> runs all right</h3><div class="track n" role="img" aria-label="${n}: ${v.map(x=>x[1]+' '+x[2]).join(', ')}">${v.map(([c,k,t])=>`<div class="${c}" style="flex:${k} 1 0" title="${k} ${t}">${k}</div>`).join('')}</div></div>`}).join('');
+$('polnote').textContent=`Each bar adds up ${M.arms.A.length} runs of ${M.lines} lines. “Right” includes ${M.for_a_person} lines that should go to a person, and “Paid wrongly” includes such lines when AI paid them. With clean past lines and simpler rules, AI needed nothing written down: ${passes(CL)} of ${CL.length} runs had all ${P.clean.lines} lines right.`;
+choose('polpick',P.examples.map(e=>e.label),i=>{const e=P.examples[i];
+ $('polcase').innerHTML=`<p><b>${esc(e.role)}</b>, week ending <span style="white-space:nowrap">${esc(e.week_ending)}</span><br>Supervisor’s note: “${esc(e.note)}”</p>`+Object.entries(ARMS).map(([a,n])=>{const x=e.answers[a],k=x.filter(y=>y.right).length,asked=x.filter(y=>y.paid===null).length,ok=k===x.length,first=x[0];
+ return `<div class="row"><b>${n}</b><span class="${ok?'ok':asked===x.length?'':'bad'}">${ok?(first.paid===null?'✓ Sent to a person':'✓ '+money(first.paid)):asked===x.length?'Asked a person':'✕ Paid '+money(first.paid)}</span><small class="note">${asked&&asked<x.length?'Asked in '+asked+' of '+x.length+' runs. ':''}AI’s reason: ${esc(first.reason)}</small></div>`}).join('')+`<p class="note" style="margin:12px 0 0">Right answer: ${e.right_total?money(e.right_total):'a person'}. ${esc(e.why)}</p>`});
 
 const N=D.numbers,f=n=>n.toLocaleString('en-CA');
 $('nums').innerHTML=[[`${N.caught} of ${N.seeded}`,`expected findings from planted errors, in ${f(N.rows)} migration rows and ${f(N.people)} pay lines`],[f(N.false_alarms),'false alarms on correct rows'],[`${N.faults_found} of ${N.faults}`,'kinds of posting mistakes found, in simulated posting'],[`${N.killed} of ${N.mutations}`,'single changes to the rule code noticed by a test']].map(([a,b])=>`<div><strong class="n">${a}</strong>${b}</div>`).join('');

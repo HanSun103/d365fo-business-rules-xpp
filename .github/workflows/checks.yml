@@ -19,6 +19,8 @@ jobs:
         run: |
           uv run python tools/build_sample_class.py --check
           uv run python tools/build_pay_sample_class.py --check
+          uv run python policy_test/check_scorer.py hard
+          uv run python policy_test/export_results.py --check
           uv run python tools/build_page.py --check
       - name: Compare with the blind solver
         run: uv run python reviews/blind_solver/compare.py
