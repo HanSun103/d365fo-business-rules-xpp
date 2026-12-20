@@ -1,0 +1,395 @@
+{
+ "set": "dev",
+ "arm": "B",
+ "run": 1,
+ "model_requested": "claude-opus-5-5",
+ "effort": "medium",
+ "status": "answered",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "list_price_usd": 0.3004,
+ "seconds": 88,
+ "lines": [
+  {
+   "line": "T001",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Acting pay approval still open; decide whether full-week logistics coordinator acting pay is approved."
+  },
+  {
+   "line": "T002",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 41.5,
+     "rate": 20.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Junior 21.90-1.00; 41.5h under 44h weekly OT threshold, no daily OT."
+  },
+  {
+   "line": "T003",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 28,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Full-week acting logistics coordinator, capped at 115% of 24.35 = 28.00."
+  },
+  {
+   "line": "T004",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Line says machine operator, note says delivery driver; confirm actual role and rate."
+  },
+  {
+   "line": "T005",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 26.65,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 8,
+     "per_hour": 2.5
+    }
+   ],
+   "reason": "Senior 25.15+1.50; planned Sunday 8h premium 2.50/h."
+  },
+  {
+   "line": "T006",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 25.1,
+     "multiplier": 1
+    },
+    {
+     "hours": 6,
+     "rate": 25.1,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [
+    {
+     "hours": 20,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "Senior 25.10; 3-day acting not paid; OT over 44h; Thu/Fri nights 20h at 1.75."
+  },
+  {
+   "line": "T007",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Call-in hours fall in overtime; decide rate for 1h guarantee top-up (1x or 1.5x)."
+  },
+  {
+   "line": "T008",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 23.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Own-request move: storekeeper rate 24.35, junior -1.00."
+  },
+  {
+   "line": "T009",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 27.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 15,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Senior 26.40+1.50; assigned training Mon-Tue 15h at 1.20."
+  },
+  {
+   "line": "T010",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 24.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 16,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Junior 25.15-1.00; assigned training Mon-Tue 16h at 1.20."
+  },
+  {
+   "line": "T011",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 8,
+     "per_hour": 2.5
+    },
+    {
+     "hours": 16,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "Planned Sunday 8h premium; Sat/Sun nights 16h at 1.75."
+  },
+  {
+   "line": "T012",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting runs only two days each, not full week; no acting pay. New 22.60 rate."
+  },
+  {
+   "line": "T013",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 23.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Normal week at standard rate."
+  },
+  {
+   "line": "T014",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Two-day cover, not full week; no acting pay."
+  },
+  {
+   "line": "T015",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 24.9,
+     "multiplier": 1
+    },
+    {
+     "hours": 3.5,
+     "rate": 24.9,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [],
+   "reason": "47.5h; overtime 3.5h over 44h at 1.5x."
+  },
+  {
+   "line": "T016",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 31.2,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Three-day cover, not full week; no acting pay."
+  },
+  {
+   "line": "T017",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 23.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 0.5,
+     "per_hour": 23.9
+    }
+   ],
+   "reason": "Junior 23.90; Sunday call-in 2.5h topped up to 3h minimum."
+  },
+  {
+   "line": "T018",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "'Some of the days' unspecified; confirm which days and whether full week."
+  },
+  {
+   "line": "T019",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Normal week at standard rate."
+  },
+  {
+   "line": "T020",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Normal week at standard rate."
+  },
+  {
+   "line": "T021",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 26.65,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 15,
+     "per_hour": 1.75
+    },
+    {
+     "hours": 22.5,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Senior 26.65; nights 15h at 1.75; training paid on day shifts only 22.5h."
+  },
+  {
+   "line": "T022",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Cover was three shifts across weeks, not full week; no acting pay."
+  },
+  {
+   "line": "T023",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Four consecutive acting days; no precedent whether 4 days qualifies for acting pay."
+  },
+  {
+   "line": "T024",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 31.2,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Full-week acting at logistics rate 31.20, below 115% cap 33.18."
+  },
+  {
+   "line": "T025",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 30.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Company-made move keeps driver rate 28.85, senior +1.50."
+  },
+  {
+   "line": "T026",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Title level 'Lead hand' unknown; decide its rate adjustment before acting pay."
+  },
+  {
+   "line": "T027",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Phone standby Sat/Sun; no precedent whether standby is paid and how."
+  },
+  {
+   "line": "T028",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 16,
+     "rate": 23.4,
+     "multiplier": 1
+    },
+    {
+     "hours": 24,
+     "rate": 24.1,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Senior +1.50; Mon-Tue old 21.90, Wed-Fri new 22.60 effective 2027-03-03."
+  }
+ ]
+}
