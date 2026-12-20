@@ -148,7 +148,7 @@ def make(kind: str, monday: date, rng: random.Random, new: bool, turn: int) -> t
     elif kind in ("company_move", "wanted_move"):
         old = rng.choice(["Machine operator", "Delivery driver", "Logistics coordinator"])
         f.role, f.wanted_move = rng.choice(["Material handler", "Shipper-receiver", "Storekeeper"]), kind == "wanted_move"
-        f.file_rate = role_rate(old, monday)
+        f.file_rate = role_rate(old, date(2026, 6, 1))  # the rate at the time of the move
         why = rng.choice((NEW_WANTED if new else OLD_WANTED) if f.wanted_move else (NEW_COMPANY if new else OLD_COMPANY))
         brief.append(f"moved from {old.lower()} to {f.role.lower()} some time ago; make clear how it came about: {why}"
                      + ("" if new else "; " + ("it was the person's own request" if f.wanted_move else "the person did not ask for it")))

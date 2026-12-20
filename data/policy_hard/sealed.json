@@ -115,7 +115,7 @@
   "brief": [
    "write as if the person's job were delivery driver (the line has another job; do not point it out)"
   ],
-  "note": "Lots of slush on the roads but Marcel got all his deliveries out, Mon to Fri behind the wheel as our driver. Truck could use a wash.",
+  "note": "Marcel, our delivery driver, got every one of his deliveries out Mon to Fri in spite of the slush. Truck could use a wash.",
   "register": [],
   "refer": "contradiction",
   "total": null,
@@ -880,7 +880,7 @@
   "week_ending": "2027-03-14",
   "role": "Storekeeper",
   "level": "Senior",
-  "file_rate": "29.70",
+  "file_rate": "28.85",
   "hours": [
    "8",
    "8",
@@ -898,11 +898,11 @@
    [
     "REG",
     "40",
-    "31.2"
+    "30.35"
    ]
   ],
   "refer": "",
-  "total": "1248.00",
+  "total": "1214.00",
   "line": "U026"
  },
  {

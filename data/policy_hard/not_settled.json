@@ -1,0 +1,29 @@
+{
+ "A": {
+  "U001": "Standby by phone on days off never occurs in S001-S087",
+  "U003": "Four cover shifts never occur: 2-3 shifts unpaid (S034, S084), five paid (S061, S080)",
+  "U004": "Drove all week but nobody stated absent; not clearly cover or transfer, no past line like it",
+  "U008": "Night plus weekend premium on the same hours never occurs; S017, S086 show only night plus training",
+  "U009": "Three cover shifts unpaid (S034), but night premium on overtime hours, flat or times 1.5, never occurs",
+  "U013": "Three cover shifts unpaid (S034), but night premium on overtime hours, flat or times 1.5, never occurs",
+  "U018": "Full hours contradict vacation Monday-Wednesday; vacation never occurs in past lines",
+  "U021": "Call-in in a week over 44 hours never occurs; whether minimum hours become overtime is unknown",
+  "U022": "13.5-hour shift never occurs; S029, S037 exclude daily overtime only up to ten hours",
+  "U030": "Lead hand never occurs; S005, S048, S063 show only Senior add-on dropped during cover",
+  "U034": "Call-in in a week over 44 hours never occurs; whether minimum hours become overtime is unknown"
+ },
+ "B": {
+  "U001": "Weekend on-call standby at home never occurs in past lines; pay or no pay is a guess.",
+  "U003": "Four cover days broken by own work Wednesday; past lines show only 2, 3 or 5 days.",
+  "U004": "Drove all week but no driver stated absent; every past cover line has an absentee, so acting pay unproven.",
+  "U008": "Sunday and night premium on same hours never shown; S017, S085, S086 show premiums may not stack.",
+  "U009": "Three-day cover conflicts (S021, S032, S034, S035 against S079); acting with nights and overtime never shown.",
+  "U013": "Three-day cover conflicts (S021, S032, S034, S035 against S079); acting with nights and overtime never shown.",
+  "U015": "Three-day cover: unpaid in S021, S032, S034, S035; paid only in S079. Change or mistake?",
+  "U021": "Call-in top-up with over 44 hours never shown; S047, S069 stop at 44. Top-up treatment is a guess.",
+  "U022": "A 13.5-hour day never occurs; S029, S076 exclude daily overtime only up to 10 hours.",
+  "U028": "Cover run crossing two weeks never shown; three-shift cover itself conflicts (S034, S035 against S079).",
+  "U030": "Lead hand level never occurs; its supplement and effect on cover pay are unknown (only Seniors in S048, S063).",
+  "U034": "4-hour minimum shown only on Saturdays (S047, S069); Sundays had 3 (S013, S042). Overtime combination also unseen."
+ }
+}

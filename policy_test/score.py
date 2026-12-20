@@ -14,6 +14,9 @@ from run import DATA, lines
 
 RIGHT, WRONG, NEEDLESS, MISSED = "right", "wrong_amount", "sent_back_needlessly", "should_have_gone_to_a_person"
 ASKED = "asked_because_history_cannot_settle_it"
+# Round two: the lines that an independent reader of the same material marked as not settled, before any sealed run
+MARKS = DATA / "not_settled.json"
+NOT_SETTLED = json.loads(MARKS.read_text("utf-8")) if MARKS.exists() else {}
 
 
 def proposed_total(answer: dict) -> Decimal:
@@ -38,9 +41,10 @@ def judge(line: dict, answer: dict | None) -> tuple[str, Decimal]:
 def score(run: dict, cases: list[dict]) -> dict:
     answers = {a["line"]: a for a in run["lines"]}
     results = {c["line"]: judge(c, answers.get(c["line"])) for c in cases}
+    marked = NOT_SETTLED.get(run["arm"], {})
     if run["arm"] != "C":  # asking is the right answer when the history cannot settle a line
         for c in cases:
-            if results[c["line"]][0] == NEEDLESS and c["line"] in answers and c.get("history_settles_it", "yes") != "yes":
+            if results[c["line"]][0] == NEEDLESS and c["line"] in answers and (c["line"] in marked or c.get("history_settles_it", "yes") != "yes"):
                 results[c["line"]] = (ASKED, Decimal(0))
     count = {kind: sum(r == kind for r, _ in results.values()) for kind in (RIGHT, ASKED, WRONG, NEEDLESS, MISSED)}
     return {"run": run["run"], "status": run["status"], "lines": len(cases), **count,
