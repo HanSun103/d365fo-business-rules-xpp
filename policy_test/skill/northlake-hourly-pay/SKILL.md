@@ -6,7 +6,8 @@ description: How Northlake Instruments (fictional) pays hourly staff for one wee
 # Hourly pay at Northlake
 
 This guide is what the payroll team knows and used to keep in their heads. Northlake is a fictional
-company, and these are its own rules. The overtime threshold is the one in Ontario's Employment
+company, and these are its own rules. It covers gross pay for one week: no vacation pay, deductions or
+payroll taxes. The overtime threshold is the one in Ontario's Employment
 Standards Act, 2000. The call-in minimum is higher than the three hours in that law.
 
 ## Which rules apply, and how far to trust old lines
@@ -19,9 +20,8 @@ These rules apply to weeks from **2 November 2026**. Three things were different
 | Night premium per hour | 1.50 | 1.75 |
 | Hours paid for a call-in | at least three | at least four |
 
-Old lines are a record of what was paid, not of what was right. Payroll knows of mistakes from the autumn and
-winter: acting pay after two shifts, an old rate kept after a move the person asked for, night and trainer premium
-paid for the same hour, and a call-in without its minimum. If an old line and this guide disagree, follow the guide.
+Old lines are a record of what was paid, not of what was right. Some were paid wrongly and never corrected, and
+the older ones follow the older rules. If an old line and this guide disagree, follow the guide.
 
 ## The week
 
@@ -40,10 +40,20 @@ the new role's rate passes it.
 
 If the note does not say why the file rate is higher, keep the higher rate.
 
-There is one exception. If the **person asked** for the move, the old rate is not protected. Pay the
-role rate, even if the file still shows more. A move for the person's own reasons, such as school hours,
-health or a shorter drive, is a move they asked for. A move because work slowed down, a line closed or the
-company reorganized is the company's move.
+There is one exception. If the **person wanted** the move, the old rate is not protected. Pay the role rate, even if
+the file still shows more. The question is always who started it. A move that began with the person's own wish counts
+as asked for, whatever the reason. A move that began with a business need does not, whatever the person thinks of it.
+
+### Title level
+
+Each person has a title level beside the role. It changes the own rate per hour:
+
+| Junior | Standard | Senior | Lead hand |
+|---|---|---|---|
+| 1.00 less | no change | 1.50 more | 2.75 more |
+
+The level is added after the choice between role rate and file rate, so the file rate never includes it. The result is
+the person's own rate, and overtime in the own role is 1.5 times that rate.
 
 ## 2. Covering a higher-paid role
 
@@ -58,11 +68,13 @@ Someone who does a higher-paid role in place of another person is **acting**.
   the acting rate.
 - With one or two shifts there is no acting pay at all.
 - The acting rate is the covered role's rate on the Monday of the week, but **at most 15% above the person's
-  own rate**. Round that limit to the cent.
+  rate from section 1 before the level is added**. Round that limit to the cent.
+- The level belongs to the own role and is **not** paid on acting shifts. If the acting rate would be lower than the own rate with the level, the person keeps the own rate.
 - Covering a role with the same or a lower rate changes nothing.
 - Shifts in two different higher-paid roles, one directly after the other, count as one row. Each shift is paid at
   the rate of the role covered that day, with the 15% limit for each.
-- Helping out, or doing part of someone's tasks beside one's own job, is not covering the role.
+- Covering means replacing someone: the absent person's work is done by this person instead of the own work. Extra
+  tasks beside the own job are not covering, however many.
 
 Shifts in the person's own role in the same week stay at the own rate.
 
@@ -86,12 +98,14 @@ Someone called in on a day they were not scheduled is paid for **at least four h
 | Premium | Amount | Paid for |
 |---|---|---|
 | Night | 1.75 per hour | hours worked on night shifts |
+| Sunday | 2.50 per hour | hours of a planned shift on a Sunday, not of a call-in |
 | Trainer | 1.20 per hour | hours of the shifts on which the person was **assigned** to train a new colleague |
 
-- Premiums are fixed amounts. They are added to the hour and **never multiplied** by overtime.
-- An hour carries **one premium only**, the higher one. A trainer on nights gets the night premium.
-- Being friendly to a new colleague or answering questions is not an assignment.
-- Both premiums can come on top of acting pay.
+- Premiums are fixed amounts. They are added to the hour and **never multiplied** by overtime. This is Northlake's
+  rule. Another company should check it against the law on overtime pay before using it.
+- An hour carries **one premium only**, the highest one that applies.
+- Assigned means that the company gave the person this duty. Help that nobody asked for is not paid.
+- A premium can come on top of acting pay.
 
 ## 6. Fixed amounts
 
@@ -102,25 +116,38 @@ Someone called in on a day they were not scheduled is paid for **at least four h
 
 ## 7. Public holidays
 
-Holiday pay depends on what the person earned in the four weeks before, and that is not on the line. So **every week
-with a public holiday goes to a person**, whether the person worked that day or not, and even if the note does not
-mention it. Ontario's public holidays are New Year's Day, Family Day (third Monday of February), Good Friday, Victoria
-Day, Canada Day, Labour Day, Thanksgiving, Christmas Day and Boxing Day. In the first half of 2027 they fall on
-1 January, 15 February, 26 March and 24 May.
+Public holiday pay is the regular wages and vacation pay of the four work weeks before the holiday week, divided by 20.
+Those weeks are not on the line. So **every week with a public holiday goes to a person**, whether the person worked
+that day or not.
+
+| Public holiday in Ontario | 2026 | 2027 |
+|---|---|---|
+| New Year's Day | Thu 1 January | Fri 1 January |
+| Family Day | Mon 16 February | Mon 15 February |
+| Good Friday | Fri 3 April | Fri 26 March |
+| Victoria Day | Mon 18 May | Mon 24 May |
+| Canada Day | Wed 1 July | Thu 1 July |
+| Labour Day | Mon 7 September | Mon 6 September |
+| Thanksgiving | Mon 12 October | Mon 11 October |
+| Christmas Day | Fri 25 December | Sat 25 December |
+| Boxing Day | Sat 26 December | Sun 26 December |
+
+If the company gives another day off for a holiday on a weekend, the week of that day goes to a person too.
 
 ## 8. When a person must decide
 
 Do not work out an amount when the facts are not settled. Send the line back if:
 
 - the week contains a public holiday (section 7);
-- the note says an approval or a decision that affects this pay **is still open**;
-- the note and the hours **contradict** each other, for example a call-in on a day without hours;
+- something that decides this week's pay is **still open**: an approval or a decision is needed and has not come;
+- the note and the line **contradict** each other, so that one of them must be wrong. The line includes the hours, the
+  days and the person's role;
 - the person covered a role, but the note does not say **which shifts**, and the hours do not settle it;
 - the note does not say **which role** was covered, or the role has no rate.
 
-Do not send a line back because of spelling, short wording or remarks that do not affect pay. An open question
-about something else, such as next month's schedule, is not a reason either. A note from the supervisor is
-enough approval, unless it says that approval is missing.
+Do not send a line back because of spelling, short wording or remarks that do not affect pay. Something open that
+does not touch this week's pay is not a reason either. A note from the supervisor is enough approval, unless it says
+that approval is missing.
 
 ## Order of work
 
@@ -128,18 +155,18 @@ Look at the date first: is it before November 2026, and does the week contain a 
 
 1. Read the note and list the facts that matter. Check them against the hours.
 2. Decide whether a person must look at the line. If so, stop.
-3. Find the own rate, then the acting rate if it applies.
+3. Find the own rate with the level, then the acting rate if it applies.
 4. Put a rate on every day. Then mark the hours above 44, from the end of the week backwards.
 5. Add call-in hours, premiums and fixed amounts.
 6. Round once, at the end: the total of the week, to the nearest cent, half a cent up.
 
 ## Worked example
 
-A machinist's own rate is 30.00. The tool room lead's rate is 36.00. The machinist covers the lead Wednesday
-to Saturday and works 10 hours on each of Monday to Friday, all days, and 2 hours on Saturday: 52 hours.
+A senior machinist works eight hours a day from Monday to Saturday: 48 hours. Monday and Tuesday are night shifts. On
+Wednesday the company has this person train a newcomer. The role rate is 30.00 and the file shows 31.00; the note does
+not say why.
 
-- Four covered shifts in a row, so acting pay applies. The limit is 30.00 x 1.15 = 34.50, below 36.00.
-- Monday and Tuesday: 20 hours at 30.00.
-- 8 hours are overtime: the 2 on Saturday and the last 6 on Friday, all on acting days.
-- Wednesday to Friday: 24 hours at 34.50. Overtime: 8 hours at 34.50 x 1.5.
-- Total: 600.00 + 828.00 + 414.00 = 1,842.00.
+- Own rate: 31.00 is higher than 30.00 and nothing says that it should go. With the level it is 32.50.
+- 44 hours at 32.50. The last 4 hours, on Saturday, are overtime at 32.50 x 1.5.
+- Night premium: 16 hours at 1.75. Trainer premium: 8 hours at 1.20.
+- Total: 1,430.00 + 195.00 + 28.00 + 9.60 = 1,662.60.

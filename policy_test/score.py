@@ -1,6 +1,6 @@
 """Score the recorded runs line by line.
 
-    uv run python policy_test/score.py <dev|sealed> [messy] [-v]
+    uv run python policy_test/score.py <dev|sealed> [messy|hard] [-v]
 """
 
 from __future__ import annotations
@@ -23,10 +23,12 @@ def proposed_total(answer: dict) -> Decimal:
 
 
 def judge(line: dict, answer: dict | None) -> tuple[str, Decimal]:
-    """The result of a line and how many dollars it is off. A missing answer counts as sent back."""
-    back = answer is None or answer["send_to_person"]
+    """The result of a line and how many dollars it is off. A missing answer is never right."""
+    if answer is None:
+        return (MISSED if line["total"] is None else NEEDLESS), Decimal(0)
+    back = answer["send_to_person"]
     if line["total"] is None:
-        return (RIGHT, Decimal(0)) if back and answer else (MISSED, Decimal(0)) if answer else (NEEDLESS, Decimal(0))
+        return (RIGHT if back else MISSED), Decimal(0)
     if back:
         return NEEDLESS, Decimal(0)
     off = proposed_total(answer) - Decimal(line["total"])
@@ -43,7 +45,7 @@ def score(run: dict, cases: list[dict]) -> dict:
     count = {kind: sum(r == kind for r, _ in results.values()) for kind in (RIGHT, ASKED, WRONG, NEEDLESS, MISSED)}
     return {"run": run["run"], "status": run["status"], "lines": len(cases), **count,
             "dollars_paid_wrongly": str(sum((abs(off) for _, off in results.values()), Decimal(0))),
-            "full_pass": count[RIGHT] == len(cases), "seconds": run["seconds"], "list_price_usd": run.get("list_price_usd"),
+            "full_pass": count[RIGHT] + count[ASKED] == len(cases), "seconds": run["seconds"], "list_price_usd": run.get("list_price_usd"),
             "failed": {c["line"]: [c["kind"], *map(str, results[c["line"]])] for c in cases if results[c["line"]][0] != RIGHT}}
 
 
