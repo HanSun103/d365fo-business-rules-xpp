@@ -144,7 +144,7 @@ the first build. [docs/FIRST_BUILD.md](docs/FIRST_BUILD.md) lists what to check 
 
 ## Built with AI assistance
 
-I decided what to build, how unclear cases are handled and what to show. AI agents (Claude) wrote most
+I decided what to build, how unclear cases are handled and what to show. AI agents wrote most
 of the code and text. The rules were written first, two versions were built separately, and separate
 AI reviewers checked the result. [docs/AI_WORKFLOW.md](docs/AI_WORKFLOW.md) shows
 what the reviews found and what changed.

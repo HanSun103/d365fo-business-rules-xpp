@@ -1,7 +1,7 @@
 # How AI was used to build this
 
 I decided what to build, how unclear cases should be handled and when to stop and look. AI agents
-(Claude) wrote most of the code and text. This page shows the process and what it found.
+wrote most of the code and text. This page shows the process and what it found.
 
 ## The process
 
