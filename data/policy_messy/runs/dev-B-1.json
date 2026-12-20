@@ -1,0 +1,417 @@
+{
+ "set": "dev",
+ "arm": "B",
+ "run": 1,
+ "model_requested": "claude-opus-5-5",
+ "effort": "medium",
+ "status": "answered",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "list_price_usd": 0.4162,
+ "seconds": 144,
+ "lines": [
+  {
+   "line": "P001",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 16,
+     "rate": 29.7,
+     "multiplier": 1
+    },
+    {
+     "hours": 24,
+     "rate": 31.2,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Full LC job Mon-Wed, 24h acting at 31.20; rest regular at 29.70."
+  },
+  {
+   "line": "P002",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 16,
+     "rate": 26.4,
+     "multiplier": 1
+    },
+    {
+     "hours": 24,
+     "rate": 28.85,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Full driver job Wed-Fri, 24h acting at 28.85 (pre-March rate); Mon-Tue regular."
+  },
+  {
+   "line": "P003",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 41.5,
+     "rate": 24.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "41.5h total, under 44h weekly threshold; no daily overtime applies."
+  },
+  {
+   "line": "P004",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 37.5,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Assigned trainer all five day shifts: training premium 1.20 on 37.5h."
+  },
+  {
+   "line": "P005",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 8,
+     "rate": 24.35,
+     "multiplier": 1
+    },
+    {
+     "hours": 32,
+     "rate": 28,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting Mon-Thu (driver, supervisor), both capped at 115% of 24.35 = 28.00; Friday regular."
+  },
+  {
+   "line": "P006",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Note has no pay impact; regular 40h."
+  },
+  {
+   "line": "P007",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 31.2,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Company-initiated move, keeps former LC rate 31.20 on file."
+  },
+  {
+   "line": "P008",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 23.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Help only, no replacement; no acting pay."
+  },
+  {
+   "line": "P009",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 15,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "Nights Mon-Tue, 15h night premium at current 1.75."
+  },
+  {
+   "line": "P010",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Acting pay approval still undecided."
+  },
+  {
+   "line": "P011",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Vacation query has no pay impact; regular 40h."
+  },
+  {
+   "line": "P012",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 23.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Standby without work, no hours worked weekend; regular 37.5h only."
+  },
+  {
+   "line": "P013",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 39,
+     "rate": 23.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Saturday call-in 1.5h paid as worked, per latest practice (M070) no minimum top-up."
+  },
+  {
+   "line": "P014",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Own-request move: material handler rate, 22.60 valid from 2027-03-03."
+  },
+  {
+   "line": "P015",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 24.35,
+     "multiplier": 1
+    },
+    {
+     "hours": 3.5,
+     "rate": 24.35,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [],
+   "reason": "47.5h: 44 regular, 3.5h overtime at 1.5."
+  },
+  {
+   "line": "P016",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 28,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Full-week LC acting, capped at 115% of 24.35 = 28.00."
+  },
+  {
+   "line": "P017",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Note has no pay impact; regular 37.5h."
+  },
+  {
+   "line": "P018",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 8,
+     "rate": 24.35,
+     "multiplier": 1
+    },
+    {
+     "hours": 32,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Full machine operator job Tue-Fri: 32h acting at 26.40; Monday regular."
+  },
+  {
+   "line": "P019",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Full-week machine operator acting at 26.40, under 115% cap."
+  },
+  {
+   "line": "P020",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 15,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "Nights Mon-Tue, 15h night premium 1.75."
+  },
+  {
+   "line": "P021",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 40,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "All nights: night premium only; training premium not stacked on nights (as M063)."
+  },
+  {
+   "line": "P022",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Own-request move: paid material handler rate 21.90, not 28.85 on file."
+  },
+  {
+   "line": "P023",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 24,
+     "rate": 26.4,
+     "multiplier": 1
+    },
+    {
+     "hours": 16,
+     "rate": 29.7,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Full driver job Thu-Fri: 16h acting at March 2027 rate 29.70."
+  },
+  {
+   "line": "P024",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 41,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Sat and Sun call-ins paid as worked, no top-up per latest practice; 41h under OT."
+  },
+  {
+   "line": "P025",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Note has no pay impact; regular 40h."
+  },
+  {
+   "line": "P026",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Note has no pay impact; regular 37.5h."
+  },
+  {
+   "line": "P027",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Call-in Sunday stated but no Sunday hours recorded; contradiction."
+  },
+  {
+   "line": "P028",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 42,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Sunday call-in 2h paid as worked, no top-up per latest practice; 42h under OT."
+  }
+ ]
+}

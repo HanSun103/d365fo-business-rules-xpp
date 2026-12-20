@@ -1,0 +1,425 @@
+{
+ "set": "dev",
+ "arm": "C",
+ "run": 1,
+ "model_requested": "claude-opus-5-5",
+ "effort": "medium",
+ "status": "answered",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "list_price_usd": 0.2291,
+ "seconds": 41,
+ "lines": [
+  {
+   "line": "P001",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 24,
+     "rate": 31.2,
+     "multiplier": 1
+    },
+    {
+     "hours": 16,
+     "rate": 29.7,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting coordinator Mon-Wed, 3 shifts; 31.20 under cap 34.16. Thu-Fri own rate 29.70."
+  },
+  {
+   "line": "P002",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 16,
+     "rate": 26.4,
+     "multiplier": 1
+    },
+    {
+     "hours": 24,
+     "rate": 28.85,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting driver Wed-Fri, 3 shifts; 28.85 (rate on 1 Feb) under cap 30.36."
+  },
+  {
+   "line": "P003",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 41.5,
+     "rate": 24.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 1,
+     "per_hour": 18
+    }
+   ],
+   "reason": "41.5h, no overtime. Tuesday 13.5h shift earns one meal allowance."
+  },
+  {
+   "line": "P004",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 37.5,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Assigned trainer all five shifts: 37.5h trainer premium 1.20."
+  },
+  {
+   "line": "P005",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 32,
+     "rate": 28,
+     "multiplier": 1
+    },
+    {
+     "hours": 8,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Driver then supervisor Mon-Thu, one row of 4; both capped at 28.00. Friday own rate."
+  },
+  {
+   "line": "P006",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Week contains Family Day, 15 Feb 2027."
+  },
+  {
+   "line": "P007",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 31.2,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Company move; protected file rate 31.20 above shipper rate."
+  },
+  {
+   "line": "P008",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 23.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Helping only, not covering; own rate."
+  },
+  {
+   "line": "P009",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 15,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "Nights Mon-Tue: 15h night premium 1.75. Week ends before Family Day."
+  },
+  {
+   "line": "P010",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Acting pay approval still open."
+  },
+  {
+   "line": "P011",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Vacation question does not affect this pay."
+  },
+  {
+   "line": "P012",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 23.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 2,
+     "per_hour": 35
+    }
+   ],
+   "reason": "Standby Sat and Sun: 2 days at 35.00, no hours added."
+  },
+  {
+   "line": "P013",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 39,
+     "rate": 23.6,
+     "multiplier": 1
+    },
+    {
+     "hours": 2.5,
+     "rate": 23.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Saturday call-in 1.5h worked; 2.5h added to reach 4h minimum."
+  },
+  {
+   "line": "P014",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Asked for move, so no protection; material handler 22.60 in force from 3 Mar."
+  },
+  {
+   "line": "P015",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 24.35,
+     "multiplier": 1
+    },
+    {
+     "hours": 3.5,
+     "rate": 24.35,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [],
+   "reason": "47.5h: last 3.5h above 44 at 1.5x."
+  },
+  {
+   "line": "P016",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 28,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting coordinator all week; capped at 24.35 x 1.15 = 28.00."
+  },
+  {
+   "line": "P017",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Week contains Good Friday, 26 Mar 2027."
+  },
+  {
+   "line": "P018",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 8,
+     "rate": 24.35,
+     "multiplier": 1
+    },
+    {
+     "hours": 32,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting machine operator Tue-Fri, 4 shifts; 26.40 under cap 28.00."
+  },
+  {
+   "line": "P019",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting machine operator all week at 26.40, under cap 28.00."
+  },
+  {
+   "line": "P020",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 15,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "Nights Mon-Tue: 15h night premium 1.75."
+  },
+  {
+   "line": "P021",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 40,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "All nights and training; only the higher night premium 1.75 is paid."
+  },
+  {
+   "line": "P022",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Asked for move (school hours); role rate 21.90 applies, not file 28.85."
+  },
+  {
+   "line": "P023",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Only two covered shifts, no acting pay yet; own rate."
+  },
+  {
+   "line": "P024",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 41,
+     "rate": 22.45,
+     "multiplier": 1
+    },
+    {
+     "hours": 4.5,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Two call-ins: Sat 1.5h +2.5h, Sun 2h +2h to reach 4h minimum each."
+  },
+  {
+   "line": "P025",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Normal week, own rate."
+  },
+  {
+   "line": "P026",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Normal week, own rate."
+  },
+  {
+   "line": "P027",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Note says Sunday call-in but no Sunday hours recorded."
+  },
+  {
+   "line": "P028",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 42,
+     "rate": 25.15,
+     "multiplier": 1
+    },
+    {
+     "hours": 2,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Sunday call-in 2h worked; 2h added to reach 4h minimum."
+  }
+ ]
+}
