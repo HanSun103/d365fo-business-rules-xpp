@@ -1,0 +1,2613 @@
+[
+ {
+  "kind": "cover_week",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-07-12",
+  "role": "Delivery driver",
+  "file_rate": "28.85",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent logistics coordinator, every shift of this week"
+  ],
+  "note": "Our logistics coordinator was absent, so Andre did that entire job on every shift this week.",
+  "register": [
+   [
+    "ACT",
+    "37.5",
+    "31.2"
+   ]
+  ],
+  "refer": "",
+  "total": "1170.00",
+  "line": "M001"
+ },
+ {
+  "kind": "open_decision",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-07-12",
+  "role": "Storekeeper",
+  "file_rate": "24.35",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent warehouse supervisor, every shift of this week",
+   "whether acting pay is approved has not been decided yet"
+  ],
+  "note": "Carla (warehouse supervisor) was away. Joost ran her whole job each shift this week, start to finish. Acting pay: nobody has decided yet if it's approved, so that is still open.",
+  "register": [],
+  "refer": "open decision",
+  "total": null,
+  "line": "M002"
+ },
+ {
+  "kind": "cover_four",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-07-12",
+  "role": "Storekeeper",
+  "file_rate": "24.35",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent machine operator, on Monday, Tuesday, Wednesday, Thursday only"
+  ],
+  "note": "Mon, Tues, Wed and Thurs only: Milena took over the machine operator's job completely, Dirk was absent. Machine 2 still sounds like a tractor btw.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "24.35"
+   ]
+  ],
+  "refer": "",
+  "total": "913.13",
+  "line": "M003"
+ },
+ {
+  "kind": "call_in",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-07-12",
+  "role": "Customer service rep",
+  "file_rate": "24.90",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "2.5",
+   "0"
+  ],
+  "brief": [
+   "was called in on Saturday, a day off, because of a problem; went home when it was solved"
+  ],
+  "note": "Had to call Yusuf in on Saturday, his day off, because an order had gone wrong. Once that was sorted he went home.",
+  "register": [
+   [
+    "REG",
+    "42.5",
+    "24.9"
+   ],
+   [
+    "CALLIN",
+    "0.5",
+    "24.9"
+   ]
+  ],
+  "refer": "",
+  "total": "1070.70",
+  "line": "M004"
+ },
+ {
+  "kind": "night_trainer",
+  "history_settles_it": "contradicts itself",
+  "mistake": "",
+  "week_ending": "2026-07-12",
+  "role": "Material handler",
+  "file_rate": "21.90",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "worked night shifts on Wednesday, Thursday, Friday; the other days were day shifts",
+   "was assigned to train a new colleague on every shift of the week"
+  ],
+  "note": "Nights on Wed, Thurs and Fri for Bartek, day shift on the other days. I also assigned him to train our new colleague Simone, and he did that every shift this week.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "21.9"
+   ],
+   [
+    "NIGHT",
+    "24",
+    "1.5"
+   ],
+   [
+    "TRAIN",
+    "16",
+    "1.2"
+   ]
+  ],
+  "refer": "",
+  "total": "931.20",
+  "line": "M005"
+ },
+ {
+  "kind": "cover_three",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-07-19",
+  "role": "Machine operator",
+  "file_rate": "26.40",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent delivery driver, on Wednesday, Thursday, Friday only"
+  ],
+  "note": "No delivery driver Wed, Thu, Fri, Leo was absent. Hanna did his full job on those three days only.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "26.4"
+   ]
+  ],
+  "refer": "",
+  "total": "1056.00",
+  "line": "M006"
+ },
+ {
+  "kind": "cover_three",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-07-19",
+  "role": "Delivery driver",
+  "file_rate": "28.85",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent logistics coordinator, on Tuesday, Wednesday, Thursday only"
+  ],
+  "note": "tues wed thurs - Oskar replaced Beatriz, our absent logistics coordinator, and did everything she normally does. Only those 3 days.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "28.85"
+   ]
+  ],
+  "refer": "",
+  "total": "1154.00",
+  "line": "M007"
+ },
+ {
+  "kind": "night",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-07-19",
+  "role": "Storekeeper",
+  "file_rate": "24.35",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "worked night shifts on Monday, Tuesday; the other days were day shifts"
+  ],
+  "note": "Ines was on nights Monday and Tuesday. Her other days this week were all day shift.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "24.35"
+   ],
+   [
+    "NIGHT",
+    "15.0",
+    "1.5"
+   ]
+  ],
+  "refer": "",
+  "total": "935.63",
+  "line": "M008"
+ },
+ {
+  "kind": "call_in",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-07-19",
+  "role": "Customer service rep",
+  "file_rate": "24.90",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "2"
+  ],
+  "brief": [
+   "was called in on Sunday, a day off, because of a problem; went home when it was solved"
+  ],
+  "note": "Sunday was Fiona's day off but we called her in, the order system had a problem. She left for home when it was fixed. Lifesaver!",
+  "register": [
+   [
+    "REG",
+    "39.5",
+    "24.9"
+   ],
+   [
+    "CALLIN",
+    "1",
+    "24.9"
+   ]
+  ],
+  "refer": "",
+  "total": "1008.45",
+  "line": "M009"
+ },
+ {
+  "kind": "plain",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-08-02",
+  "role": "Material handler",
+  "file_rate": "21.90",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "nothing that affects pay; one everyday remark"
+  ],
+  "note": "Karim finally found the missing tape gun. It was behind the baler all along.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "21.9"
+   ]
+  ],
+  "refer": "",
+  "total": "876.00",
+  "line": "M010"
+ },
+ {
+  "kind": "plain",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-08-02",
+  "role": "Customer service rep",
+  "file_rate": "24.90",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "nothing that affects pay; one everyday remark"
+  ],
+  "note": "Phones sound much clearer since the headsets were swapped, Delphine says thanks.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "24.9"
+   ]
+  ],
+  "refer": "",
+  "total": "933.75",
+  "line": "M011"
+ },
+ {
+  "kind": "plain",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-08-02",
+  "role": "Storekeeper",
+  "file_rate": "24.35",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "nothing that affects pay; one everyday remark"
+  ],
+  "note": "Shelf labels in aisle 6 look great. Very neat work from Odette.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "24.35"
+   ]
+  ],
+  "refer": "",
+  "total": "974.00",
+  "line": "M012"
+ },
+ {
+  "kind": "plain",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-08-02",
+  "role": "Machine operator",
+  "file_rate": "26.40",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "nothing that affects pay; one everyday remark"
+  ],
+  "note": "Please tell Bruno his lunch box is still sitting in my office.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "26.4"
+   ]
+  ],
+  "refer": "",
+  "total": "990.00",
+  "line": "M013"
+ },
+ {
+  "kind": "cover_week",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-08-02",
+  "role": "Material handler",
+  "file_rate": "21.90",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent storekeeper, every shift of this week"
+  ],
+  "note": "Whole week, every shift, Samir was our storekeeper: Greta was absent and he did her complete job, not just bits of it.",
+  "register": [
+   [
+    "ACT",
+    "37.5",
+    "24.35"
+   ]
+  ],
+  "refer": "",
+  "total": "913.13",
+  "line": "M014"
+ },
+ {
+  "kind": "open_other",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-08-02",
+  "role": "Machine operator",
+  "file_rate": "26.40",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "waiting for an answer about a vacation request in July"
+  ],
+  "note": "Vera put in for vacation in July and is still waiting to hear yes or no. Can someone get back to her?",
+  "register": [
+   [
+    "REG",
+    "40",
+    "26.4"
+   ]
+  ],
+  "refer": "",
+  "total": "1056.00",
+  "line": "M015"
+ },
+ {
+  "kind": "cover_two",
+  "history_settles_it": "contradicts itself",
+  "mistake": "",
+  "week_ending": "2026-08-02",
+  "role": "Delivery driver",
+  "file_rate": "28.85",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent logistics coordinator, on Tuesday, Wednesday only"
+  ],
+  "note": "Just Tuesday and Wednesday: Pavel filled in for Nadine, logistics coordinator, who was absent. He did her full job both days.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "28.85"
+   ]
+  ],
+  "refer": "",
+  "total": "1154.00",
+  "line": "M016"
+ },
+ {
+  "kind": "friendly",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-08-09",
+  "role": "Inventory clerk",
+  "file_rate": "25.15",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "was kind to a new colleague and answered questions; nobody assigned the person to train"
+  ],
+  "note": "Lovely to see Agnes being so kind to the new guy and answering his questions. She did that on her own, nobody assigned her to train him.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "25.15"
+   ]
+  ],
+  "refer": "",
+  "total": "1006.00",
+  "line": "M017"
+ },
+ {
+  "kind": "night",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-08-09",
+  "role": "Storekeeper",
+  "file_rate": "24.35",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "worked night shifts on Monday, Tuesday; the other days were day shifts"
+  ],
+  "note": "Shifts for Ruben this week: Mon + Tue night, all his other days day shift. Looked a bit sleepy Wednesday, poor fellow.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "24.35"
+   ],
+   [
+    "NIGHT",
+    "15.0",
+    "1.5"
+   ]
+  ],
+  "refer": "",
+  "total": "935.63",
+  "line": "M018"
+ },
+ {
+  "kind": "overtime",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-08-16",
+  "role": "Inventory clerk",
+  "file_rate": "25.15",
+  "hours": [
+   "10",
+   "10",
+   "10",
+   "10",
+   "10",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "a busy week with long days"
+  ],
+  "note": "Hectic week for Elif, long days too.",
+  "register": [
+   [
+    "REG",
+    "44",
+    "25.15"
+   ],
+   [
+    "OT1.5",
+    "6",
+    "37.725"
+   ]
+  ],
+  "refer": "",
+  "total": "1332.95",
+  "line": "M019"
+ },
+ {
+  "kind": "call_in",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-08-16",
+  "role": "Customer service rep",
+  "file_rate": "24.90",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "1.5",
+   "0"
+  ],
+  "brief": [
+   "was called in on Saturday, a day off, because of a problem; went home when it was solved"
+  ],
+  "note": "Weekend trouble: a customer's shipment went missing, so I rang Colette and called her in on Saturday although it was her day off. Shipment found, problem solved, she went home.",
+  "register": [
+   [
+    "REG",
+    "39.0",
+    "24.9"
+   ],
+   [
+    "CALLIN",
+    "1.5",
+    "24.9"
+   ]
+  ],
+  "refer": "",
+  "total": "1008.45",
+  "line": "M020"
+ },
+ {
+  "kind": "asked_to_move",
+  "history_settles_it": "contradicts itself",
+  "mistake": "",
+  "week_ending": "2026-08-16",
+  "role": "Shipper-receiver",
+  "file_rate": "26.40",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "moved from machine operator to shipper-receiver a while ago at the person's own request, because of school hours"
+  ],
+  "note": "Reminder that Tobias went from machine operator to shipper-receiver a while back because he asked for it himself. The school hours of his kids were the reason.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "22.45"
+   ]
+  ],
+  "refer": "",
+  "total": "898.00",
+  "line": "M021"
+ },
+ {
+  "kind": "night_trainer",
+  "history_settles_it": "contradicts itself",
+  "mistake": "",
+  "week_ending": "2026-08-16",
+  "role": "Office clerk",
+  "file_rate": "23.60",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "worked night shifts on Wednesday, Thursday, Friday; the other days were day shifts",
+   "was assigned to train a new colleague on every shift of the week"
+  ],
+  "note": "Mirela had day shifts except Wed, Thurs and Fri, those were nights. Training the new colleague was her assignment on every one of her shifts this week, days and nights alike.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "23.6"
+   ],
+   [
+    "NIGHT",
+    "24",
+    "1.5"
+   ],
+   [
+    "TRAIN",
+    "16",
+    "1.2"
+   ]
+  ],
+  "refer": "",
+  "total": "999.20",
+  "line": "M022"
+ },
+ {
+  "kind": "moved_by_company",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-08-23",
+  "role": "Shipper-receiver",
+  "file_rate": "26.40",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "moved from machine operator to shipper-receiver a while ago because the company reorganized the department; the person did not ask for it"
+  ],
+  "note": "Stefan used to be a machine operator. The company reorganized the department some time ago and put him in shipping/receiving as shipper-receiver. That was not his request.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "26.4"
+   ]
+  ],
+  "refer": "",
+  "total": "1056.00",
+  "line": "M023"
+ },
+ {
+  "kind": "helped_out",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-08-23",
+  "role": "Office clerk",
+  "file_rate": "23.60",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "gave a logistics coordinator a hand on several days beside the own job; did not replace anyone"
+  ],
+  "note": "On several days Lotte gave Priya, the logistics coordinator, a hand alongside her own office work. She wasn't standing in for anybody.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "23.6"
+   ]
+  ],
+  "refer": "",
+  "total": "944.00",
+  "line": "M024"
+ },
+ {
+  "kind": "shifts_unknown",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-08-23",
+  "role": "Inventory clerk",
+  "file_rate": "25.15",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent purchasing agent for part of the week; leave out which days and how many"
+  ],
+  "note": "For part of the week our purchasing agent was absent and Emil did that job in full.",
+  "register": [],
+  "refer": "shifts unknown",
+  "total": null,
+  "line": "M025"
+ },
+ {
+  "kind": "cover_week",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-08-30",
+  "role": "Machine operator",
+  "file_rate": "26.40",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent delivery driver, every shift of this week"
+  ],
+  "note": "Every shift this week Jonas was out on the road as delivery driver. Our regular one, Mehmet, was absent and Jonas did all of his job. Customers liked him!",
+  "register": [
+   [
+    "ACT",
+    "37.5",
+    "28.85"
+   ]
+  ],
+  "refer": "",
+  "total": "1081.88",
+  "line": "M026"
+ },
+ {
+  "kind": "call_in",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-08-30",
+  "role": "Office clerk",
+  "file_rate": "23.60",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "1.5",
+   "0"
+  ],
+  "brief": [
+   "was called in on Saturday, a day off, because of a problem; went home when it was solved"
+  ],
+  "note": "Called in on her day off: Saturday, Roswitha, because the office printer server died and labels wouldn't print. She went home as soon as it worked again.",
+  "register": [
+   [
+    "REG",
+    "39.0",
+    "23.6"
+   ],
+   [
+    "CALLIN",
+    "1.5",
+    "23.6"
+   ]
+  ],
+  "refer": "",
+  "total": "955.80",
+  "line": "M027"
+ },
+ {
+  "kind": "cover_three",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-09-06",
+  "role": "Shipper-receiver",
+  "file_rate": "22.45",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent inventory clerk, on Wednesday, Thursday, Friday only"
+  ],
+  "note": "Inventory clerk Sunniva was absent. Wed, Thurs and Fri, and only then, Darko did her job from A to Z.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "22.45"
+   ]
+  ],
+  "refer": "",
+  "total": "898.00",
+  "line": "M028"
+ },
+ {
+  "kind": "cover_four",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-09-06",
+  "role": "Storekeeper",
+  "file_rate": "24.35",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent machine operator, on Monday, Tuesday, Wednesday, Thursday only"
+  ],
+  "note": "Machine operator job was done completely by Ottilie from Monday through Thursday, as Kacper was absent. Not on any other day.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "24.35"
+   ]
+  ],
+  "refer": "",
+  "total": "913.13",
+  "line": "M029"
+ },
+ {
+  "kind": "asked_to_move",
+  "history_settles_it": "contradicts itself",
+  "mistake": "",
+  "week_ending": "2026-09-06",
+  "role": "Material handler",
+  "file_rate": "26.40",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "moved from machine operator to material handler a while ago at the person's own request, because of school hours"
+  ],
+  "note": "Just so you know, Nuria is a material handler now and no longer a machine operator. It's been a while. Her own wish, the school hours fit better.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "21.9"
+   ]
+  ],
+  "refer": "",
+  "total": "876.00",
+  "line": "M030"
+ },
+ {
+  "kind": "moved_by_company",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-09-20",
+  "role": "Storekeeper",
+  "file_rate": "26.40",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "moved from machine operator to storekeeper a while ago because the line closed; the person did not ask for it"
+  ],
+  "note": "The line Henk worked on closed a while ago. That's why he was moved from machine operator to storekeeper, he never asked for it. Keeps a tidy storeroom though.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "26.4"
+   ]
+  ],
+  "refer": "",
+  "total": "1056.00",
+  "line": "M031"
+ },
+ {
+  "kind": "cover_three",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-09-20",
+  "role": "Shipper-receiver",
+  "file_rate": "22.45",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent inventory clerk, on Monday, Tuesday, Wednesday only"
+  ],
+  "note": "mon/tue/wed only: Amara replaced the absent inventory clerk, doing the full job.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "22.45"
+   ]
+  ],
+  "refer": "",
+  "total": "841.88",
+  "line": "M032"
+ },
+ {
+  "kind": "cover_four",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-09-20",
+  "role": "Inventory clerk",
+  "file_rate": "25.15",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent delivery driver, on Monday, Tuesday, Wednesday, Thursday only"
+  ],
+  "note": "Florian did the delivery driver's whole job on Monday, Tuesday, Wednesday and Thursday while Gus was absent. Those four days only. Van came back spotless.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "25.15"
+   ]
+  ],
+  "refer": "",
+  "total": "943.13",
+  "line": "M033"
+ },
+ {
+  "kind": "night",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-09-20",
+  "role": "Shipper-receiver",
+  "file_rate": "22.45",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "worked night shifts on Monday, Tuesday; the other days were day shifts"
+  ],
+  "note": "Please note Bea worked Monday night and Tuesday night shift, then day shift for all the rest of her week.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "22.45"
+   ],
+   [
+    "NIGHT",
+    "16",
+    "1.5"
+   ]
+  ],
+  "refer": "",
+  "total": "922.00",
+  "line": "M034"
+ },
+ {
+  "kind": "overtime",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-09-27",
+  "role": "Inventory clerk",
+  "file_rate": "25.15",
+  "hours": [
+   "9.5",
+   "9.5",
+   "9.5",
+   "9.5",
+   "9.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "a busy week with long days"
+  ],
+  "note": "Very busy week, Casper had some long days in there.",
+  "register": [
+   [
+    "REG",
+    "44.0",
+    "25.15"
+   ],
+   [
+    "OT1.5",
+    "3.5",
+    "37.725"
+   ]
+  ],
+  "refer": "",
+  "total": "1238.64",
+  "line": "M035"
+ },
+ {
+  "kind": "cover_limit",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-09-27",
+  "role": "Office clerk",
+  "file_rate": "23.60",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent logistics coordinator, every shift of this week"
+  ],
+  "note": "Logistics coordinator absent this week. Ludmila left her own desk and did his entire job instead, every shift.",
+  "register": [
+   [
+    "ACT",
+    "37.5",
+    "27.14"
+   ]
+  ],
+  "refer": "",
+  "total": "1017.75",
+  "line": "M036"
+ },
+ {
+  "kind": "trainer",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-09-27",
+  "role": "Customer service rep",
+  "file_rate": "24.90",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "was assigned to train a new colleague on Tuesday, Wednesday, Thursday"
+  ],
+  "note": "I assigned Rashid to train Wiebke, our new colleague, on Tuesday, Wednesday and Thursday.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "24.9"
+   ],
+   [
+    "TRAIN",
+    "22.5",
+    "1.2"
+   ]
+  ],
+  "refer": "",
+  "total": "960.75",
+  "line": "M037"
+ },
+ {
+  "kind": "plain",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-10-04",
+  "role": "Inventory clerk",
+  "file_rate": "25.15",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "nothing that affects pay; one everyday remark"
+  ],
+  "note": "Count sheets were neat as always. Thank you Petra.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "25.15"
+   ]
+  ],
+  "refer": "",
+  "total": "943.13",
+  "line": "M038"
+ },
+ {
+  "kind": "trainer",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-10-04",
+  "role": "Office clerk",
+  "file_rate": "23.60",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "was assigned to train a new colleague on Monday, Tuesday, Wednesday, Thursday, Friday"
+  ],
+  "note": "Training the new office colleague was Solveig's assignment from me this week: Mon, Tues, Wed, Thurs and Fri.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "23.6"
+   ],
+   [
+    "TRAIN",
+    "37.5",
+    "1.2"
+   ]
+  ],
+  "refer": "",
+  "total": "930.00",
+  "line": "M039"
+ },
+ {
+  "kind": "night",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-10-04",
+  "role": "Material handler",
+  "file_rate": "21.90",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "worked night shifts on Monday, Tuesday; the other days were day shifts"
+  ],
+  "note": "Two night shifts for Igor, on Monday and Tuesday. Everything else he worked was days.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "21.9"
+   ],
+   [
+    "NIGHT",
+    "15.0",
+    "1.5"
+   ]
+  ],
+  "refer": "",
+  "total": "843.75",
+  "line": "M040"
+ },
+ {
+  "kind": "cover_limit",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-10-11",
+  "role": "Office clerk",
+  "file_rate": "23.60",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent logistics coordinator, every shift of this week"
+  ],
+  "note": "Cosmin was absent, so all shifts this week Thea was the logistics coordinator in his place and handled the full job. Came through it smiling.",
+  "register": [
+   [
+    "ACT",
+    "40",
+    "27.14"
+   ]
+  ],
+  "refer": "",
+  "total": "1085.60",
+  "line": "M041"
+ },
+ {
+  "kind": "overtime",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-10-25",
+  "role": "Customer service rep",
+  "file_rate": "24.90",
+  "hours": [
+   "10",
+   "10",
+   "10",
+   "10",
+   "10",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "a busy week with long days"
+  ],
+  "note": "Phones never stopped. A busy week and long days for Jasper.",
+  "register": [
+   [
+    "REG",
+    "44",
+    "24.9"
+   ],
+   [
+    "OT1.5",
+    "6",
+    "37.35"
+   ]
+  ],
+  "refer": "",
+  "total": "1319.70",
+  "line": "M042"
+ },
+ {
+  "kind": "moved_by_company",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-10-25",
+  "role": "Storekeeper",
+  "file_rate": "26.40",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "moved from machine operator to storekeeper a while ago because work slowed down there; the person did not ask for it"
+  ],
+  "note": "Work slowed down on the machines a good while back, so we moved Anneke from machine operator to storekeeper. Our decision, not something she asked for.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "26.4"
+   ]
+  ],
+  "refer": "",
+  "total": "1056.00",
+  "line": "M043"
+ },
+ {
+  "kind": "contradiction",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-10-25",
+  "role": "Inventory clerk",
+  "file_rate": "25.15",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "was called in on Saturday (the hours show none that day; do not mention this)"
+  ],
+  "note": "Selma was called in on Saturday.",
+  "register": [],
+  "refer": "contradiction",
+  "total": null,
+  "line": "M044"
+ },
+ {
+  "kind": "plain",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-11-08",
+  "role": "Shipper-receiver",
+  "file_rate": "22.45",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "nothing that affects pay; one everyday remark"
+  ],
+  "note": "Dock door 3 is squeaking again and Anton has a new joke about it every morning.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "22.45"
+   ]
+  ],
+  "refer": "",
+  "total": "898.00",
+  "line": "M045"
+ },
+ {
+  "kind": "helped_out",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-11-08",
+  "role": "Shipper-receiver",
+  "file_rate": "22.45",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "gave a warehouse supervisor a hand on several days beside the own job; did not replace anyone"
+  ],
+  "note": "Vlad helped out Carla, the warehouse supervisor, a bit on several days next to his own shipping and receiving work. Only a helping hand, he did not replace her or anyone else.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "22.45"
+   ]
+  ],
+  "refer": "",
+  "total": "898.00",
+  "line": "M046"
+ },
+ {
+  "kind": "cover_three",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-11-08",
+  "role": "Storekeeper",
+  "file_rate": "24.35",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent machine operator, on Tuesday, Wednesday, Thursday only"
+  ],
+  "note": "Operator Dirk was absent. Full machine operator job done by Juliane on Tues, Wed, Thurs, no other days.",
+  "register": [
+   [
+    "REG",
+    "15.0",
+    "24.35"
+   ],
+   [
+    "ACT",
+    "22.5",
+    "26.4"
+   ]
+  ],
+  "refer": "",
+  "total": "959.25",
+  "line": "M047"
+ },
+ {
+  "kind": "cover_two",
+  "history_settles_it": "contradicts itself",
+  "mistake": "",
+  "week_ending": "2026-11-08",
+  "role": "Storekeeper",
+  "file_rate": "24.35",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent machine operator, on Monday, Tuesday only"
+  ],
+  "note": "Monday and Tuesday, only those two, Filip stood in for an absent machine operator and did the job in its entirety.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "24.35"
+   ]
+  ],
+  "refer": "",
+  "total": "913.13",
+  "line": "M048"
+ },
+ {
+  "kind": "asked_to_move",
+  "history_settles_it": "contradicts itself",
+  "mistake": "kept the old rate",
+  "week_ending": "2026-11-08",
+  "role": "Shipper-receiver",
+  "file_rate": "26.40",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "moved from machine operator to shipper-receiver a while ago at the person's own request, because of school hours"
+  ],
+  "note": "Long ago now, but for your info: Catalina asked us to move her from machine operator to shipper-receiver, as school hours made the old job hard. We said fine and she moved.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "26.4"
+   ]
+  ],
+  "refer": "",
+  "total": "990.00",
+  "line": "M049"
+ },
+ {
+  "kind": "night_trainer",
+  "history_settles_it": "contradicts itself",
+  "mistake": "paid both premiums",
+  "week_ending": "2026-11-08",
+  "role": "Machine operator",
+  "file_rate": "26.40",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "worked night shifts on Monday, Tuesday, Wednesday, Thursday, Friday",
+   "was assigned to train a new colleague on every shift of the week"
+  ],
+  "note": "Night shift Monday, Tuesday, Wednesday, Thursday and Friday for Wojtek. On each of those shifts he was also training a new colleague, as I had assigned him to do.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "26.4"
+   ],
+   [
+    "NIGHT",
+    "37.5",
+    "1.75"
+   ],
+   [
+    "TRAIN",
+    "37.5",
+    "1.2"
+   ]
+  ],
+  "refer": "",
+  "total": "1100.63",
+  "line": "M050"
+ },
+ {
+  "kind": "cover_week",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-11-15",
+  "role": "Machine operator",
+  "file_rate": "26.40",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent delivery driver, every shift of this week"
+  ],
+  "note": "Delivery driver Mehmet absent. Teun took his job over completely for every shift of the week, hasn't got lost once.",
+  "register": [
+   [
+    "ACT",
+    "37.5",
+    "28.85"
+   ]
+  ],
+  "refer": "",
+  "total": "1081.88",
+  "line": "M051"
+ },
+ {
+  "kind": "friendly",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-11-15",
+  "role": "Office clerk",
+  "file_rate": "23.60",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "was kind to a new colleague and answered questions; nobody assigned the person to train"
+  ],
+  "note": "New colleague in the office had lots of questions and Moritz answered them kindly. Just being nice: no one gave him the task of training her.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "23.6"
+   ]
+  ],
+  "refer": "",
+  "total": "885.00",
+  "line": "M052"
+ },
+ {
+  "kind": "night_trainer",
+  "history_settles_it": "contradicts itself",
+  "mistake": "paid both premiums",
+  "week_ending": "2026-11-15",
+  "role": "Office clerk",
+  "file_rate": "23.60",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "worked night shifts on Wednesday, Thursday, Friday; the other days were day shifts",
+   "was assigned to train a new colleague on every shift of the week"
+  ],
+  "note": "This week Ayse trained our new colleague every shift, that was the task I gave her. Wed, Thu and Fri she was on nights, other days on day shift.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "23.6"
+   ],
+   [
+    "NIGHT",
+    "24",
+    "1.75"
+   ],
+   [
+    "TRAIN",
+    "40",
+    "1.2"
+   ]
+  ],
+  "refer": "",
+  "total": "1034.00",
+  "line": "M053"
+ },
+ {
+  "kind": "overtime",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-11-22",
+  "role": "Shipper-receiver",
+  "file_rate": "22.45",
+  "hours": [
+   "9.5",
+   "9.5",
+   "9.5",
+   "9.5",
+   "9.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "a busy week with long days"
+  ],
+  "note": "Trucks, trucks, trucks. Long days and a busy week for Gerda.",
+  "register": [
+   [
+    "REG",
+    "44.0",
+    "22.45"
+   ],
+   [
+    "OT1.5",
+    "3.5",
+    "33.675"
+   ]
+  ],
+  "refer": "",
+  "total": "1105.66",
+  "line": "M054"
+ },
+ {
+  "kind": "moved_by_company",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-11-22",
+  "role": "Storekeeper",
+  "file_rate": "31.20",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "moved from logistics coordinator to storekeeper a while ago because work slowed down there; the person did not ask for it"
+  ],
+  "note": "Ivo is a storekeeper these days. He was logistics coordinator until things got slow there, quite a while ago, and the company moved him. He had not asked to change.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "31.2"
+   ]
+  ],
+  "refer": "",
+  "total": "1248.00",
+  "line": "M055"
+ },
+ {
+  "kind": "shifts_unknown",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-11-22",
+  "role": "Shipper-receiver",
+  "file_rate": "22.45",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent logistics coordinator for part of the week; leave out which days and how many"
+  ],
+  "note": "Nadine, our logistics coordinator, was absent part of the week. Kofi did her whole job during that time, not just a few tasks.",
+  "register": [],
+  "refer": "shifts unknown",
+  "total": null,
+  "line": "M056"
+ },
+ {
+  "kind": "asked_to_move",
+  "history_settles_it": "contradicts itself",
+  "mistake": "kept the old rate",
+  "week_ending": "2026-11-22",
+  "role": "Storekeeper",
+  "file_rate": "26.40",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "moved from machine operator to storekeeper a while ago at the person's own request, because of wanting quieter work"
+  ],
+  "note": "Marguerite wanted quieter work, so at her own request she went from machine operator to storekeeper. That's a while ago already. Suits her well.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "26.4"
+   ]
+  ],
+  "refer": "",
+  "total": "1056.00",
+  "line": "M057"
+ },
+ {
+  "kind": "plain",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-11-29",
+  "role": "Material handler",
+  "file_rate": "21.90",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "nothing that affects pay; one everyday remark"
+  ],
+  "note": "Zeke brought cinnamon buns for the crew. Gone in no time.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "21.9"
+   ]
+  ],
+  "refer": "",
+  "total": "876.00",
+  "line": "M058"
+ },
+ {
+  "kind": "overtime",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-11-29",
+  "role": "Inventory clerk",
+  "file_rate": "25.15",
+  "hours": [
+   "10",
+   "10",
+   "10",
+   "10",
+   "10",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "a busy week with long days"
+  ],
+  "note": "What a week! Busy from start to end and the days were long, Rosalie kept at it.",
+  "register": [
+   [
+    "REG",
+    "44",
+    "25.15"
+   ],
+   [
+    "OT1.5",
+    "6",
+    "37.725"
+   ]
+  ],
+  "refer": "",
+  "total": "1332.95",
+  "line": "M059"
+ },
+ {
+  "kind": "call_in",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-11-29",
+  "role": "Customer service rep",
+  "file_rate": "24.90",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "2"
+  ],
+  "brief": [
+   "was called in on Sunday, a day off, because of a problem; went home when it was solved"
+  ],
+  "note": "Alarm on the customer portal Sunday, so Nikolai got called in on his day off. Problem solved, then he headed home.",
+  "register": [
+   [
+    "REG",
+    "39.5",
+    "24.9"
+   ],
+   [
+    "CALLIN",
+    "2",
+    "24.9"
+   ]
+  ],
+  "refer": "",
+  "total": "1033.35",
+  "line": "M060"
+ },
+ {
+  "kind": "cover_two",
+  "history_settles_it": "contradicts itself",
+  "mistake": "",
+  "week_ending": "2026-11-29",
+  "role": "Inventory clerk",
+  "file_rate": "25.15",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent delivery driver, on Wednesday, Thursday only"
+  ],
+  "note": "Our delivery driver was absent. Birgit did that job, all of it, Wed and Thurs, on those two days only.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "25.15"
+   ]
+  ],
+  "refer": "",
+  "total": "943.13",
+  "line": "M061"
+ },
+ {
+  "kind": "open_decision",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-12-06",
+  "role": "Material handler",
+  "file_rate": "21.90",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent warehouse supervisor, every shift of this week",
+   "whether acting pay is approved has not been decided yet"
+  ],
+  "note": "Warehouse supervisor Carla was absent and Dragan did her full job all shifts this week. Whether he gets acting pay approved is undecided as of now.",
+  "register": [],
+  "refer": "open decision",
+  "total": null,
+  "line": "M062"
+ },
+ {
+  "kind": "night_trainer",
+  "history_settles_it": "contradicts itself",
+  "mistake": "",
+  "week_ending": "2026-12-06",
+  "role": "Customer service rep",
+  "file_rate": "24.90",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "worked night shifts on Monday, Tuesday; the other days were day shifts",
+   "was assigned to train a new colleague on every shift of the week"
+  ],
+  "note": "Mon and Tues Paloma worked nights, the remaining days she worked day shift. All week, each shift, she had the new colleague with her to train, which I assigned to her.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "24.9"
+   ],
+   [
+    "NIGHT",
+    "15.0",
+    "1.75"
+   ],
+   [
+    "TRAIN",
+    "22.5",
+    "1.2"
+   ]
+  ],
+  "refer": "",
+  "total": "987.00",
+  "line": "M063"
+ },
+ {
+  "kind": "cover_two",
+  "history_settles_it": "contradicts itself",
+  "mistake": "paid acting too early",
+  "week_ending": "2026-12-06",
+  "role": "Inventory clerk",
+  "file_rate": "25.15",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent delivery driver, on Tuesday, Wednesday only"
+  ],
+  "note": "Tues + Wed only, Gus the delivery driver was absent and Arvid did his complete job.",
+  "register": [
+   [
+    "REG",
+    "24",
+    "25.15"
+   ],
+   [
+    "ACT",
+    "16",
+    "28.85"
+   ]
+  ],
+  "refer": "",
+  "total": "1065.20",
+  "line": "M064"
+ },
+ {
+  "kind": "plain",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-12-13",
+  "role": "Customer service rep",
+  "file_rate": "24.90",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "nothing that affects pay; one everyday remark"
+  ],
+  "note": "A customer rang just to tell us how friendly Lidia was on the phone. Made my day.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "24.9"
+   ]
+  ],
+  "refer": "",
+  "total": "933.75",
+  "line": "M065"
+ },
+ {
+  "kind": "cover_limit",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-12-13",
+  "role": "Material handler",
+  "file_rate": "21.90",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent warehouse supervisor, every shift of this week"
+  ],
+  "note": "With Carla absent, Sandor was warehouse supervisor in her place for every shift this week and did the job in full. Calm as anything.",
+  "register": [
+   [
+    "ACT",
+    "37.5",
+    "25.19"
+   ]
+  ],
+  "refer": "",
+  "total": "944.63",
+  "line": "M066"
+ },
+ {
+  "kind": "cover_limit",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2026-12-20",
+  "role": "Shipper-receiver",
+  "file_rate": "22.45",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent warehouse supervisor, every shift of this week"
+  ],
+  "note": "Zofia did the complete job of warehouse supervisor this week, not one shift excepted, since Ulrich who normally does it was absent.",
+  "register": [
+   [
+    "ACT",
+    "37.5",
+    "25.82"
+   ]
+  ],
+  "refer": "",
+  "total": "968.25",
+  "line": "M067"
+ },
+ {
+  "kind": "cover_four",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2026-12-20",
+  "role": "Shipper-receiver",
+  "file_rate": "22.45",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent storekeeper, on Tuesday, Wednesday, Thursday, Friday only"
+  ],
+  "note": "Greta from the stores absent. Tues, Wed, Thurs, Fri her storekeeper job was done fully by Matteo. Those four days only.",
+  "register": [
+   [
+    "REG",
+    "8",
+    "22.45"
+   ],
+   [
+    "ACT",
+    "32",
+    "24.35"
+   ]
+  ],
+  "refer": "",
+  "total": "958.80",
+  "line": "M068"
+ },
+ {
+  "kind": "asked_to_move",
+  "history_settles_it": "contradicts itself",
+  "mistake": "",
+  "week_ending": "2026-12-20",
+  "role": "Storekeeper",
+  "file_rate": "31.20",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "moved from logistics coordinator to storekeeper a while ago at the person's own request, because of a shorter drive to work"
+  ],
+  "note": "Background on Renske: logistics coordinator before, storekeeper since a good while. She asked for the change herself to have a shorter drive to work.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "24.35"
+   ]
+  ],
+  "refer": "",
+  "total": "974.00",
+  "line": "M069"
+ },
+ {
+  "kind": "call_in",
+  "history_settles_it": "changed",
+  "mistake": "missed the minimum",
+  "week_ending": "2026-12-20",
+  "role": "Office clerk",
+  "file_rate": "23.60",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "2"
+  ],
+  "brief": [
+   "was called in on Sunday, a day off, because of a problem; went home when it was solved"
+  ],
+  "note": "We called Dieter in Sunday even tho it was his day off, someone had locked up the whole booking file. He fixed it and then went home. Big thanks.",
+  "register": [
+   [
+    "REG",
+    "39.5",
+    "23.6"
+   ]
+  ],
+  "refer": "",
+  "total": "932.20",
+  "line": "M070"
+ },
+ {
+  "kind": "plain",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2027-01-17",
+  "role": "Shipper-receiver",
+  "file_rate": "22.45",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "nothing that affects pay; one everyday remark"
+  ],
+  "note": "If anyone finds a blue thermos, it belongs to Marek.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "22.45"
+   ]
+  ],
+  "refer": "",
+  "total": "841.88",
+  "line": "M071"
+ },
+ {
+  "kind": "cover_week",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2027-01-17",
+  "role": "Machine operator",
+  "file_rate": "26.40",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent delivery driver, every shift of this week"
+  ],
+  "note": "all week, every shift: Katya in the van doing the absent delivery driver's job, the whole of it",
+  "register": [
+   [
+    "ACT",
+    "40",
+    "28.85"
+   ]
+  ],
+  "refer": "",
+  "total": "1154.00",
+  "line": "M072"
+ },
+ {
+  "kind": "cover_limit",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2027-01-17",
+  "role": "Inventory clerk",
+  "file_rate": "25.15",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent warehouse supervisor, every shift of this week"
+  ],
+  "note": "Ulrich, warehouse supervisor, was absent. I had Noemi do his entire job on all shifts this week.",
+  "register": [
+   [
+    "ACT",
+    "40",
+    "28.92"
+   ]
+  ],
+  "refer": "",
+  "total": "1156.80",
+  "line": "M073"
+ },
+ {
+  "kind": "moved_by_company",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2027-01-17",
+  "role": "Shipper-receiver",
+  "file_rate": "26.40",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "moved from machine operator to shipper-receiver a while ago because the line closed; the person did not ask for it"
+  ],
+  "note": "Not Fergus's idea, but he has been shipper-receiver for a while now. Before that he was a machine operator, then his line was closed and we had to move him.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "26.4"
+   ]
+  ],
+  "refer": "",
+  "total": "1056.00",
+  "line": "M074"
+ },
+ {
+  "kind": "open_other",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2027-01-17",
+  "role": "Shipper-receiver",
+  "file_rate": "22.45",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "waiting for an answer about a vacation request in July"
+  ],
+  "note": "Still no answer for Jelena on her July vacation request. She's asked me about it twice, she is waiting.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "22.45"
+   ]
+  ],
+  "refer": "",
+  "total": "898.00",
+  "line": "M075"
+ },
+ {
+  "kind": "night",
+  "history_settles_it": "changed",
+  "mistake": "",
+  "week_ending": "2027-01-17",
+  "role": "Office clerk",
+  "file_rate": "23.60",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "worked night shifts on Wednesday, Thursday, Friday; the other days were day shifts"
+  ],
+  "note": "Wed, Thurs, Fri = night shift for Gaspard. Other days = day shift.",
+  "register": [
+   [
+    "REG",
+    "37.5",
+    "23.6"
+   ],
+   [
+    "NIGHT",
+    "22.5",
+    "1.75"
+   ]
+  ],
+  "refer": "",
+  "total": "924.38",
+  "line": "M076"
+ },
+ {
+  "kind": "cover_two",
+  "history_settles_it": "contradicts itself",
+  "mistake": "paid acting too early",
+  "week_ending": "2027-01-17",
+  "role": "Material handler",
+  "file_rate": "21.90",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "did the whole job of an absent storekeeper, on Wednesday, Thursday only"
+  ],
+  "note": "Storekeeper was absent, and on Wednesday and Thursday (only then) Lucjan did the storekeeper job in full. Found two lost boxes of gloves as well!",
+  "register": [
+   [
+    "REG",
+    "22.5",
+    "21.9"
+   ],
+   [
+    "ACT",
+    "15.0",
+    "24.35"
+   ]
+  ],
+  "refer": "",
+  "total": "858.00",
+  "line": "M077"
+ },
+ {
+  "kind": "plain",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2027-01-24",
+  "role": "Customer service rep",
+  "file_rate": "24.90",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "nothing that affects pay; one everyday remark"
+  ],
+  "note": "Coffee machine by the service desk is working again. Noor is very happy.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "24.9"
+   ]
+  ],
+  "refer": "",
+  "total": "996.00",
+  "line": "M078"
+ },
+ {
+  "kind": "contradiction",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2027-01-24",
+  "role": "Inventory clerk",
+  "file_rate": "25.15",
+  "hours": [
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "7.5",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "was called in on Saturday (the hours show none that day; do not mention this)"
+  ],
+  "note": "FYI, we called Gustav in on Saturday.",
+  "register": [],
+  "refer": "contradiction",
+  "total": null,
+  "line": "M079"
+ },
+ {
+  "kind": "trainer",
+  "history_settles_it": "yes",
+  "mistake": "",
+  "week_ending": "2027-01-31",
+  "role": "Inventory clerk",
+  "file_rate": "25.15",
+  "hours": [
+   "8",
+   "8",
+   "8",
+   "8",
+   "8",
+   "0",
+   "0"
+  ],
+  "brief": [
+   "was assigned to train a new colleague on Monday, Tuesday, Wednesday, Thursday, Friday"
+  ],
+  "note": "New colleague Timo started in inventory. Monday, Tuesday, Wednesday, Thursday, Friday: Elena trained him, assigned by me.",
+  "register": [
+   [
+    "REG",
+    "40",
+    "25.15"
+   ],
+   [
+    "TRAIN",
+    "40",
+    "1.2"
+   ]
+  ],
+  "refer": "",
+  "total": "1054.00",
+  "line": "M080"
+ }
+]

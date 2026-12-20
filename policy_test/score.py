@@ -1,6 +1,6 @@
 """Score the recorded runs line by line.
 
-    uv run python policy_test/score.py <dev|sealed> [-v]
+    uv run python policy_test/score.py <dev|sealed> [messy] [-v]
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ from engine import cents
 from run import DATA, lines
 
 RIGHT, WRONG, NEEDLESS, MISSED = "right", "wrong_amount", "sent_back_needlessly", "should_have_gone_to_a_person"
+ASKED = "asked_because_history_cannot_settle_it"
 
 
 def proposed_total(answer: dict) -> Decimal:
@@ -35,7 +36,11 @@ def judge(line: dict, answer: dict | None) -> tuple[str, Decimal]:
 def score(run: dict, cases: list[dict]) -> dict:
     answers = {a["line"]: a for a in run["lines"]}
     results = {c["line"]: judge(c, answers.get(c["line"])) for c in cases}
-    count = {kind: sum(r == kind for r, _ in results.values()) for kind in (RIGHT, WRONG, NEEDLESS, MISSED)}
+    if run["arm"] != "C":  # asking is the right answer when the history cannot settle a line
+        for c in cases:
+            if results[c["line"]][0] == NEEDLESS and c["line"] in answers and c.get("history_settles_it", "yes") != "yes":
+                results[c["line"]] = (ASKED, Decimal(0))
+    count = {kind: sum(r == kind for r, _ in results.values()) for kind in (RIGHT, ASKED, WRONG, NEEDLESS, MISSED)}
     return {"run": run["run"], "status": run["status"], "lines": len(cases), **count,
             "dollars_paid_wrongly": str(sum((abs(off) for _, off in results.values()), Decimal(0))),
             "full_pass": count[RIGHT] == len(cases), "seconds": run["seconds"], "list_price_usd": run.get("list_price_usd"),
@@ -54,7 +59,7 @@ def main() -> int:
     for arm, results in runs(sys.argv[1]).items():
         print(f"Arm {arm}: full passes {sum(r['full_pass'] for r in results)} of {len(results)}")
         for r in results:
-            print(f"  run {r['run']}: {r['right']} of {r['lines']} right, {r['wrong_amount']} wrong amounts ({r['dollars_paid_wrongly']}), "
+            print(f"  run {r['run']}: {r['right']} of {r['lines']} right, {r[ASKED]} asked fairly, {r['wrong_amount']} wrong amounts ({r['dollars_paid_wrongly']}), "
                   f"{r['sent_back_needlessly']} sent back needlessly, {r['should_have_gone_to_a_person']} missed, {r['seconds']} s, ${r['list_price_usd']}")
             if "-v" in sys.argv:
                 for line, why in r["failed"].items():

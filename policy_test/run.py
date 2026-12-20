@@ -9,7 +9,7 @@ Every arm gets the same prompt, rates, history rows and new lines. Only this dif
 The model has no tools. It proposes hours, rates and multipliers; score.py does the
 arithmetic. The run goes through the Claude Code command line.
 
-    uv run python policy_test/run.py <arm> <dev|sealed> <run number>
+    uv run python policy_test/run.py <arm> <dev|sealed> <run number> [messy]
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ from pathlib import Path
 from engine import RATES
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data" / "policy"
+DATA = ROOT / "data" / ("policy_messy" if "messy" in sys.argv else "policy")
 SKILL = ROOT / "policy_test" / "skill" / "northlake-hourly-pay" / "SKILL.md"
 MODEL, EFFORT, MINUTES = "claude-opus-5-5", "medium", 25
 
