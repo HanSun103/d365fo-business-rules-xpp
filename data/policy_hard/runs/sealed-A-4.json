@@ -1,0 +1,512 @@
+{
+ "set": "sealed",
+ "arm": "A",
+ "run": 4,
+ "model_requested": "claude-opus-5-5",
+ "effort": "medium",
+ "status": "answered",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "list_price_usd": 0.5606,
+ "seconds": 187,
+ "lines": [
+  {
+   "line": "U001",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Weekend on-call standby without a call-out. Past lines never show standby pay; decide if and how it's paid."
+  },
+  {
+   "line": "U002",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Devon's role isn't given, so the acting rate can't be set. Confirm his role."
+  },
+  {
+   "line": "U003",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Covered for 4 of 5 days. Past lines only show full weeks (paid) and 2-3 days (unpaid). Decide."
+  },
+  {
+   "line": "U004",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Line is for a senior storekeeper, but the note is about Marcel, a delivery driver. Confirm the person and role."
+  },
+  {
+   "line": "U005",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Normal 40h week at machine operator rate."
+  },
+  {
+   "line": "U006",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Covered storekeeper for the full week: storekeeper rate, under the cap of own rate +15%."
+  },
+  {
+   "line": "U007",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Normal week. Junior rate is 23.60 minus 1.00."
+  },
+  {
+   "line": "U008",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Night shifts on weekend days. Past premiums differ and never combine weekend and night. Decide the premium."
+  },
+  {
+   "line": "U009",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Overtime plus night shifts together never appear in past lines. Decide if the night premium gets the overtime multiplier."
+  },
+  {
+   "line": "U010",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 28,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Covered supervisor for the full week. Acting rate capped at 24.35x1.15=28.00; level premium dropped while acting."
+  },
+  {
+   "line": "U011",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Head office hasn't confirmed this counts as replacement. Decide on acting pay."
+  },
+  {
+   "line": "U012",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 22.45,
+     "multiplier": 1
+    },
+    {
+     "hours": 4,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Unscheduled Saturday call-in of 2h paid at the 4h minimum."
+  },
+  {
+   "line": "U013",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Overtime (47.5h) plus night shifts together never appear in past lines. Decide how they combine."
+  },
+  {
+   "line": "U014",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Covered for only two days; past lines pay no acting rate for part-week cover."
+  },
+  {
+   "line": "U015",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 28.85,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Covered for three days only, so no acting rate; normal driver rate."
+  },
+  {
+   "line": "U016",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 32.7,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Job removed by the company: keeps old 31.20 rate, plus 1.50 senior premium."
+  },
+  {
+   "line": "U017",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 23.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 16,
+     "per_hour": 1.25
+    }
+   ],
+   "reason": "Junior rate 23.35; scheduled weekend hours get 1.25/h premium."
+  },
+  {
+   "line": "U018",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Note says vacation Mon-Wed, but hours show work every day. Confirm hours and vacation pay."
+  },
+  {
+   "line": "U019",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 25.1,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 16,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Senior rate 25.10; 1.20/h training premium Mon-Tue. Helping out now and then isn't paid."
+  },
+  {
+   "line": "U020",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 28,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Covered coordinator for the full week; acting rate capped at 24.35x1.15=28.00."
+  },
+  {
+   "line": "U021",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "45h week plus a call-in. Decide if the 4h minimum call-in counts toward overtime."
+  },
+  {
+   "line": "U022",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 41.5,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Senior rate 26.40. Overtime is weekly over 44h only, so 41.5h is all normal time."
+  },
+  {
+   "line": "U023",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 21.9,
+     "multiplier": 1
+    },
+    {
+     "hours": 4,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Unscheduled Saturday call-in of 2h paid at the 4h minimum; old rate still applies."
+  },
+  {
+   "line": "U024",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "He applied for the move himself, so he gets the storekeeper rate."
+  },
+  {
+   "line": "U025",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 23.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 37.5,
+     "per_hour": 1.2
+    },
+    {
+     "hours": 15,
+     "per_hour": 0.55
+    }
+   ],
+   "reason": "Junior rate 23.90; training premium every shift; night premium 0.55/h Mon-Tue (latest past rate)."
+  },
+  {
+   "line": "U026",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Protected driver rate: decide if it follows the 29.70 raise from 2027-03-01 or stays 28.85."
+  },
+  {
+   "line": "U027",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 22.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 22.5,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Junior rate 22.60; 1.20/h training premium Tue-Thu."
+  },
+  {
+   "line": "U028",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 22.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Covered only 1 day this week (3 shifts in all), so no acting rate; new 22.60 rate."
+  },
+  {
+   "line": "U029",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Plant manager hasn't decided if this is paid as cover yet."
+  },
+  {
+   "line": "U030",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Title level 'Lead hand' never appears in past lines. Decide its premium, and whether it applies while acting."
+  },
+  {
+   "line": "U031",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 15,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "1.20/h training premium Mon-Tue. Helping the purchasing agent now and then isn't paid."
+  },
+  {
+   "line": "U032",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 28.85,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Covered for two days only, so no acting rate."
+  },
+  {
+   "line": "U033",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Normal week."
+  },
+  {
+   "line": "U034",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Sunday call-in minimum unclear (3h or 4h in past lines), and the 45h week adds overtime. Decide."
+  },
+  {
+   "line": "U035",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 24.35,
+     "multiplier": 1
+    },
+    {
+     "hours": 6,
+     "rate": 24.35,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [],
+   "reason": "Hours over 44 a week paid at 1.5x."
+  },
+  {
+   "line": "U036",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 28,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Covered supervisor for the full week; acting rate capped at 24.35x1.15=28.00, no senior premium."
+  },
+  {
+   "line": "U037",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Moved at his own request, so he gets the material handler rate (22.60 from 2027-03-03)."
+  },
+  {
+   "line": "U038",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Which days and how many she covered isn't stated. Confirm the days."
+  },
+  {
+   "line": "U039",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 16,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "1.20/h training premium Mon-Tue. Helping the purchasing agent now and then isn't paid."
+  },
+  {
+   "line": "U040",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 25.99,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Covered supervisor for the full week; acting rate capped at 22.60x1.15=25.99."
+  },
+  {
+   "line": "U041",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 16,
+     "rate": 23.4,
+     "multiplier": 1
+    },
+    {
+     "hours": 24,
+     "rate": 24.1,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "New rate starts Wed 2027-03-03: Mon-Tue 21.90+1.50, Wed-Fri 22.60+1.50 senior."
+  }
+ ]
+}

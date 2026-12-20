@@ -1,0 +1,634 @@
+{
+ "set": "sealed",
+ "arm": "C",
+ "run": 5,
+ "model_requested": "claude-opus-5-5",
+ "effort": "medium",
+ "status": "answered",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "list_price_usd": 0.1753,
+ "seconds": 67,
+ "lines": [
+  {
+   "line": "U001",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 26.65,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 2,
+     "per_hour": 35
+    }
+   ],
+   "reason": "25.15 + 1.50 senior; standby on Sat and Sun, 35 per day."
+  },
+  {
+   "line": "U002",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Note does not say Devon's role; person must name the covered role and its rate."
+  },
+  {
+   "line": "U003",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Own-role Wednesday breaks the cover into two rows of two; no acting pay."
+  },
+  {
+   "line": "U004",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Line says storekeeper, note calls Marcel delivery driver; person must confirm the role."
+  },
+  {
+   "line": "U005",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Week contains Family Day, Mon 15 Feb 2027; holiday pay needs a person."
+  },
+  {
+   "line": "U006",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting storekeeper all 5 shifts at 24.35, under the 25.82 cap."
+  },
+  {
+   "line": "U007",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "23.60 - 1.00 junior; locker request does not affect pay."
+  },
+  {
+   "line": "U008",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 24.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 8,
+     "per_hour": 1.75
+    },
+    {
+     "hours": 8,
+     "per_hour": 2.5
+    }
+   ],
+   "reason": "Junior 24.15; Saturday night premium; planned Sunday night gets the higher Sunday premium."
+  },
+  {
+   "line": "U009",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 20,
+     "rate": 25.1,
+     "multiplier": 1
+    },
+    {
+     "hours": 24,
+     "rate": 27.14,
+     "multiplier": 1
+    },
+    {
+     "hours": 6,
+     "rate": 27.14,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [
+    {
+     "hours": 20,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "Acting Wed-Fri capped at 27.14; last 6 Friday hours overtime; night premium Thu-Fri."
+  },
+  {
+   "line": "U010",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 28,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting warehouse supervisor 5 shifts, capped at 24.35 x 1.15 = 28.00."
+  },
+  {
+   "line": "U011",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Head office hasn't confirmed this counts as cover; person must decide on acting pay."
+  },
+  {
+   "line": "U012",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 39.5,
+     "rate": 22.45,
+     "multiplier": 1
+    },
+    {
+     "hours": 2,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Saturday call-in of 2h topped up to the 4h minimum."
+  },
+  {
+   "line": "U013",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 19,
+     "rate": 26.65,
+     "multiplier": 1
+    },
+    {
+     "hours": 25,
+     "rate": 28.92,
+     "multiplier": 1
+    },
+    {
+     "hours": 3.5,
+     "rate": 28.92,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [
+    {
+     "hours": 19,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "Acting Wed-Fri capped at 28.92; last 3.5 Friday hours overtime; night premium Thu-Fri."
+  },
+  {
+   "line": "U014",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Only two cover shifts, none mentioned last week; no acting pay."
+  },
+  {
+   "line": "U015",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 22.5,
+     "rate": 31.2,
+     "multiplier": 1
+    },
+    {
+     "hours": 15,
+     "rate": 28.85,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting logistics coordinator Mon-Wed at 31.20, under the 33.18 cap."
+  },
+  {
+   "line": "U016",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 32.7,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Moved for business reasons; keeps file rate 31.20 + 1.50 senior."
+  },
+  {
+   "line": "U017",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 23.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 8,
+     "per_hour": 2.5
+    }
+   ],
+   "reason": "Junior 23.35; Sunday premium for the planned Sunday shift."
+  },
+  {
+   "line": "U018",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Note says vacation Mon-Wed but hours show work those days; person must decide which is right."
+  },
+  {
+   "line": "U019",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 25.1,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 16,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Senior 25.10; assigned trainer Mon-Tue; helping purchasing agent is not cover."
+  },
+  {
+   "line": "U020",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 28,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting logistics coordinator 5 shifts, capped at 28.00."
+  },
+  {
+   "line": "U021",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 22.45,
+     "multiplier": 1
+    },
+    {
+     "hours": 2.5,
+     "rate": 22.45,
+     "multiplier": 1.5
+    },
+    {
+     "hours": 2.5,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "46.5h worked, last 2.5 overtime; Saturday call-in topped up 2.5h to 4h minimum."
+  },
+  {
+   "line": "U022",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 41.5,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 1,
+     "per_hour": 18
+    }
+   ],
+   "reason": "Senior 26.40; meal allowance for the 13.5h Wednesday shift."
+  },
+  {
+   "line": "U023",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 39.5,
+     "rate": 21.9,
+     "multiplier": 1
+    },
+    {
+     "hours": 2,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Saturday call-in of 2h topped up to the 4h minimum."
+  },
+  {
+   "line": "U024",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "He applied for the move himself; storekeeper rate, file rate not protected."
+  },
+  {
+   "line": "U025",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 23.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 15,
+     "per_hour": 1.75
+    },
+    {
+     "hours": 22.5,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Junior 23.90; night premium Mon-Tue beats trainer; trainer premium Wed-Fri."
+  },
+  {
+   "line": "U026",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 30.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Customer contract ended, a business reason; keeps 28.85 + 1.50 senior."
+  },
+  {
+   "line": "U027",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 22.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 22.5,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Junior 22.60; assigned trainer Tue-Thu."
+  },
+  {
+   "line": "U028",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 7.5,
+     "rate": 24.35,
+     "multiplier": 1
+    },
+    {
+     "hours": 30,
+     "rate": 22.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Two shifts last week plus Monday make three in a row; Monday acting storekeeper."
+  },
+  {
+   "line": "U029",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Plant manager hasn't decided if this is paid as cover; acting pay decision still open."
+  },
+  {
+   "line": "U030",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 25.2,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Storekeeper 24.35 is below own 22.45 + 2.75 lead hand; keeps 25.20."
+  },
+  {
+   "line": "U031",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 15,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Assigned trainer Mon-Tue; helping purchasing agent is not cover."
+  },
+  {
+   "line": "U032",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 28.85,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Only two cover shifts; no acting pay."
+  },
+  {
+   "line": "U033",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Normal week; salting the walkway does not affect pay."
+  },
+  {
+   "line": "U034",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 26.4,
+     "multiplier": 1
+    },
+    {
+     "hours": 3.5,
+     "rate": 26.4,
+     "multiplier": 1.5
+    },
+    {
+     "hours": 1.5,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "47.5h worked, last 3.5 overtime; Sunday call-in topped up to 4h; no Sunday premium on call-ins."
+  },
+  {
+   "line": "U035",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 24.35,
+     "multiplier": 1
+    },
+    {
+     "hours": 6,
+     "rate": 24.35,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [],
+   "reason": "50h worked; 6h overtime."
+  },
+  {
+   "line": "U036",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 28,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting warehouse supervisor 5 shifts, capped at 28.00; no senior level on acting."
+  },
+  {
+   "line": "U037",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "He asked for the move; material handler role rate 22.60, file rate not protected."
+  },
+  {
+   "line": "U038",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Note doesn't say which days were covered; person must confirm the shifts."
+  },
+  {
+   "line": "U039",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 16,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Assigned trainer Mon-Tue; helping purchasing agent is not cover."
+  },
+  {
+   "line": "U040",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 25.99,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting warehouse supervisor 5 shifts, capped at 22.60 x 1.15 = 25.99."
+  },
+  {
+   "line": "U041",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 23.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "New 22.60 rate starts Wed 3 March, so not this week; 21.90 + 1.50 senior."
+  }
+ ]
+}

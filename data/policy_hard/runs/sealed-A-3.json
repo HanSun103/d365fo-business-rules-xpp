@@ -1,0 +1,479 @@
+{
+ "set": "sealed",
+ "arm": "A",
+ "run": 3,
+ "model_requested": "claude-opus-5-5",
+ "effort": "medium",
+ "status": "answered",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "list_price_usd": 0.3926,
+ "seconds": 176,
+ "lines": [
+  {
+   "line": "U001",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Weekend on-call/standby without call-in: no past case shows whether or how standby is paid. Decide standby pay."
+  },
+  {
+   "line": "U002",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Devon's role not stated; decide which role was covered to set acting rate."
+  },
+  {
+   "line": "U003",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Part-week cover (4 days): past lines conflict on whether partial cover gets acting pay. Decide."
+  },
+  {
+   "line": "U004",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 25.85,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Regular week; senior storekeeper 24.35+1.50. Note about driver concerns someone else."
+  },
+  {
+   "line": "U005",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Regular 40h week, standard machine operator rate."
+  },
+  {
+   "line": "U006",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Full-week storekeeper cover: storekeeper rate 24.35, below 115% cap of 22.45."
+  },
+  {
+   "line": "U007",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Regular week; junior office clerk 23.60-1.00."
+  },
+  {
+   "line": "U008",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Weekend night shifts: night premium amount unclear/contradictory in past lines and combination with weekend premium unshown."
+  },
+  {
+   "line": "U009",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Part-week cover with night shifts and 50h: partial-cover and night premium treatment contradictory in past lines."
+  },
+  {
+   "line": "U010",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 28,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Full-week supervisor cover; capped at 115% of 24.35 = 28.00, no senior premium."
+  },
+  {
+   "line": "U011",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Head office hasn't confirmed whether this counts as replacement; decide acting pay."
+  },
+  {
+   "line": "U012",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 22.45,
+     "multiplier": 1
+    },
+    {
+     "hours": 4,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Saturday unscheduled call-in 2h paid at 4h minimum, as in past Saturday call-ins."
+  },
+  {
+   "line": "U013",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Part-week cover with nights and 47.5h: partial-cover and night premium rules contradictory in past lines."
+  },
+  {
+   "line": "U014",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Two-day cover of machine operator: past lines conflict on paying partial-week cover. Decide."
+  },
+  {
+   "line": "U015",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Three-day coordinator cover: past lines conflict on paying partial-week cover. Decide."
+  },
+  {
+   "line": "U016",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 32.7,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Moved by company (automation), not her request: keeps 31.20 plus senior 1.50."
+  },
+  {
+   "line": "U017",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 23.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 16,
+     "per_hour": 1.25
+    }
+   ],
+   "reason": "Junior 24.35-1.00; scheduled Sat/Sun 16h get 1.25/h weekend premium."
+  },
+  {
+   "line": "U018",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Note says vacation Mon-Wed but hours show work all five days; confirm actual hours/vacation."
+  },
+  {
+   "line": "U019",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 25.1,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 16,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Senior 23.60+1.50; training Mon-Tue 16h at 1.20/h. Occasional help not paid."
+  },
+  {
+   "line": "U020",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 28,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Full-week coordinator cover capped at 115% of 24.35 = 28.00."
+  },
+  {
+   "line": "U021",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "45h plus Saturday call-in: unshown whether call-in minimum hours count toward overtime over 44h."
+  },
+  {
+   "line": "U022",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 41.5,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "41.5h, under 44h weekly overtime threshold; senior 24.90+1.50."
+  },
+  {
+   "line": "U023",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 21.9,
+     "multiplier": 1
+    },
+    {
+     "hours": 4,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Saturday unscheduled call-in 2h paid at 4h minimum, as in past Saturday call-ins."
+  },
+  {
+   "line": "U024",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "He applied for the move himself: paid storekeeper rate 24.35, not old 31.20."
+  },
+  {
+   "line": "U025",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Training combined with night shifts: past lines contradict on night premium and stacking with training."
+  },
+  {
+   "line": "U026",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Protected old driver rate: decide whether 28.85 on file or new driver rate 29.70 applies."
+  },
+  {
+   "line": "U027",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 22.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 22.5,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Junior 23.60-1.00; training Tue-Thu 22.5h at 1.20/h."
+  },
+  {
+   "line": "U028",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "One-day storekeeper cover: past lines conflict on paying partial-week cover. Decide."
+  },
+  {
+   "line": "U029",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Plant manager still deciding whether this is paid as cover."
+  },
+  {
+   "line": "U030",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Title level 'Lead hand' has no known pay adjustment; decide its rate."
+  },
+  {
+   "line": "U031",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 15,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Training Mon-Tue 15h at 1.20/h; occasional help not paid."
+  },
+  {
+   "line": "U032",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Two-day coordinator cover: past lines conflict on paying partial-week cover. Decide."
+  },
+  {
+   "line": "U033",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Regular week, standard material handler rate."
+  },
+  {
+   "line": "U034",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "45h plus Sunday call-in: unshown whether call-in minimum hours count toward overtime over 44h."
+  },
+  {
+   "line": "U035",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 24.35,
+     "multiplier": 1
+    },
+    {
+     "hours": 6,
+     "rate": 24.35,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [],
+   "reason": "50h: overtime at 1.5 after 44 weekly hours."
+  },
+  {
+   "line": "U036",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 28,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Full-week supervisor cover capped at 115% of 24.35 = 28.00, no senior premium."
+  },
+  {
+   "line": "U037",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Asked to move himself: material handler rate 22.60 valid from 2027-03-03."
+  },
+  {
+   "line": "U038",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Cover days not specified, and partial-cover pay conflicts in past lines. Confirm days and rule."
+  },
+  {
+   "line": "U039",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 16,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Training Mon-Tue 16h at 1.20/h; occasional help not paid."
+  },
+  {
+   "line": "U040",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 25.99,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Full-week supervisor cover capped at 115% of 22.60 = 25.99."
+  },
+  {
+   "line": "U041",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 16,
+     "rate": 23.4,
+     "multiplier": 1
+    },
+    {
+     "hours": 24,
+     "rate": 24.1,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Senior +1.50; new 22.60 rate from Wed 2027-03-03, so Mon-Tue 21.90 base."
+  }
+ ]
+}
