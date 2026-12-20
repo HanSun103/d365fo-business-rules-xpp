@@ -38,6 +38,8 @@ Compare it with the rate on the person's file and use the **higher** one. A file
 rate is normal: when Northlake moves someone to a lower-paid role, the person keeps the old rate until
 the new role's rate passes it.
 
+If the note does not say why the file rate is higher, keep the higher rate.
+
 There is one exception. If the **person asked** for the move, the old rate is not protected. Pay the
 role rate, even if the file still shows more. A move for the person's own reasons, such as school hours,
 health or a shorter drive, is a move they asked for. A move because work slowed down, a line closed or the
@@ -51,6 +53,7 @@ Someone who does a higher-paid role in place of another person is **acting**.
   the row. A shift in the person's own role does: after it, counting starts again.
 - Shifts covered directly before this week count toward the three. They belong to last week's pay, so only
   this week's shifts are paid here. If the note says nothing about last week, assume there were none.
+- A row can be completed next week. Payroll then corrects the earlier shifts. Do not pay for it in advance.
 - Once there are three, acting pay goes **back to the first shift**. Every covered shift of the week is paid at
   the acting rate.
 - With one or two shifts there is no acting pay at all.
@@ -102,7 +105,8 @@ Someone called in on a day they were not scheduled is paid for **at least four h
 Holiday pay depends on what the person earned in the four weeks before, and that is not on the line. So **every week
 with a public holiday goes to a person**, whether the person worked that day or not, and even if the note does not
 mention it. Ontario's public holidays are New Year's Day, Family Day (third Monday of February), Good Friday, Victoria
-Day, Canada Day, Labour Day, Thanksgiving, Christmas Day and Boxing Day.
+Day, Canada Day, Labour Day, Thanksgiving, Christmas Day and Boxing Day. In the first half of 2027 they fall on
+1 January, 15 February, 26 March and 24 May.
 
 ## 8. When a person must decide
 

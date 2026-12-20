@@ -1,0 +1,557 @@
+{
+ "set": "sealed",
+ "arm": "A",
+ "run": 1,
+ "model_requested": "claude-opus-5-5",
+ "effort": "medium",
+ "status": "answered",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "list_price_usd": 0.3241,
+ "seconds": 90,
+ "lines": [
+  {
+   "line": "S001",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 31.2,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 37.5,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "Acting coordinator all week at 31.20 (below 15% cap); five night shifts premium 1.75."
+  },
+  {
+   "line": "S002",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Called in Saturday but no hours or day-off details recorded."
+  },
+  {
+   "line": "S003",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 25.82,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting supervisor all week; capped at own rate x1.15 = 25.82."
+  },
+  {
+   "line": "S004",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Not assigned to train; no premium. 40h normal."
+  },
+  {
+   "line": "S005",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 40,
+     "per_hour": 1.2
+    }
+   ],
+   "reason": "Assigned trainer all five day shifts: 1.20/h premium."
+  },
+  {
+   "line": "S006",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Only helped, no replacement; normal pay."
+  },
+  {
+   "line": "S007",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40.5,
+     "rate": 23.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "40.5h, under 44h weekly threshold; no daily overtime."
+  },
+  {
+   "line": "S008",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Own-request transfer: paid storekeeper rate 24.35, not old 26.40."
+  },
+  {
+   "line": "S009",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 26.4,
+     "multiplier": 1
+    },
+    {
+     "hours": 1,
+     "rate": 26.4,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [],
+   "reason": "45h incl. 5h call-in (over 4h minimum); 1h over 44 at 1.5."
+  },
+  {
+   "line": "S010",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Replaced colleague Radek; his role and rate unknown."
+  },
+  {
+   "line": "S011",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 35.1,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Ordinary week at new rate 35.10 (effective week after 2027-02-11)."
+  },
+  {
+   "line": "S012",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 23.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "44h, overtime only beyond 44h weekly."
+  },
+  {
+   "line": "S013",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 24.35,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Ordinary week, 40h normal."
+  },
+  {
+   "line": "S014",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 28.85,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting driver all week at 28.85 (within 15% cap)."
+  },
+  {
+   "line": "S015",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 21.9,
+     "multiplier": 1
+    },
+    {
+     "hours": 3.5,
+     "rate": 21.9,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [],
+   "reason": "47.5h: 3.5h over 44 at 1.5."
+  },
+  {
+   "line": "S016",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 25.15,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Only 2 consecutive acting days; minimum 3 needed, no acting pay."
+  },
+  {
+   "line": "S017",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 23.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Ordinary week, 40h normal."
+  },
+  {
+   "line": "S018",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 7.5,
+     "rate": 25.15,
+     "multiplier": 1
+    },
+    {
+     "hours": 30,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "3-shift run with prior week: Monday acting at inventory clerk 25.15."
+  },
+  {
+   "line": "S019",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 19,
+     "rate": 28.85,
+     "multiplier": 1
+    },
+    {
+     "hours": 25,
+     "rate": 31.2,
+     "multiplier": 1
+    },
+    {
+     "hours": 3.5,
+     "rate": 31.2,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [],
+   "reason": "Wed-Fri acting coordinator 31.20; last 3.5h over 44 at 1.5 acting rate."
+  },
+  {
+   "line": "S020",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Company-initiated transfer: keeps old rate 26.40."
+  },
+  {
+   "line": "S021",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 42,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "42h, under 44h; early start no premium."
+  },
+  {
+   "line": "S022",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 9.5,
+     "rate": 26.4,
+     "multiplier": 1
+    },
+    {
+     "hours": 34.5,
+     "rate": 28.85,
+     "multiplier": 1
+    },
+    {
+     "hours": 3.5,
+     "rate": 28.85,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [],
+   "reason": "Tue-Fri acting driver 28.85; last 3.5h over 44 at 1.5 acting rate."
+  },
+  {
+   "line": "S023",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Acting for unspecified part of week; days unknown."
+  },
+  {
+   "line": "S024",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 15,
+     "rate": 31.2,
+     "multiplier": 1
+    },
+    {
+     "hours": 22.5,
+     "rate": 34.2,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Wed-Fri acting maintenance technician at 34.20 (within cap)."
+  },
+  {
+   "line": "S025",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 25.82,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting coordinator all week; capped at 22.45 x1.15 = 25.82."
+  },
+  {
+   "line": "S026",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 40,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "All nights: night premium 1.75; training premium not paid on night hours."
+  },
+  {
+   "line": "S027",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "New rate starts mid-week 03-03; applies from next week, so 21.90."
+  },
+  {
+   "line": "S028",
+   "send_to_person": true,
+   "pay": [],
+   "extras": [],
+   "reason": "Acting pay approval not yet decided."
+  },
+  {
+   "line": "S029",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 21.9,
+     "multiplier": 1
+    },
+    {
+     "hours": 3,
+     "rate": 21.9,
+     "multiplier": 1.5
+    },
+    {
+     "hours": 2,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "47h worked: 3h OT; call-in 2h topped to 4h minimum (+2h straight)."
+  },
+  {
+   "line": "S030",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 37.5,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Own-request transfer: material handler rate 21.90."
+  },
+  {
+   "line": "S031",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 28.85,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Acting days Mon, Tue, Thu not 3 consecutive; no acting pay."
+  },
+  {
+   "line": "S032",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 44,
+     "rate": 25.15,
+     "multiplier": 1
+    },
+    {
+     "hours": 6,
+     "rate": 25.15,
+     "multiplier": 1.5
+    }
+   ],
+   "extras": [
+    {
+     "hours": 50,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "50h: 6h OT at 1.5; all 50h nights at 1.75."
+  },
+  {
+   "line": "S033",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 21.9,
+     "multiplier": 1
+    }
+   ],
+   "extras": [
+    {
+     "hours": 16,
+     "per_hour": 1.75
+    }
+   ],
+   "reason": "Two 8h night shifts at 1.75 premium."
+  },
+  {
+   "line": "S034",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 23.6,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Vacation request irrelevant; 40h normal."
+  },
+  {
+   "line": "S035",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 26.4,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Company reorganization transfer: keeps old rate 26.40."
+  },
+  {
+   "line": "S036",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40.5,
+     "rate": 22.45,
+     "multiplier": 1
+    },
+    {
+     "hours": 1,
+     "rate": 22.45,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "3h call-in topped to 4h minimum (+1h straight); 40.5h worked."
+  },
+  {
+   "line": "S037",
+   "send_to_person": false,
+   "pay": [
+    {
+     "hours": 40,
+     "rate": 31.2,
+     "multiplier": 1
+    }
+   ],
+   "extras": [],
+   "reason": "Covered lower-paid driver job; keeps own rate 31.20."
+  }
+ ]
+}
